@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>HAUL SEOUL</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF3E88'/%3E%3Cg font-family='Avenir Next Condensed,Arial Narrow,Arial' font-weight='800' font-size='21' fill='%23fff'%3E%3Ctext x='10' y='30' textLength='44' lengthAdjust='spacingAndGlyphs'%3EHAUL%3C/text%3E%3Ctext x='10' y='50' textLength='44' lengthAdjust='spacingAndGlyphs'%3ESEOUL%3C/text%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#ffffff; --fg:#1b1b1f; --mute:#6b7280; --line:#e8e9ed; --soft:#f5f6f8;
+    --brand:#ff3e88; --red:#e5484d; --amber:#f5a524; --green:#16a34a;
+    --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,"Noto Sans",sans-serif;-webkit-font-smoothing:antialiased}
+  body{min-height:100dvh;overflow-wrap:anywhere}
+  html:lang(ko) body{word-break:keep-all}
+  html:lang(ja) body{line-break:strict}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(var(--safe-t) + 10px) 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:calc(var(--safe-t) + 65px)}
+  header .back{width:44px;height:44px;margin-inline-start:-12px;display:grid;place-items:center;border-radius:12px}
+  header .back:active{background:var(--soft)}
+  [dir=rtl] header .back svg{transform:scaleX(-1)}
+  header h1{font-size:17px;margin:0;flex:1;font-weight:700;display:flex;align-items:center;gap:10px;min-width:0}
+  .wm{height:34px;width:55px;flex:none;display:block;direction:ltr}
+  .wm text{font:800 20px "Avenir Next Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;fill:var(--brand)}
+  .badge{flex:none;font-size:12px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+  header .gear{width:44px;height:44px;margin-inline-end:-12px;display:grid;place-items:center;border-radius:12px;color:var(--mute)}
+  main{flex:1;padding:16px 16px calc(var(--safe-b) + 24px)}
+  .screen{display:none}.screen.on{display:block}
+  .store{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--soft);border-radius:14px}
+  .dot{width:10px;height:10px;flex:none;border-radius:50%;background:var(--brand)}
+  .store b{font-weight:700}
+  .store small{color:var(--mute);display:block;font-size:13px}
+  .scanbtn{margin-top:18px;width:100%;min-height:140px;padding:16px;border-radius:20px;background:var(--fg);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:700;text-align:center}
+  .scanbtn svg{width:40px;height:40px}
+  .scanbtn:active{transform:scale(.99)}
+  .search{margin-top:12px;display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;color:var(--mute)}
+  .search input{flex:1;min-width:0;border:0;outline:0;font:inherit;background:none;color:var(--fg)}
+  .search input::placeholder{font-size:15px}
+  .row{display:flex;align-items:center;gap:12px;min-height:44px}
+  .list{margin-top:22px;display:flex;flex-direction:column;gap:2px}
+  .list .row{padding:10px 0;border-bottom:1px solid var(--line)}
+  .list .row:last-child{border-bottom:0}
+  .list .row span.k{color:var(--mute);font-size:14px;flex:none;min-width:92px;max-width:46%;overflow-wrap:break-word;hyphens:auto}
+  .list .row>:last-child{flex:1;min-width:0;text-align:end}
+  .list .row a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+  .quick{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .quick button{min-height:64px;border-radius:14px;background:var(--soft);font-weight:600;text-align:start;padding:10px 14px;line-height:1.3}
+  .quick button small{display:block;color:var(--mute);font-weight:400;font-size:13px;margin-top:2px}
+  .ask{margin-top:10px;width:100%;min-height:60px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;gap:12px;text-align:start;font-weight:600;line-height:1.3}
+  .ask span{flex:1;min-width:0}
+  .ask small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+  .ask::after{content:"";flex:none;width:8px;height:8px;border-inline-end:2px solid var(--mute);border-top:2px solid var(--mute);transform:rotate(45deg)}
+  [dir=rtl] .ask::after{transform:rotate(-45deg)}
+  /* scanner */
+  .cam{position:relative;height:360px;border-radius:20px;background:radial-gradient(120% 90% at 50% 40%,#3a3b42,#141417);overflow:hidden;display:grid;place-items:center;color:#aaa;font-size:14px;text-align:center}
+  .cam .still{position:absolute;inset:0;background:#223;opacity:0;transition:opacity .35s;display:grid;place-items:center;overflow:hidden}
+  .cam .still::before{content:"";position:absolute;inset:-30px;background:var(--img) center/cover;filter:blur(16px) brightness(.72)}
+  .cam .still.on{opacity:1}
+  .cam .still .label{position:relative;width:252px;background:#fff;border-radius:6px;padding:12px 14px 10px;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:rotate(-2deg);color:#222;text-align:left;direction:ltr}
+  .cam .still .label b{display:block;font-size:12px;letter-spacing:.02em}
+  .cam .still .label p{margin:4px 0 8px;font-size:7.5px;line-height:1.35;color:#444;word-break:keep-all}
+  .cam .still .label svg{display:block;width:100%;height:58px}
+  .cam .still .label small{display:block;text-align:center;font:11px ui-monospace,Menlo,monospace;letter-spacing:.12em;margin-top:2px}
+  .cam.lock .frame{border-color:var(--green);box-shadow:0 0 0 2px rgba(0,200,83,.25)}
+  .cam.lock .line{display:none}
+  .cam .hint{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;text-align:center;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+  .cam .frame{position:absolute;inset:60px 44px;border:2px solid rgba(255,255,255,.7);border-radius:16px}
+  .cam .line{position:absolute;left:44px;right:44px;height:2px;background:var(--brand);top:60px;animation:scan 2s ease-in-out infinite}
+  @keyframes scan{0%,100%{top:60px}50%{top:298px}}
+  .demo{margin-top:14px}
+  .demo p{margin:12px 0 8px;color:var(--mute);font-size:13px}
+  .shade{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .shade:last-child{border-bottom:0}
+  .shade b.cur{background:var(--fg);color:#fff;border-radius:8px;padding:2px 8px}
+  .demo button{width:100%;min-height:52px;padding:10px 14px;border-radius:12px;background:var(--soft);text-align:start;margin-bottom:8px;font-weight:600;display:flex;align-items:center;gap:12px}
+  .demo button>span{min-width:0;flex:1}
+  .demo button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+  /* product */
+  .phead{display:flex;gap:14px;align-items:center}
+  .phead img{width:96px;height:96px;flex:none;border-radius:16px;border:1px solid var(--line);object-fit:cover;background:var(--soft)}
+  .phead>div{min-width:0}
+  .thumb{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--line);object-fit:cover;background:var(--soft)}
+  .rating{margin-top:12px;font-size:15px;color:var(--mute)}
+  .rating b{color:var(--fg);font-size:17px}
+  .brand{color:var(--mute);font-size:14px}
+  .pname{font-size:20px;font-weight:800;margin:2px 0 0;text-wrap:balance}
+  .pko{color:var(--mute);font-size:14px;margin-top:2px}
+  .price{margin-top:12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .price b{font-size:28px;font-weight:800}
+  .price s{color:var(--mute)}
+  .price .off{color:var(--red);font-weight:700}
+  .price small{color:var(--mute)}
+  .promo{margin-top:12px;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:#fff7e6;border:1px solid #ffe3b0}
+  .promo .tag{flex:none;background:var(--amber);color:#fff;font-weight:800;border-radius:8px;padding:2px 8px;font-size:15px}
+  .promo p{margin:0;font-size:14px}
+  .stock{margin-top:14px;padding:14px;border-radius:14px;border:1px solid var(--line)}
+  .stock .h{display:flex;align-items:center;gap:8px;font-weight:700}
+  .stock .h .st{margin-inline-start:auto;font-weight:800;text-align:end}
+  .stock .sub{font-weight:800;margin-top:2px;margin-bottom:6px}
+  .st.ok{color:var(--green)} .st.low{color:var(--amber)} .st.out{color:var(--red)}
+  .zone{margin-top:6px;color:var(--mute);font-size:14px}
+  .near{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+  .near .row{padding:6px 0;font-size:15px}
+  .near .row .nm{flex:1;min-width:0}
+  .near .row .nm small{display:block;color:var(--mute);font-size:12px}
+  .near .row .st{font-weight:700;font-size:14px;text-align:end}
+  .kr{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff0f6;border:1px solid #ffd3e4;font-size:14px}
+  .kr b{display:block;margin-bottom:2px}
+  .flags{margin-top:12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px;margin-inline:-16px;padding-inline:16px;-webkit-mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 28px),transparent)}
+  .flags::-webkit-scrollbar{display:none}
+  .flags span{flex:none;height:34px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:17px;background:var(--soft);font-size:14px;white-space:nowrap}
+  .flags span.no{color:var(--mute)}
+  details{margin-top:12px;border-top:1px solid var(--line)}
+  summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:.2s}
+  details[open] summary::after{transform:rotate(-135deg)}
+  .inci{font-size:14px;color:var(--mute);padding-bottom:12px;direction:ltr;text-align:left}
+  .cta{position:sticky;bottom:0;margin:16px -16px calc(-1*(var(--safe-b) + 24px));padding:12px 16px calc(var(--safe-b) + 12px);background:linear-gradient(to top,var(--bg) 70%,rgba(255,255,255,0));display:flex;gap:10px}
+  .cta button,.cta a{flex:1;min-height:52px;padding:6px 10px;border-radius:14px;font-weight:700;display:grid;place-items:center;text-align:center;text-decoration:none;color:inherit;line-height:1.25}
+  .cta .pri{background:var(--fg);color:#fff}
+  .cta .sec{background:var(--soft)}
+  /* staff card */
+  .staff{min-height:calc(100dvh - 140px);display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
+  .staff .big{font-size:26px;font-weight:800;line-height:1.3;word-break:keep-all}
+  .staff .mid{font-size:20px;color:var(--mute);word-break:keep-all}
+  .staff .code{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--mute);direction:ltr}
+  .staff .img{width:160px;height:160px;border-radius:20px;background:var(--soft);margin:0 auto;overflow:hidden;border:1px solid var(--line)}
+  .staff .img img{width:100%;height:100%;object-fit:cover}
+  .staff .means{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;text-align:start}
+  .staff .means ul{margin:6px 0 0;padding-inline-start:20px}
+  /* receipt */
+  .rc{border:1px solid var(--line);border-radius:14px;padding:14px;font-size:15px}
+  .rc .row{padding:6px 0}
+  .rc .row .nm{flex:1;min-width:0}
+  .rc .row>:last-child{text-align:end;max-width:40%}
+  .rc .ok{color:var(--green);font-weight:700}
+  .rc .warn{color:var(--red);font-weight:700}
+  .rc .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:800}
+  .note{margin-top:12px;font-size:14px;color:var(--mute)}
+  /* settings · form */
+  .sel{position:relative;margin-top:10px}
+  .sel select{appearance:none;-webkit-appearance:none;width:100%;height:52px;padding-block:0;padding-inline:14px 44px;border:1px solid var(--line);border-radius:14px;font:inherit;background:var(--bg);color:var(--fg)}
+  .sel::after{content:"";position:absolute;inset-inline-end:18px;top:50%;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+  .field{padding:12px 0;border-bottom:1px solid var(--line)}
+  .field>span{color:var(--mute);font-size:14px}
+  .toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 24px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--fg);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:30;text-align:center}
+  .toast.on{opacity:1}
+  /* bottom sheet */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:480px;margin:0 auto;background:var(--bg);border-radius:22px 22px 0 0;padding:24px 16px calc(var(--safe-b) + 16px);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-height:88dvh;overflow-y:auto;visibility:hidden}
+  .sheet.on{transform:none;visibility:visible}
+  .sheet h2{font-size:22px;font-weight:800;margin:0 0 6px;text-wrap:balance;line-height:1.3}
+  .btn{width:100%;min-height:54px;border-radius:14px;background:var(--fg);color:#fff;font-weight:700;margin-top:16px}
+  .btn:disabled{opacity:.35}
+  .lnk{display:block;width:100%;min-height:44px;color:var(--mute);margin-top:4px}
+  .q{margin:20px 0 8px;font-weight:700}
+  .seg{display:grid;gap:8px}
+  .seg.c2{grid-template-columns:1fr 1fr}.seg.c3{grid-template-columns:1fr 1fr 1fr}
+  .seg button{min-height:48px;padding:6px 8px;border-radius:12px;background:var(--soft);font-weight:600;line-height:1.25}
+  .seg button.on{background:var(--fg);color:#fff}
+  .chk button{width:100%;min-height:48px;display:flex;align-items:center;gap:12px;text-align:start;padding:8px 0;border-bottom:1px solid var(--line)}
+  .chk button:last-child{border-bottom:0}
+  .chk button::before{content:"";flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #cfd2d9}
+  .chk button.on::before{border-color:var(--brand);background:var(--brand) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+  textarea{display:block;width:100%;min-height:76px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;color:var(--fg);resize:none;margin-top:16px;background:var(--bg)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <button class="back" id="back" data-ta="a.back" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <h1 id="title"></h1>
+    <button class="gear" id="gear" data-ta="a.settings">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="screen on" id="s-home">
+      <div class="store"><span class="dot"></span><div><b>Olive Young · <span id="storeName"></span></b><small id="storeSub"></small></div></div>
+      <button class="scanbtn" id="goScan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+        <span data-t="home.scan"></span>
+      </button>
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" data-tp="home.search" autocomplete="off"></label>
+      <div id="qres"></div>
+      <div class="quick">
+        <button id="goReceipt"><span data-t="home.receipt"></span><small data-t="home.receipt.sub"></small></button>
+        <button id="goStores"><span data-t="home.stores"></span><small data-t="home.stores.sub"></small></button>
+      </div>
+      <button class="ask" id="svCard" hidden><span><span data-t="sv.card"></span><small data-t="sv.card.sub"></small></span></button>
+      <div class="list">
+        <div class="row"><span class="k" data-t="home.pay"></span><span id="pay" style="font-size:14px"></span></div>
+        <div class="row"><span class="k" data-t="home.tax"></span><a href="#" id="taxref" style="font-size:14px" data-t="home.tax.link"></a></div>
+      </div>
+    </section>
+
+    <!-- SCAN -->
+    <section class="screen" id="s-scan">
+      <div class="cam"><div class="still" id="still"></div><div class="frame"></div><div class="line"></div><div class="hint" id="camHint"></div></div>
+      <div class="demo">
+        <p data-t="scan.demo.hand"></p><div id="demoHand"></div>
+        <p data-t="scan.demo.shelf"></p><div id="demoShelf"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="s-prod"></section>
+    <section class="screen" id="s-staff"></section>
+
+    <!-- RECEIPT -->
+    <section class="screen" id="s-receipt">
+      <div class="cam" style="height:220px"><div class="frame" style="inset:30px 44px"></div><span data-t="rc.photo" style="padding:0 60px"></span></div>
+      <div class="demo"><p data-t="rc.demo"></p><button id="rcDemo" style="display:block"><span id="rcBtn"></span><small id="rcSub"></small></button></div>
+      <div id="rcOut"></div>
+    </section>
+
+    <section class="screen" id="s-stores"></section>
+
+    <!-- SETTINGS -->
+    <section class="screen" id="s-set">
+      <div class="field"><span data-t="set.lang"></span><div class="sel"><select id="lang"></select></div></div>
+      <div class="field"><span data-t="set.cur"></span><div class="sel"><select id="cur"></select></div></div>
+      <div class="field" id="setCty" hidden><span data-t="set.country"></span><div class="sel"><select id="cty"></select></div></div>
+      <button class="ask" id="setSv" hidden style="margin-top:16px"><span data-t="set.feedback"></span></button>
+      <p class="note" data-t="set.about"></p>
+      <p class="note" id="setPriv" hidden data-t="set.privacy"></p>
+    </section>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<!-- 첫 방문: 나라 확인 -->
+<div class="sheet" id="shCty" role="dialog" aria-modal="true">
+  <h2 data-t="cty.title"></h2>
+  <div class="sel"><select id="cty1"></select></div>
+  <button class="btn" id="ctyGo" data-t="cty.go"></button>
+  <button class="lnk" id="ctySkip" data-t="cty.skip"></button>
+</div>
+<!-- 구매 후 설문 -->
+<div class="sheet" id="shSv" role="dialog" aria-modal="true">
+  <h2 data-t="sv.title"></h2>
+  <div class="q" data-t="sv.bought"></div>
+  <div class="seg c2" id="svBought"><button data-v="yes" data-t="yes"></button><button data-v="no" data-t="no"></button></div>
+  <div class="q" data-t="sv.helped"></div>
+  <div class="seg c3" id="svHelped"><button data-v="lot" data-t="sv.h.lot"></button><button data-v="little" data-t="sv.h.little"></button><button data-v="no" data-t="sv.h.no"></button></div>
+  <div class="q" data-t="sv.what"></div>
+  <div class="chk" id="svWhat">
+    <button data-v="promo" data-t="sv.w.promo"></button><button data-v="find" data-t="sv.w.find"></button><button data-v="stock" data-t="sv.w.stock"></button>
+    <button data-v="staff" data-t="sv.w.staff"></button><button data-v="info" data-t="sv.w.info"></button><button data-v="receipt" data-t="sv.w.receipt"></button>
+  </div>
+  <textarea id="svText" data-tp="sv.comment" maxlength="500"></textarea>
+  <button class="btn" id="svSend" data-t="sv.send" disabled></button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>window.I18N = { packs: {}, add(l, o) { this.packs[l] = o; } };</script>
+<script src="lang/en.js"></script>
+<script src="data.js"></script>
+<script src="config.js"></script>
+<script src="track.js"></script>
+<script>
+const D = window.OY_DATA;
+const $ = s => document.querySelector(s);
+const here = "mdt";
+const LS = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+
+// ── 언어: 기기 설정으로 정하고, 바꾸는 곳은 설정 안쪽에만 둔다 ──
+const LANGS = [["en","English"],["ko","한국어"],["ja","日本語"],["zh-Hans","简体中文"],["zh-Hant","繁體中文"],["th","ไทย"],["vi","Tiếng Việt"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["es","Español"],["fr","Français"],["de","Deutsch"],["it","Italiano"],["pt","Português"],["ru","Русский"],["ar","العربية"],["mn","Монгол"]];
+function matchLang(tag){
+  const l = (tag||"").toLowerCase();
+  if(l.startsWith("zh")) return /hant|tw|hk|mo/.test(l) ? "zh-Hant" : "zh-Hans";
+  const b = l.split("-")[0];
+  if(b==="in") return "id";
+  return LANGS.some(x=>x[0]===b) ? b : null;
+}
+function detectLang(){
+  const q = new URLSearchParams(location.search).get("lang");
+  if(q && LANGS.some(x=>x[0]===q)) return q;
+  const saved = LS.get("hs_lang"); if(saved && LANGS.some(x=>x[0]===saved)) return saved;
+  for(const l of (navigator.languages||[navigator.language])){ const m = matchLang(l); if(m) return m; }
+  return "en";
+}
+function guessRegion(){
+  for(const l of (navigator.languages||[navigator.language])){
+    try{ const loc = new Intl.Locale(l); const r = loc.region || loc.maximize().region; if(r && r!=="KR") return r; }catch{}
+  }
+  return "";
+}
+// 원화 1원당 환율. 2026-12-26 기준(open.er-api.com). 화면에는 ≈ 로만 보여 준다.
+const RATES = { USD:0.000749, JPY:0.121127, CNY:0.005011, TWD:0.024769, HKD:0.005866, SGD:0.000973, THB:0.025421, VND:19.420453, IDR:13.807189, MYR:0.003112, PHP:0.048077, EUR:0.000699, GBP:0.000585, AUD:0.001149, CAD:0.001074, RUB:0.061655, AED:0.00275, SAR:0.002808, BRL:0.004232, MXN:0.014891, INR:0.069612, MNT:2.702012 };
+const EURO = "AT BE DE ES FI FR GR IE IT NL PT".split(" ");
+const CUR_OF = { US:"USD", JP:"JPY", CN:"CNY", TW:"TWD", HK:"HKD", MO:"HKD", SG:"SGD", TH:"THB", VN:"VND", ID:"IDR", MY:"MYR", PH:"PHP", GB:"GBP", AU:"AUD", CA:"CAD", RU:"RUB", AE:"AED", SA:"SAR", BR:"BRL", MX:"MXN", IN:"INR", MN:"MNT" };
+const curOf = cc => EURO.includes(cc) ? "EUR" : (CUR_OF[cc] || "USD");
+const COUNTRIES = "CN JP TW US HK TH VN PH ID MY SG RU MN AU CA GB DE FR IN KZ UZ AE SA IT ES NL TR BR MX NZ MO MM KH LK BD NP PK AT BE CH DK FI NO SE IE PT PL CZ GR HU RO UA QA KW EG IL AR CL CO PE ZA KR".split(" ");
+
+const state = { lang: detectLang(), cur: LS.get("hs_cur") || "", cc: LS.get("hs_cc") || "", stack: ["home"], titleKey: null, titleText: "" };
+if(!state.cur || !RATES[state.cur]) state.cur = curOf(state.cc || guessRegion());
+// 오른쪽에서 왼쪽으로 쓰는 언어에서는 금액·상품명 같은 값이 뒤집히지 않게 방향을 격리한다
+const iso = s => state.lang==="ar" ? "\u2066" + s + "\u2069" : s;
+const t = (k, v={}) => (I18N.packs[state.lang]?.[k] ?? I18N.packs.en[k] ?? k).replace(/₩[\d,]+/g, iso).replace(/\{(\w+)\}/g, (m, x) => x in v ? iso(v[x]) : m);
+const num = n => n.toLocaleString("en-US");   // 매장 가격표와 같은 숫자 표기로 통일
+const krw = n => "₩" + num(n);
+const fx = n => { const v = n * RATES[state.cur]; return state.cur + " " + (v >= 100 ? num(Math.round(v)) : v.toFixed(2)); };
+const stockLabel = n => n===0 ? [t("stock.out"),"out"] : n<=3 ? [t("stock.left",{n}),"low"] : n<=8 ? [t("stock.few"),"ok"] : [t("stock.many"),"ok"];
+const zoneText = z => z ? `${z[0]} · ${t("cat."+z[1])}${z[2] ? " "+z[2] : ""}` : "";
+const promoType = p => p.promo.type==="gift" ? t("ptype.gift") : p.promo.type==="refill" ? t("ptype.refill") : p.promo.type;
+const hereStore = () => D.stores.find(s=>s.id===here);
+
+function loadLang(l){
+  return new Promise(res=>{
+    if(I18N.packs[l]) return res();
+    const s = document.createElement("script"); s.src = "lang/"+l+".js"; s.onload = s.onerror = ()=>res(); document.head.appendChild(s);
+  });
+}
+function applyStatic(){
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang==="ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent = t(el.dataset.t));
+  document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder = t(el.dataset.tp));
+  document.querySelectorAll("[data-ta]").forEach(el=>el.setAttribute("aria-label", t(el.dataset.ta)));
+  const s = hereStore();
+  $("#storeName").textContent = s.name;
+  $("#storeSub").textContent = t("home.here", { floors: "1F–"+s.floors+"F", crowd: s.crowd });
+  $("#camHint").textContent = t("scan.hint");
+  $("#rcBtn").textContent = t("rc.demo.btn", { store: s.name, time: "14:32" });
+  $("#rcSub").textContent = t("rc.demo.sub", { n: 3, total: krw(89200) });
+  renderDemoLists(); fillCountries(); setTitle();
+}
+async function setLang(l, save){
+  state.lang = l; if(save) LS.set("hs_lang", l);
+  TRACK.ctx.lang = l;
+  await loadLang(l);
+  $("#lang").value = l;
+  applyStatic();
+  const top = state.stack[state.stack.length-1];
+  if(top==="prod" || top==="staff" || top==="stores") route(top);
+  if(top==="receipt" && $("#rcOut").innerHTML) renderReceipt();
+}
+
+// ── 화면 전환 ──
+const WM = `<svg class="wm" viewBox="0 0 55 34" role="img" aria-label="HAUL SEOUL"><text x="0" y="15" textLength="55" lengthAdjust="spacingAndGlyphs">HAUL</text><text x="0" y="33" textLength="55" lengthAdjust="spacingAndGlyphs">SEOUL</text></svg>`;
+function setTitle(){
+  const el = $("#title");
+  if(state.titleKey==="home") el.innerHTML = WM + `<span class="badge">${t("demo")}</span>`;
+  else el.textContent = state.titleKey ? t(state.titleKey) : state.titleText;
+}
+function show(id, title, back=true){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));
+  $("#s-"+id).classList.add("on");
+  if(title.key){ state.titleKey = title.key; } else { state.titleKey = null; state.titleText = title.text; }
+  setTitle();
+  $("#back").hidden = !back;
+  if(state.stack[state.stack.length-1]!==id){ state.stack.push(id); TRACK.event("screen", id, { pid: (id==="prod"||id==="staff") && state.prod ? state.prod.p.id : "" }); }
+  window.scrollTo(0,0);
+}
+$("#back").onclick = ()=>{ state.stack.pop(); const prev = state.stack.pop() || "home"; route(prev); };
+function route(id, arg){
+  if(id==="home"){ show("home",{key:"home"},false); refreshSurveyCard(); }
+  else if(id==="scan") show("scan",{key:"title.scan"});
+  else if(id==="prod") renderProduct(arg||state.prod);
+  else if(id==="staff") renderStaff(state.prod);
+  else if(id==="receipt") show("receipt",{key:"title.receipt"});
+  else if(id==="stores") renderStores();
+  else if(id==="set") show("set",{key:"title.set"});
+}
+$("#gear").onclick = ()=>route("set");
+$("#goScan").onclick = ()=>route("scan");
+$("#goReceipt").onclick = ()=>route("receipt");
+$("#goStores").onclick = ()=>route("stores");
+$("#pay").textContent = D.links.payment;
+$("#taxref").onclick = e=>{ e.preventDefault(); toast(t("tax.toast"), 5200); };
+function toast(msg, ms=2600){ const el=$("#toast"); el.textContent=msg; el.classList.add("on"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"),ms); }
+
+// ── 설정 ──
+$("#lang").innerHTML = LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join("");
+$("#cur").innerHTML = Object.keys(RATES).map(c=>`<option>${c}</option>`).join("");
+$("#cur").value = state.cur;
+$("#lang").onchange = e=>{ setLang(e.target.value, true); TRACK.event("act","lang_change"); };
+$("#cur").onchange = e=>{ state.cur = e.target.value; LS.set("hs_cur", state.cur); };
+function fillCountries(){
+  let dn; try{ dn = new Intl.DisplayNames([state.lang], { type:"region" }); }catch{ dn = { of: c=>c }; }
+  const col = new Intl.Collator(state.lang);
+  const rows = COUNTRIES.map(c=>[c, dn.of(c) || c]).sort((a,b)=>col.compare(a[1],b[1]));
+  rows.push(["ZZ", t("cty.other")]);
+  const guess = state.cc || guessRegion();
+  const sel = COUNTRIES.includes(guess) ? guess : (guess ? "ZZ" : "");
+  for(const id of ["#cty","#cty1"]){ $(id).innerHTML = (sel ? "" : `<option value="" disabled>—</option>`) + rows.map(([c,n])=>`<option value="${c}">${n}</option>`).join(""); $(id).value = sel; }
+  $("#ctyGo").disabled = !sel;
+}
+function setCountry(cc){
+  state.cc = cc; LS.set("hs_cc", cc);
+  TRACK.ctx.cc = cc; TRACK.ctx.ccSet = true;
+  if(!LS.get("hs_cur")){ state.cur = curOf(cc); $("#cur").value = state.cur; }
+  $("#cty").value = cc; $("#cty1").value = cc;
+  TRACK.event("country", cc);
+}
+$("#cty").onchange = e=>setCountry(e.target.value);
+$("#cty1").onchange = ()=>{ $("#ctyGo").disabled = !$("#cty1").value; };
+
+// ── 하단 시트 ──
+function openSheet(id){ $("#scrim").classList.add("on"); $(id).classList.add("on"); }
+function closeSheet(){ $("#scrim").classList.remove("on"); document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("on")); }
+$("#scrim").onclick = ()=>{ if($("#shCty").classList.contains("on")) LS.set("hs_cc_skip","1"); closeSheet(); };
+$("#ctyGo").onclick = ()=>{ setCountry($("#cty1").value); closeSheet(); };
+$("#ctySkip").onclick = ()=>{ LS.set("hs_cc_skip","1"); closeSheet(); };
+
+// ── 구매 후 설문 ──
+const sv = { bought:"", helped:"", what:new Set() };
+function refreshSurveyCard(){
+  const due = TRACK.enabled && !LS.get("hs_sv_done") && (LS.get("hs_rc_used") || (LS.get("hs_first") && LS.get("hs_first") !== new Date().toDateString()));
+  $("#svCard").hidden = !due;
+}
+function openSurvey(){ openSheet("#shSv"); TRACK.event("act","survey_open"); }
+$("#svCard").onclick = openSurvey; $("#setSv").onclick = openSurvey;
+function seg(id, key){ $(id).onclick = e=>{ const b=e.target.closest("button"); if(!b) return; sv[key]=b.dataset.v; $(id).querySelectorAll("button").forEach(x=>x.classList.toggle("on", x===b)); $("#svSend").disabled = !(sv.bought && sv.helped); }; }
+seg("#svBought","bought"); seg("#svHelped","helped");
+$("#svWhat").onclick = e=>{ const b=e.target.closest("button"); if(!b) return; b.classList.toggle("on"); b.classList.contains("on") ? sv.what.add(b.dataset.v) : sv.what.delete(b.dataset.v); };
+$("#svSend").onclick = async ()=>{
+  $("#svSend").disabled = true;
+  const ok = await TRACK.survey({ bought: sv.bought==="yes", helped: sv.helped, what: [...sv.what], comment: $("#svText").value.trim() });
+  if(ok){ LS.set("hs_sv_done","1"); closeSheet(); refreshSurveyCard(); toast(t("sv.thanks"), 3200); }
+  else { $("#svSend").disabled = false; toast(t("sv.fail"), 3200); }
+};
+
+// ── 스캔(데모) ──
+const byId = id => D.products.find(x=>x.id===id);
+function ean13(code){
+  const L=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
+  const G=L.map(x=>[...x].reverse().map(b=>b==="1"?"0":"1").join(""));
+  const R=L.map(x=>[...x].map(b=>b==="1"?"0":"1").join(""));
+  const P=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"][+code[0]];
+  let bits="101";
+  for(let i=1;i<=6;i++) bits+= (P[i-1]==="L"?L:G)[+code[i]];
+  bits+="01010";
+  for(let i=7;i<=12;i++) bits+=R[+code[i]];
+  bits+="101";
+  let x=0, rects="";
+  for(const b of bits){ if(b==="1") rects+=`<rect x="${x}" y="0" width="1" height="${/^(0|1|2|45|46|47|48|49|92|93|94)$/.test(x)?"100":"88"}"/>`; x++; }
+  return `<svg viewBox="0 0 95 100" preserveAspectRatio="none" shape-rendering="crispEdges">${rects}</svg>`;
+}
+let scanTimer;
+function scanTo(p, ctx){
+  const cam=$(".cam"), st=$("#still");
+  st.innerHTML = `<div class="label"><b>${p.brand} · ${p.nameKo}</b><p>${(p.inci||p.name).slice(0,110)}… · 제조판매업자 ${p.brand} · 사용기한 별도표기 · 대한민국</p>${ean13(p.barcode)}<small>${p.barcode}</small></div>`;
+  st.style.setProperty("--img", `url(${p.img})`);
+  st.classList.add("on"); cam.classList.add("lock"); $("#camHint").textContent=t("scan.found");
+  clearTimeout(scanTimer);
+  scanTimer=setTimeout(()=>{ route("prod",{p,ctx}); st.classList.remove("on"); cam.classList.remove("lock"); $("#camHint").textContent=t("scan.hint"); }, 1200);
+}
+function renderDemoLists(){
+  $("#demoHand").innerHTML = ["A000001005206","A000001004193","A000001005354"].filter(byId).map(id=>{const p=byId(id);return `<button data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span>${p.brand} · ${p.name}<small>EAN ${p.barcode}</small></span></button>`}).join("");
+  $("#demoShelf").innerHTML = ["A000000258291"].map(id=>{const p=byId(id);return `<button data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span>${p.brand} · ${p.name}<small>${t("scan.shelf.sub")}</small></span></button>`}).join("");
+}
+$("#demoHand").onclick = e=>{ const b=e.target.closest("button"); if(!b) return; scanTo(byId(b.dataset.id), "hand"); };
+$("#demoShelf").onclick = e=>{ const b=e.target.closest("button"); if(!b) return; scanTo(byId(b.dataset.id), "find"); };
+
+// ── 검색 ──
+$("#q").oninput = e=>{
+  const v=e.target.value.trim().toLowerCase();
+  const r = v? D.products.filter(p=>(p.brand+" "+p.name).toLowerCase().includes(v)).slice(0,4):[];
+  $("#qres").innerHTML = r.map(p=>`<button class="row" data-id="${p.id}" style="width:100%;text-align:start;padding:10px 0;border-bottom:1px solid var(--line)"><img class="thumb" src="${p.img}" alt=""><span style="flex:1;min-width:0">${p.brand} <b>${p.name}</b></span><span class="st ${stockLabel(p.stock[here])[1]}" style="font-size:13px;text-align:end">${stockLabel(p.stock[here])[0]}</span></button>`).join("");
+};
+$("#qres").onclick = e=>{ const b=e.target.closest("button"); if(!b) return; route("prod", {p:byId(b.dataset.id), ctx:"find"}); $("#q").value=""; $("#qres").innerHTML=""; };
+
+// ── 상품 ──
+function renderProduct(arg){
+  const p = arg.p || arg, ctx = arg.ctx || state.prod?.ctx || "hand";
+  state.prod = {p, ctx};
+  const [sl, sc] = stockLabel(p.stock[here]);
+  const near = D.stores.filter(s=>s.id!==here).map(s=>({s, n:p.stock[s.id]??0})).sort((a,b)=>b.n-a.n);
+  const f = p.flags;
+  const nearRows = near.slice(0,3).map(({s,n})=>{const [l,c]=stockLabel(n);return `<div class="row"><span class="nm">${s.name}<small>${t("walk",{min:s.walkMin,crowd:s.crowd})}</small></span><span class="st ${c}">${l}</span></div>`}).join("");
+  // 손에 든 상품(hand): 이 매장 재고·위치는 묻지 않는다. 색상이 있으면 다른 호수 재고만.
+  let shadeBlock = "";
+  if(p.shades && ctx==="hand"){
+    const cur = p.name.split(" ").pop(); const ss = p.shadeStock?.[here] || {};
+    const missing = p.shades.filter(x=>(ss[x]??0)===0);
+    const elsewhere = D.stores.filter(s=>s.id!==here && (p.shadeStock?.[s.id]?.[cur]??0)>0).sort((a,b)=>a.walkMin-b.walkMin)[0];
+    shadeBlock = `<div class="stock"><div class="h">${t("shades.here")}</div><div class="sub st ${missing.includes(cur)?'out':'ok'}">${t(missing.includes(cur)?"shade.out":"shade.ok",{shade:cur})}</div>
+      ${p.shades.map(x=>{const [l,c]=stockLabel(ss[x]??0);return `<div class="shade"><b class="${x===cur?'cur':''}">${x}${p.shadeNames?.[x]?" "+p.shadeNames[x]:""}</b><span class="st ${c}">${l}</span></div>`}).join("")}
+      ${missing.includes(cur)&&elsewhere?`<div class="near"><div class="row"><span class="nm">${t("shade.at",{shade:cur,store:elsewhere.name})}<small>${t("walk",{min:elsewhere.walkMin,crowd:elsewhere.crowd})}</small></span><span class="st ok">${t("stock.in")}</span></div></div>`:""}
+    </div>`;
+  }
+  // 찾는 상품(find): 검색·빈 매대 라벨 → 이 매장 위치·재고, 없으면 옆 매장
+  const findBlock = ctx==="find" ? `<div class="stock">
+      <div class="h"><span class="dot"></span>${t("find.title")}<span class="st ${sc}">${sl}</span></div>
+      <div class="zone">${p.zone[here] ? zoneText(p.zone[here]) : t("find.none")}</div>
+      ${(p.stock[here]??0)<=3?`<div class="near">${nearRows}</div>`:""}
+    </div>` : "";
+  const flag = (on, k) => `<span class="${on?'':'no'}">${t(on ? "flag."+k : "flag."+k+".no")}</span>`;
+  $("#s-prod").innerHTML = `
+    <div class="phead"><img src="${p.img}" alt=""><div>
+    <div class="brand">${p.brand} · ${p.size}</div>
+    <h2 class="pname">${p.name}</h2>
+    <div class="pko" lang="ko">${p.nameKo}</div></div></div>
+    <div class="price"><b>${krw(p.price)}</b>${p.sale?`<s>${krw(p.listPrice)}</s><span class="off">${p.sale}%</span>`:""}<small>≈ ${fx(p.price)}</small></div>
+    ${p.promo?`<div class="promo" id="promoBox"><span class="tag">${promoType(p)}</span><div><p>${t(p.promo.note)}</p></div></div>`:""}
+    ${findBlock}${shadeBlock}
+    ${p.krOnly?`<div class="kr"><b>${t("kr.title")}</b>${t(p.krOnlyNote)}</div>`:""}
+    <div class="flags">${flag(f.fragrance,"fragrance")}${flag(f.alcohol,"alcohol")}${flag(f.essentialOil,"oil")}${f.vegan?`<span>${t("flag.vegan")}</span>`:""}${p.skin.includes("all")?`<span>${t("flag.allskin")}</span>`:""}</div>
+    ${p.rating?`<div class="rating"><b>${p.rating}</b> / 5 · ${t("rating",{n:num(p.reviewCount)})}</div>`:""}
+    ${p.inci?`<details><summary>${t("inci")}</summary><div class="inci">${p.inci}${p.inciMore?`, <span dir="auto">${t("inci.more",{n:p.inciMore})}</span>`:""}</div></details>`:""}
+    <div class="cta"><a class="sec" id="toGlobal" href="${D.links.global}" target="_blank" rel="noopener">${t("cta.online")}</a><button class="pri" id="toStaff">${t("cta.staff")}</button></div>`;
+  show("prod", {text:p.brand});
+  $("#toStaff").onclick = ()=>route("staff");
+  $("#toGlobal").onclick = ()=>TRACK.event("act","online_click",{pid:p.id});
+}
+
+// ── 직원에게 보여 주기: 큰 글씨는 한국어, 아래에 그 뜻을 손님 언어로 ──
+function renderStaff(st){
+  const p = st.p, ctx = st.ctx;
+  const shade = p.shades ? p.name.split(" ").pop() : null;
+  const ss = p.shadeStock?.[here] || {};
+  const ko = [], me = [];
+  if(ctx==="hand"){
+    if(shade && (ss[shade]??0)===0){ ko.push(`${shade}호 매장 재고(창고 포함) 확인 부탁드립니다.`); me.push(t("staff.ask.shade",{shade})); }
+    if(p.promo){ ko.push(`${p.promo.type==="gift"?"증정 기획":p.promo.type==="refill"?"리필 기획":p.promo.type} 행사 적용 여부 확인 부탁드립니다.`); me.push(t("staff.ask.promo",{promo:promoType(p)})); }
+    if(!ko.length){ ko.push("이 상품에 대해 여쭤볼 게 있습니다."); me.push(t("staff.ask.general")); }
+  } else if(p.zone[here]){
+    const z = p.zone[here]; ko.push("재고 확인 부탁드립니다.", `진열: ${z[0]} ${({skincare:"스킨케어",suncare:"선케어",serum:"세럼",makeup:"메이크업",mask:"마스크팩",lip:"립"})[z[1]]} ${z[2]}`); me.push(t("staff.ask.stock"));
+  } else { ko.push("이 매장 미취급 · 가까운 매장 안내 부탁드립니다."); me.push(t("staff.ask.near")); }
+  $("#s-staff").innerHTML = `
+    <div class="staff">
+      <div class="img"><img src="${p.img}" alt=""></div>
+      <div class="big" lang="ko" dir="ltr">${p.nameKo}${shade && !p.nameKo.endsWith(shade)?` · ${shade}호`:""}</div>
+      <div class="mid" lang="ko" dir="ltr">${ko.join("<br>")}</div>
+      <div class="code">${p.brand} · ${p.id} · EAN ${p.barcode}</div>
+      ${state.lang==="ko"?"":`<div class="means">${t("staff.means")}<ul>${me.map(x=>`<li>${x}</li>`).join("")}</ul></div>`}
+    </div>`;
+  show("staff",{key:"title.staff"});
+}
+
+function renderStores(){
+  const rows = [...D.stores].sort((a,b)=>a.crowd-b.crowd).map(s=>`<div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><span class="nm" style="flex:1;min-width:0"><b>${s.name}</b><small style="display:block;color:var(--mute);font-size:13px">${s.id===here?t("here"):t("walk.only",{min:s.walkMin})} · 1F${s.floors>1?"–"+s.floors+"F":""}</small></span><span class="st ${s.crowd>80?'out':s.crowd>60?'low':'ok'}" style="font-weight:700;text-align:end">${t("busy",{crowd:s.crowd})}</span></div>`).join("");
+  $("#s-stores").innerHTML = `<div class="list" style="margin-top:0">${rows}</div><p class="note">${t("stores.note")}</p>`;
+  show("stores",{key:"title.stores"});
+}
+
+// ── 영수증 확인(데모) ──
+function renderReceipt(){
+  const items = [
+    { p: D.products[1], qty: 1, charged: 24300, state: "ok", label: t("rc.ok.set") },
+    { p: D.products[2], qty: 1, charged: 36000, state: "warn", label: t("rc.warn") },
+    { p: D.products[0], qty: 1, charged: 28900, state: "ok", label: t("rc.ok.sale") }
+  ];
+  const total = items.reduce((a,i)=>a+i.charged,0), bad = D.products[2];
+  $("#rcOut").innerHTML = `<div class="rc" style="margin-top:14px">
+    ${items.map(i=>`<div class="row"><img class="thumb" src="${i.p.img}" alt=""><span class="nm">${i.p.brand} ${i.p.name}<small style="display:block;color:var(--mute);font-size:13px">×${i.qty} · ${krw(i.charged)}</small></span>
+      <span class="${i.state}">${i.label}</span></div>`).join("")}
+    <div class="row tot"><span class="nm">${t("rc.total")}</span><span>${krw(total)}</span></div>
+  </div>
+  <p class="note" id="rcNote">${t("rc.note",{product:bad.brand+" "+bad.name, sale:krw(bad.price), charged:krw(bad.listPrice)})}</p>
+  ${TRACK.enabled && !LS.get("hs_sv_done") ? `<button class="ask" id="rcSv"><span>${t("sv.card")}<small>${t("sv.card.sub")}</small></span></button>` : ""}`;
+  const b = $("#rcSv"); if(b) b.onclick = openSurvey;
+}
+$("#rcDemo").onclick = ()=>{ LS.set("hs_rc_used","1"); renderReceipt(); TRACK.event("act","receipt_result"); };
+
+// ── 시작 ──
+(async function start(){
+  if(!LS.get("hs_first")) LS.set("hs_first", new Date().toDateString());
+  TRACK.ctx.cc = state.cc || guessRegion(); TRACK.ctx.ccSet = !!state.cc;
+  await setLang(state.lang, false);
+  route("home");
+  $("#setCty").hidden = $("#setSv").hidden = $("#setPriv").hidden = !TRACK.enabled;
+  TRACK.visit();
+  if(TRACK.enabled && !state.cc && !LS.get("hs_cc_skip")) setTimeout(()=>openSheet("#shCty"), 500);
+})();
+</script>
+</body>
+</html>

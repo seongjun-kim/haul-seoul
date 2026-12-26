@@ -1,0 +1,144 @@
+// 기준 언어팩(영어). 다른 언어는 이 파일의 키와 {자리표시}를 그대로 따른다.
+// 주석은 번역자를 위한 맥락이다. 값만 번역한다.
+I18N.add("en", {
+  // 공통
+  "demo": "Demo",                                   // 워드마크 옆 작은 표시. 견본 데이터임을 알린다
+  "a.back": "Back",                                 // 접근성 라벨
+  "a.settings": "Settings",
+  "yes": "Yes",
+  "no": "No",
+
+  // 홈
+  "home.here": "You're here · {floors} · {crowd}% busy now",   // 지금 있는 매장. {floors}는 "1F–3F" 같은 표기
+  "home.scan": "Scan a product",                    // 큰 버튼. 바코드를 찍는다
+  "home.search": "Brand or product name in English",// 검색창 안내. 영어 이름으로만 찾을 수 있다
+  "home.receipt": "Check my receipt",               // 버튼
+  "home.receipt.sub": "Was the sale price applied?",
+  "home.stores": "Less busy store",                 // 버튼. 덜 붐비는 가까운 매장
+  "home.stores.sub": "Nearby, with stock",
+  "home.pay": "Payment",                            // 행 제목. 옆에 카드·간편결제 이름이 나온다
+  "home.tax": "Tax refund",                         // 행 제목
+  "home.tax.link": "Instant refund at the register",
+  "tax.toast": "Instant tax refund at the register for receipts from ₩15,000 to under ₩1,000,000. Bring your passport.",
+  "sv.card": "How was your shopping?",              // 홈의 설문 진입 카드
+  "sv.card.sub": "3 quick questions",
+
+  // 스캔
+  "title.scan": "Scan",
+  "scan.hint": "Point at the product barcode or the shelf label",
+  "scan.found": "Barcode found",
+  "scan.demo.hand": "Demo · product in your hand",  // 데모용 목록 제목: 손에 든 상품
+  "scan.demo.shelf": "Demo · shelf label of an empty slot", // 데모용 목록 제목: 상품이 빠진 빈 매대의 가격표
+  "scan.shelf.sub": "Shelf label · empty slot",
+
+  // 재고 표기
+  "stock.out": "Sold out",
+  "stock.left": "{n} left",                         // 남은 수량 1~3개
+  "stock.few": "In stock · 8 or fewer",
+  "stock.many": "In stock · 9+",
+  "stock.in": "In stock",
+  "walk": "{min} min walk · {crowd}% busy",         // 다른 매장까지 걸어서 걸리는 시간과 붐빔
+  "walk.only": "{min} min walk",
+  "busy": "{crowd}% busy",
+  "here": "You're here",
+
+  // 상품
+  "shades.here": "Shades in this store",            // 쿠션 파운데이션의 호수(색상)별 재고
+  "shade.out": "{shade} sold out here",
+  "shade.ok": "{shade} on the shelf",
+  "shade.at": "{shade} at {store}",                 // 다른 매장에 그 호수가 있음
+  "find.title": "Find it in this store",
+  "find.none": "Not sold at this store",
+  "kr.title": "Korean formula",                     // 한국 판매용 처방이라 해외판과 성분이 다를 수 있음
+  "flag.fragrance": "Contains fragrance",
+  "flag.fragrance.no": "Fragrance-free",
+  "flag.alcohol": "Contains alcohol",
+  "flag.alcohol.no": "Alcohol-free",
+  "flag.oil": "Contains essential oil",
+  "flag.oil.no": "No essential oils",
+  "flag.vegan": "Vegan",
+  "flag.allskin": "All skin types",
+  "rating": "{n} reviews in Korea",                 // "4.8 / 5 · 41,675 reviews in Korea" 의 뒷부분
+  "inci": "Ingredients (INCI)",
+  "inci.more": "and {n} more",                      // 성분 목록 끝. 성분명 자체는 영어 국제 표기 그대로 둔다
+  "cta.online": "Buy online",                       // 올리브영 글로벌몰로 이동
+  "cta.staff": "Show to staff",                     // 직원에게 보여 줄 한국어 화면을 연다
+
+  // 상품 구성 안내 (상자 겉면이 한국어라 관광객이 구성을 오해하는 부분)
+  "ptype.gift": "Gift set",
+  "ptype.refill": "Refill set",
+  "pn.toner": "The box includes a 200ml toner and a 20ml drop serum.",
+  "pn.sun": "This box already holds two 50ml tubes and a 30ml tone-up sun serum. You don't need to pick up a second box.", // 1+1이라 두 개를 집어야 한다고 오해하는 것을 막는다
+  "pn.serum": "The box holds a 50ml serum and a 50ml refill.",
+  "pn.cushion": "Comes with a refill and a highlighter.",
+  "pn.biodance": "The box holds eight sheets. Choose one of five types.",
+  "pn.mediheal": "The box holds eleven sheets. Choose from seven types.",
+  "kr.sun": "UV filters: Uvinul A Plus, Uvinul T 150, Tinosorb M, Iscotrizinol. These filters are not approved for sunscreens sold in the US.", // 필터 이름은 그대로 둔다
+
+  // 진열 구역
+  "cat.skincare": "Skincare",
+  "cat.suncare": "Sun care",
+  "cat.serum": "Serums",
+  "cat.makeup": "Makeup",
+  "cat.mask": "Sheet masks",
+  "cat.lip": "Lip",
+
+  // 직원에게 보여 주기 (큰 글씨는 한국어로 나오고, 아래에 그 뜻을 손님 언어로 적는다)
+  "title.staff": "Show this to staff",
+  "staff.means": "The Korean text asks the staff to:",
+  "staff.ask.shade": "check stock of shade {shade}, including the stockroom",
+  "staff.ask.promo": "confirm that the {promo} offer applies",
+  "staff.ask.general": "answer a question about this product",
+  "staff.ask.stock": "check stock of this product",
+  "staff.ask.near": "point you to a nearby store that sells it",
+
+  // 영수증 확인
+  "title.receipt": "Receipt check",
+  "rc.photo": "Take a photo of your receipt",
+  "rc.demo": "Demo · sample receipt",
+  "rc.demo.btn": "Receipt · {store} · {time}",
+  "rc.demo.sub": "{n} items · {total}",
+  "rc.ok.set": "1+1 set price",                     // 1+1 세트 가격으로 맞게 계산됨
+  "rc.ok.sale": "Sale price applied",
+  "rc.warn": "Sale price missing",                  // 할인가가 빠지고 정가로 계산됨
+  "rc.total": "Total",
+  "rc.note": "{product} is on sale for {sale}, but you were charged {charged}. Show this screen at the register.",
+
+  // 매장 목록
+  "title.stores": "Nearby stores",
+  "stores.note": "Demo data: stock and crowd levels are samples.",
+
+  // 설정
+  "title.set": "Settings",
+  "set.lang": "Language",
+  "set.cur": "Currency",
+  "set.country": "Visiting from",                   // 어느 나라에서 왔는지
+  "set.feedback": "Tell us how your shopping went", // 설문 열기
+  "set.about": "HAUL / SEOUL is an independent demo, not an official Olive Young service. Stock, shelf locations and crowd levels are sample data.",
+  "set.privacy": "Visits and answers are counted anonymously. No account, no cookies.",
+
+  // 첫 방문: 나라 확인
+  "cty.title": "Where are you visiting from?",
+  "cty.go": "Continue",
+  "cty.skip": "Skip",
+  "cty.other": "Other",                             // 나라 목록의 '기타'
+
+  // 구매 후 설문
+  "sv.title": "How was your shopping?",
+  "sv.bought": "Did you buy something today?",
+  "sv.helped": "Did this app help?",
+  "sv.h.lot": "A lot",
+  "sv.h.little": "A little",
+  "sv.h.no": "Not really",
+  "sv.what": "What helped?",                        // 아래 여섯 항목 중 여러 개 선택
+  "sv.w.promo": "Understanding sales and 1+1 sets",
+  "sv.w.find": "Finding a product in the store",
+  "sv.w.stock": "Seeing stock at nearby stores",
+  "sv.w.staff": "Showing my question to staff",
+  "sv.w.info": "Ingredients and product details",
+  "sv.w.receipt": "Checking my receipt",
+  "sv.comment": "Anything we should fix? (optional)",
+  "sv.send": "Send",
+  "sv.thanks": "Thank you. Your answer was sent.",
+  "sv.fail": "Couldn't send. Please try again."
+});
