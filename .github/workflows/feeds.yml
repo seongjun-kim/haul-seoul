@@ -2,6 +2,10 @@
 # 유튜브 데이터 API 하루 할당량 10,000 가운데 한 번에 약 2,630(26개 나라 × 101)을 쓴다.
 name: feeds
 on:
+  # 수집기나 이 작업 파일을 고쳐 올리면 두 나라만 받아 보는 것으로 동작을 확인한다
+  push:
+    branches: [main]
+    paths: [".github/**"]
   schedule:
     - cron: "23 */8 * * *"
   workflow_dispatch:
@@ -22,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: node .github/scripts/collect-feeds.mjs ${ONLY:+--only=$ONLY}
         env:
-          ONLY: ${{ inputs.only }}
+          ONLY: ${{ github.event_name == 'push' && 'JP,US' || inputs.only }}
       - name: 바뀐 목록만 올린다
         run: |
           git config user.name "github-actions[bot]"
