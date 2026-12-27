@@ -147,7 +147,9 @@
   summary::after{content:"";margin-inline-start:auto;margin-inline-end:4px;width:8px;height:8px;border-right:2px solid var(--weak);border-bottom:2px solid var(--weak);transform:translateY(-2px) rotate(45deg);transition:.2s}
   details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
   .inci{font-size:14px;line-height:1.55;color:var(--sub);padding-bottom:16px;direction:ltr;text-align:left}
-  .cta{position:sticky;bottom:0;z-index:2;margin:20px -16px calc(-1*(var(--safe-b) + 28px));padding:14px 16px calc(var(--safe-b) + 14px);background:linear-gradient(to top,var(--bg) 74%,rgba(242,244,246,0));display:flex;gap:8px}
+  /* 하단 버튼은 내용 길이와 상관없이 늘 화면 아래에 붙는다(알림은 그 위에 뜬다) */
+  .screen:has(>.cta){padding-bottom:72px}
+  .cta{position:fixed;left:0;right:0;bottom:0;z-index:2;max-width:480px;margin:0 auto;padding:14px 16px calc(var(--safe-b) + 14px);background:linear-gradient(to top,var(--bg) 74%,rgba(242,244,246,0));display:flex;gap:8px}
   .cta button,.cta a{flex:1;min-height:56px;padding:6px 12px;border-radius:16px;font-weight:700;display:grid;place-items:center;text-align:center;text-decoration:none;color:inherit;line-height:1.25}
   .cta .pri{background:var(--brand);color:#fff}
   .cta .sec{background:var(--press)}
