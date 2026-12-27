@@ -5,8 +5,8 @@
   const cfg = window.HAUL_CONFIG || {};
   const qs = new URLSearchParams(location.search);
   const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  // 로컬 미리보기·녹화용: ?sink=local 이면 이 브라우저 안에만 쌓는다
-  const b = isLocal && qs.get("sink") === "local" ? { type: "local" } : cfg.backend;
+  // 로컬 미리보기·시험·녹화는 이 브라우저 안에만 쌓는다. 로컬에서 실제 저장소로 보내 보려면 ?sink=live
+  const b = isLocal ? (qs.get("sink") === "live" ? cfg.backend : (cfg.backend || qs.get("sink") === "local" ? { type: "local" } : null)) : cfg.backend;
   const sid = Math.random().toString(36).slice(2, 10);
   const src = (qs.get("s") || "").replace(/[^\w-]/g, "").slice(0, 24); // QR·링크 구분값 (?s=md-qr1)
   const ref = (() => { try { return document.referrer ? new URL(document.referrer).hostname : ""; } catch { return ""; } })();
