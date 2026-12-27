@@ -1,5 +1,4 @@
 I18N.add("es", {
-  "demo": "Demo",
   "a.back": "Atrás",
   "a.settings": "Ajustes",
   "yes": "Sí",
@@ -22,9 +21,6 @@ I18N.add("es", {
   "title.scan": "Escanear",
   "scan.hint": "Apunta al código de barras del producto o a la etiqueta del estante",
   "scan.found": "Código de barras detectado",
-  "scan.demo.hand": "Demo · producto en tu mano",
-  "scan.demo.shelf": "Demo · etiqueta del estante de un hueco vacío",
-  "scan.shelf.sub": "Etiqueta del estante · hueco vacío",
 
   "stock.out": "Agotado",
   "stock.left": "Solo {n} en stock",
@@ -84,9 +80,6 @@ I18N.add("es", {
 
   "title.receipt": "Revisión del recibo",
   "rc.photo": "Fotografía tu recibo",
-  "rc.demo": "Demo · recibo de ejemplo",
-  "rc.demo.btn": "Recibo · {store} · {time}",
-  "rc.demo.sub": "{n} artículos · {total}",
   "rc.ok.set": "Precio del set 1+1",
   "rc.ok.sale": "Precio de oferta aplicado",
   "rc.warn": "Precio de oferta no aplicado",
@@ -94,14 +87,13 @@ I18N.add("es", {
   "rc.note": "{product} está en oferta a {sale}, pero te cobraron {charged}. Muestra esta pantalla en caja.",
 
   "title.stores": "Tiendas cercanas",
-  "stores.note": "Datos de demostración: el stock y la ocupación son de ejemplo.",
 
   "title.set": "Ajustes",
   "set.lang": "Idioma",
   "set.cur": "Moneda",
   "set.country": "País de procedencia",
   "set.feedback": "Cuéntanos qué tal tus compras",
-  "set.about": "HAUL / SEOUL es una demo independiente, no un servicio oficial de Olive Young. El stock, la ubicación en los estantes y la ocupación son datos de ejemplo.",
+  "set.about": "HAUL / SEOUL es una guía independiente, no un servicio oficial de Olive Young. El stock, la ubicación en los estantes y la ocupación son datos de ejemplo.",
   "set.privacy": "Las visitas y las respuestas se cuentan de forma anónima. Sin cuenta ni cookies.",
 
   "cty.title": "¿De qué país nos visitas?",
@@ -125,5 +117,30 @@ I18N.add("es", {
   "sv.comment": "¿Algo que debamos mejorar? (opcional)",
   "sv.send": "Enviar",
   "sv.thanks": "Gracias. Tu respuesta se ha enviado.",
-  "sv.fail": "No se pudo enviar. Inténtalo de nuevo."
+  "sv.fail": "No se pudo enviar. Inténtalo de nuevo.",
+
+  // 스캔 · 등록되지 않은 상품 · 올리브영 링크 · 픽업과 배송
+  "scan.blocked": "La cámara no está disponible. Permite el acceso a la cámara en tu navegador o escribe el número del código de barras.",
+  "scan.allow": "Activar cámara",
+  "scan.type": "Número del código de barras",
+  "code.none": "Aún no tenemos información de este producto",
+  "code.open": "Información básica de una base de datos abierta de productos. No se muestran el precio ni el stock de este producto.",
+  "code.search": "Buscar en Olive Young",
+  "code.again": "Escanear de nuevo",
+  "code.barcode": "Código de barras {code}",
+  "prod.page": "Página del producto en Olive Young (en coreano)",
+  "ord.card": "¿No está en el estante?",
+  "ord.card.sub": "Recógelo en otra tienda o recíbelo hoy en tu alojamiento",
+  "ord.title": "¿Cómo quieres recibirlo?",
+  "ord.pickup": "Recoger en tienda",
+  "ord.delivery": "Envío al alojamiento",
+  "ord.place": "Nombre o dirección del hotel",
+  "ord.name": "Nombre como en tu pasaporte",
+  "ord.go": "Obtener mi código",
+  "ord.done.pickup": "Recoger en {store}",
+  "ord.done.delivery": "Entrega hoy · {place}",
+  "ord.how.pickup": "Muestra este código y tu pasaporte en caja. Pagas al recogerlo.",
+  "ord.how.delivery": "Muestra este código en la caja de esta tienda y paga ahí mismo. Se entrega hoy en tu alojamiento.",
+  "ord.mine": "Tu código {code}",
+  "done": "Listo"
 });

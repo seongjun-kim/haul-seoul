@@ -28,7 +28,6 @@
   header h1{font-size:17px;margin:0;flex:1;font-weight:700;display:flex;align-items:center;gap:10px;min-width:0}
   .wm{height:34px;width:55px;flex:none;display:block;direction:ltr}
   .wm text{font:800 20px "Avenir Next Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;fill:var(--brand)}
-  .badge{flex:none;font-size:12px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
   header .gear{width:44px;height:44px;margin-inline-end:-12px;display:grid;place-items:center;border-radius:12px;color:var(--mute)}
   main{flex:1;padding:16px 16px calc(var(--safe-b) + 24px)}
   .screen{display:none}.screen.on{display:block}
@@ -58,29 +57,34 @@
   .ask::after{content:"";flex:none;width:8px;height:8px;border-inline-end:2px solid var(--mute);border-top:2px solid var(--mute);transform:rotate(45deg)}
   [dir=rtl] .ask::after{transform:rotate(-45deg)}
   /* scanner */
-  .cam{position:relative;height:360px;border-radius:20px;background:radial-gradient(120% 90% at 50% 40%,#3a3b42,#141417);overflow:hidden;display:grid;place-items:center;color:#aaa;font-size:14px;text-align:center}
-  .cam .still{position:absolute;inset:0;background:#223;opacity:0;transition:opacity .35s;display:grid;place-items:center;overflow:hidden}
-  .cam .still::before{content:"";position:absolute;inset:-30px;background:var(--img) center/cover;filter:blur(16px) brightness(.72)}
-  .cam .still.on{opacity:1}
-  .cam .still .label{position:relative;width:252px;background:#fff;border-radius:6px;padding:12px 14px 10px;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:rotate(-2deg);color:#222;text-align:left;direction:ltr}
-  .cam .still .label b{display:block;font-size:12px;letter-spacing:.02em}
-  .cam .still .label p{margin:4px 0 8px;font-size:7.5px;line-height:1.35;color:#444;word-break:keep-all}
-  .cam .still .label svg{display:block;width:100%;height:58px}
-  .cam .still .label small{display:block;text-align:center;font:11px ui-monospace,Menlo,monospace;letter-spacing:.12em;margin-top:2px}
-  .cam.lock .frame{border-color:var(--green);box-shadow:0 0 0 2px rgba(0,200,83,.25)}
-  .cam.lock .line{display:none}
+  .cam{position:relative;width:100%;height:min(56dvh,440px);border-radius:20px;background:#141417;overflow:hidden;display:grid;place-items:center;color:#c9cbd1;font-size:15px;text-align:center}
+  .cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cam .msg{position:relative;padding:0 36px;line-height:1.45}
   .cam .hint{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;text-align:center;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
-  .cam .frame{position:absolute;inset:60px 44px;border:2px solid rgba(255,255,255,.7);border-radius:16px}
-  .cam .line{position:absolute;left:44px;right:44px;height:2px;background:var(--brand);top:60px;animation:scan 2s ease-in-out infinite}
-  @keyframes scan{0%,100%{top:60px}50%{top:298px}}
-  .demo{margin-top:14px}
-  .demo p{margin:12px 0 8px;color:var(--mute);font-size:13px}
+  .cam .frame{position:absolute;inset:31% 10%;border:2px solid rgba(255,255,255,.85);border-radius:16px;transition:border-color .15s,box-shadow .15s}
+  #cam.live .msg{display:none}
+  #cam:not(.live) .frame,#cam:not(.live) .hint{display:none}
+  #cam.lock .frame{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,200,83,.3),0 0 0 100vmax rgba(0,0,0,.3)}
+  .search .go{flex:none;width:44px;height:44px;margin-inline-end:-10px;display:grid;place-items:center;color:var(--fg)}
+  [dir=rtl] .search .go svg{transform:scaleX(-1)}
+  .shot{height:230px}
+  .shot .frame{inset:22px 44px 92px}
+  .shot span{position:absolute;left:0;right:0;top:86px;padding:0 60px}
+  .shot i{position:absolute;bottom:18px;left:50%;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.3)}
+  .shot:active i{transform:scale(.94)}
+  .miss{padding:44px 0 8px;text-align:center}
+  .miss .num{font:600 20px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--mute);direction:ltr}
+  .miss h2{font-size:22px;margin:12px 0 0;text-wrap:balance;line-height:1.3}
+  a.ask{text-decoration:none;color:inherit;margin-top:14px}
+  .inp{display:block;width:100%;height:52px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;color:var(--fg);background:var(--bg);margin-top:10px}
+  .codebox{margin-top:16px;padding:22px 16px;border-radius:18px;background:var(--soft);text-align:center}
+  .codebox b{display:block;font:800 44px/1.1 ui-monospace,Menlo,monospace;letter-spacing:.06em;direction:ltr}
+  .codebox small{display:block;margin-top:8px;color:var(--mute);font-size:14px}
+  .kocard{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:14px;font-size:15px;line-height:1.55;word-break:keep-all;color:var(--mute)}
+  .kocard b{color:var(--fg)}
   .shade{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
   .shade:last-child{border-bottom:0}
   .shade b.cur{background:var(--fg);color:#fff;border-radius:8px;padding:2px 8px}
-  .demo button{width:100%;min-height:52px;padding:10px 14px;border-radius:12px;background:var(--soft);text-align:start;margin-bottom:8px;font-weight:600;display:flex;align-items:center;gap:12px}
-  .demo button>span{min-width:0;flex:1}
-  .demo button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
   /* product */
   .phead{display:flex;gap:14px;align-items:center}
   .phead img{width:96px;height:96px;flex:none;border-radius:16px;border:1px solid var(--line);object-fit:cover;background:var(--soft)}
@@ -199,6 +203,7 @@
         <button id="goReceipt"><span data-t="home.receipt"></span><small data-t="home.receipt.sub"></small></button>
         <button id="goStores"><span data-t="home.stores"></span><small data-t="home.stores.sub"></small></button>
       </div>
+      <button class="ask" id="ordCard" hidden><span id="ordCardT"></span></button>
       <button class="ask" id="svCard" hidden><span><span data-t="sv.card"></span><small data-t="sv.card.sub"></small></span></button>
       <div class="list">
         <div class="row"><span class="k" data-t="home.pay"></span><span id="pay" style="font-size:14px"></span></div>
@@ -208,20 +213,22 @@
 
     <!-- SCAN -->
     <section class="screen" id="s-scan">
-      <div class="cam"><div class="still" id="still"></div><div class="frame"></div><div class="line"></div><div class="hint" id="camHint"></div></div>
-      <div class="demo">
-        <p data-t="scan.demo.hand"></p><div id="demoHand"></div>
-        <p data-t="scan.demo.shelf"></p><div id="demoShelf"></div>
-      </div>
+      <div class="cam" id="cam"><video id="camV" playsinline muted></video><div class="msg" id="camMsg"></div><div class="frame"></div><div class="hint" id="camHint"></div></div>
+      <button class="btn" id="camAllow" data-t="scan.allow" hidden></button>
+      <form class="search" id="eanForm">
+        <svg width="20" height="18" viewBox="0 0 24 20" fill="currentColor"><path d="M1 1h2v18H1zM5 1h1v18H5zM8 1h3v18H8zM13 1h1v18h-1zM16 1h2v18h-2zM20 1h1v18h-1zM22 1h1v18h-1z"/></svg>
+        <input id="ean" inputmode="numeric" pattern="[0-9]*" maxlength="14" autocomplete="off" data-tp="scan.type">
+        <button class="go" id="eanGo" data-ta="cty.go" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
     </section>
 
+    <section class="screen" id="s-code"></section>
     <section class="screen" id="s-prod"></section>
     <section class="screen" id="s-staff"></section>
 
     <!-- RECEIPT -->
     <section class="screen" id="s-receipt">
-      <div class="cam" style="height:220px"><div class="frame" style="inset:30px 44px"></div><span data-t="rc.photo" style="padding:0 60px"></span></div>
-      <div class="demo"><p data-t="rc.demo"></p><button id="rcDemo" style="display:block"><span id="rcBtn"></span><small id="rcSub"></small></button></div>
+      <button class="cam shot" id="rcShot"><div class="frame"></div><span data-t="rc.photo"></span><i></i></button>
       <div id="rcOut"></div>
     </section>
 
@@ -261,6 +268,24 @@
   </div>
   <textarea id="svText" data-tp="sv.comment" maxlength="500"></textarea>
   <button class="btn" id="svSend" data-t="sv.send" disabled></button>
+</div>
+<!-- 매장 픽업 · 숙소 배송 -->
+<div class="sheet" id="shOrd" role="dialog" aria-modal="true">
+  <div id="ordForm">
+    <h2 data-t="ord.title"></h2>
+    <div class="seg c2" id="ordHow" style="margin-top:14px"><button data-v="pickup" data-t="ord.pickup"></button><button data-v="delivery" data-t="ord.delivery"></button></div>
+    <div class="sel" id="ordStoreW"><select id="ordStore"></select></div>
+    <input class="inp" id="ordPlace" data-tp="ord.place" autocomplete="off" maxlength="80" hidden>
+    <input class="inp" id="ordName" data-tp="ord.name" autocomplete="off" maxlength="40">
+    <button class="btn" id="ordGo" data-t="ord.go" disabled></button>
+  </div>
+  <div id="ordDone" hidden>
+    <h2 id="ordHead"></h2>
+    <div class="codebox"><b id="ordCode"></b><small id="ordWho"></small></div>
+    <p class="note" id="ordHowTo"></p>
+    <div class="kocard" id="ordKo" lang="ko" dir="ltr"></div>
+    <button class="btn" id="ordClose" data-t="done"></button>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -332,10 +357,10 @@ function applyStatic(){
   const s = hereStore();
   $("#storeName").textContent = s.name;
   $("#storeSub").textContent = t("home.here", { floors: "1F–"+s.floors+"F", crowd: s.crowd });
-  $("#camHint").textContent = t("scan.hint");
-  $("#rcBtn").textContent = t("rc.demo.btn", { store: s.name, time: "14:32" });
-  $("#rcSub").textContent = t("rc.demo.sub", { n: 3, total: krw(89200) });
-  renderDemoLists(); fillCountries(); setTitle();
+  $("#camHint").textContent = t($("#cam").classList.contains("lock") ? "scan.found" : "scan.hint");
+  if(!$("#camAllow").hidden) $("#camMsg").textContent = t("scan.blocked");
+  fillCountries(); setTitle(); refreshOrdCard();
+  if(ord.done && !$("#ordDone").hidden) showOrderDone();
 }
 async function setLang(l, save){
   state.lang = l; if(save) LS.set("hs_lang", l);
@@ -344,7 +369,7 @@ async function setLang(l, save){
   $("#lang").value = l;
   applyStatic();
   const top = state.stack[state.stack.length-1];
-  if(top==="prod" || top==="staff" || top==="stores") route(top);
+  if(top==="prod" || top==="staff" || top==="stores" || top==="code") route(top);
   if(top==="receipt" && $("#rcOut").innerHTML) renderReceipt();
 }
 
@@ -352,7 +377,7 @@ async function setLang(l, save){
 const WM = `<svg class="wm" viewBox="0 0 55 34" role="img" aria-label="HAUL SEOUL"><text x="0" y="15" textLength="55" lengthAdjust="spacingAndGlyphs">HAUL</text><text x="0" y="33" textLength="55" lengthAdjust="spacingAndGlyphs">SEOUL</text></svg>`;
 function setTitle(){
   const el = $("#title");
-  if(state.titleKey==="home") el.innerHTML = WM + `<span class="badge">${t("demo")}</span>`;
+  if(state.titleKey==="home") el.innerHTML = WM;
   else el.textContent = state.titleKey ? t(state.titleKey) : state.titleText;
 }
 function show(id, title, back=true){
@@ -361,15 +386,17 @@ function show(id, title, back=true){
   if(title.key){ state.titleKey = title.key; } else { state.titleKey = null; state.titleText = title.text; }
   setTitle();
   $("#back").hidden = !back;
-  if(state.stack[state.stack.length-1]!==id){ state.stack.push(id); TRACK.event("screen", id, { pid: (id==="prod"||id==="staff") && state.prod ? state.prod.p.id : "" }); }
+  if(id!=="scan") stopScan();
+  if(state.stack[state.stack.length-1]!==id){ state.stack.push(id); TRACK.event("screen", id, { pid: id==="prod" ? state.prod.p.id : id==="code" ? state.code.code : id==="staff" ? (state.staff.p?.id || state.staff.code) : "" }); }
   window.scrollTo(0,0);
 }
 $("#back").onclick = ()=>{ state.stack.pop(); const prev = state.stack.pop() || "home"; route(prev); };
 function route(id, arg){
   if(id==="home"){ show("home",{key:"home"},false); refreshSurveyCard(); }
-  else if(id==="scan") show("scan",{key:"title.scan"});
+  else if(id==="scan"){ show("scan",{key:"title.scan"}); startScan(); }
   else if(id==="prod") renderProduct(arg||state.prod);
-  else if(id==="staff") renderStaff(state.prod);
+  else if(id==="code") renderCode(arg||state.code);
+  else if(id==="staff") renderStaff(arg||state.staff||state.prod);
   else if(id==="receipt") show("receipt",{key:"title.receipt"});
   else if(id==="stores") renderStores();
   else if(id==="set") show("set",{key:"title.set"});
@@ -433,37 +460,138 @@ $("#svSend").onclick = async ()=>{
   else { $("#svSend").disabled = false; toast(t("sv.fail"), 3200); }
 };
 
-// ── 스캔(데모) ──
+// ── 스캔: 카메라로 바코드를 읽는다 ──
 const byId = id => D.products.find(x=>x.id===id);
-function ean13(code){
-  const L=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
-  const G=L.map(x=>[...x].reverse().map(b=>b==="1"?"0":"1").join(""));
-  const R=L.map(x=>[...x].map(b=>b==="1"?"0":"1").join(""));
-  const P=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"][+code[0]];
-  let bits="101";
-  for(let i=1;i<=6;i++) bits+= (P[i-1]==="L"?L:G)[+code[i]];
-  bits+="01010";
-  for(let i=7;i<=12;i++) bits+=R[+code[i]];
-  bits+="101";
-  let x=0, rects="";
-  for(const b of bits){ if(b==="1") rects+=`<rect x="${x}" y="0" width="1" height="${/^(0|1|2|45|46|47|48|49|92|93|94)$/.test(x)?"100":"88"}"/>`; x++; }
-  return `<svg viewBox="0 0 95 100" preserveAspectRatio="none" shape-rendering="crispEdges">${rects}</svg>`;
+const byCode = c => D.products.find(p=>p.barcode===c || p.codes?.includes(c));
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+const scan = { on:false, stream:null, det:null, zx:null, cv:null, rot:false };
+async function startScan(){
+  const cam = $("#cam"), v = $("#camV");
+  cam.classList.remove("lock"); $("#camHint").textContent = t("scan.hint");
+  $("#ean").value = ""; $("#eanGo").hidden = true;
+  if(scan.on) return;
+  scan.on = true;
+  try{
+    if(!navigator.mediaDevices?.getUserMedia) throw 0;
+    scan.stream = await navigator.mediaDevices.getUserMedia({ audio:false, video:{ facingMode:{ ideal:"environment" }, width:{ ideal:1280 }, height:{ ideal:720 } } });
+  }catch{
+    scan.on = false; cam.classList.remove("live");
+    $("#camMsg").textContent = t("scan.blocked"); $("#camAllow").hidden = false;
+    TRACK.event("act","scan_nocam");
+    return;
+  }
+  if(!scan.on){ stopScan(); return; }   // 권한을 묻는 동안 화면을 떠났다
+  $("#camAllow").hidden = true; cam.classList.add("live");
+  v.srcObject = scan.stream; try{ await v.play(); }catch{}
+  if(!scan.det && !scan.zx){
+    // 브라우저 내장 인식기를 먼저 쓰고, 없으면(아이폰 사파리 등) 해독 라이브러리를 불러온다
+    const forced = new URLSearchParams(location.search).get("decoder")==="zxing";
+    try{
+      if(!forced && "BarcodeDetector" in window){
+        const f = await BarcodeDetector.getSupportedFormats();
+        const want = ["ean_13","ean_8","upc_a"].filter(x=>f.includes(x));
+        if(want.includes("ean_13")) scan.det = new BarcodeDetector({ formats: want });
+      }
+    }catch{}
+    if(!scan.det) await loadZX();
+  }
+  tick();
 }
-let scanTimer;
-function scanTo(p, ctx){
-  const cam=$(".cam"), st=$("#still");
-  st.innerHTML = `<div class="label"><b>${p.brand} · ${p.nameKo}</b><p>${(p.inci||p.name).slice(0,110)}… · 제조판매업자 ${p.brand} · 사용기한 별도표기 · 대한민국</p>${ean13(p.barcode)}<small>${p.barcode}</small></div>`;
-  st.style.setProperty("--img", `url(${p.img})`);
-  st.classList.add("on"); cam.classList.add("lock"); $("#camHint").textContent=t("scan.found");
-  clearTimeout(scanTimer);
-  scanTimer=setTimeout(()=>{ route("prod",{p,ctx}); st.classList.remove("on"); cam.classList.remove("lock"); $("#camHint").textContent=t("scan.hint"); }, 1200);
+function stopScan(){
+  scan.on = false;
+  if(scan.stream){ scan.stream.getTracks().forEach(x=>x.stop()); scan.stream = null; }
+  const v = $("#camV"); if(v.srcObject) v.srcObject = null;
+  $("#cam").classList.remove("live");
 }
-function renderDemoLists(){
-  $("#demoHand").innerHTML = ["A000001005206","A000001004193","A000001005354"].filter(byId).map(id=>{const p=byId(id);return `<button data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span>${p.brand} · ${p.name}<small>EAN ${p.barcode}</small></span></button>`}).join("");
-  $("#demoShelf").innerHTML = ["A000000258291"].map(id=>{const p=byId(id);return `<button data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span>${p.brand} · ${p.name}<small>${t("scan.shelf.sub")}</small></span></button>`}).join("");
+function loadZX(){
+  return new Promise(res=>{
+    const ready = ()=>{
+      const Z = window.ZXing; if(!Z) return res();
+      const h = new Map();
+      h.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A]);
+      h.set(Z.DecodeHintType.TRY_HARDER, true);
+      scan.zx = new Z.MultiFormatReader(); scan.zx.setHints(h);
+      scan.cv = document.createElement("canvas");
+      res();
+    };
+    if(window.ZXing) return ready();
+    const el = document.createElement("script"); el.src = "vendor/zxing.min.js"; el.onload = ready; el.onerror = ()=>res(); document.head.appendChild(el);
+  });
 }
-$("#demoHand").onclick = e=>{ const b=e.target.closest("button"); if(!b) return; scanTo(byId(b.dataset.id), "hand"); };
-$("#demoShelf").onclick = e=>{ const b=e.target.closest("button"); if(!b) return; scanTo(byId(b.dataset.id), "find"); };
+function zxRead(v){
+  const Z = window.ZXing, c = scan.cv, vw = v.videoWidth, vh = v.videoHeight; if(!vw) return "";
+  // 가운데 정사각형만 읽는다. 한 번은 그대로, 다음 번은 90도 돌려서(세로로 놓인 바코드)
+  const side = Math.min(vw, vh), n = Math.min(side, 720);
+  c.width = c.height = n; scan.rot = !scan.rot;
+  const g = c.getContext("2d", { willReadFrequently:true });
+  g.save(); if(scan.rot){ g.translate(n, 0); g.rotate(Math.PI/2); }
+  g.drawImage(v, (vw-side)/2, (vh-side)/2, side, side, 0, 0, n, n); g.restore();
+  try{ return scan.zx.decodeWithState(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c)))).getText(); }catch{ return ""; }
+}
+async function tick(){
+  if(!scan.on) return;
+  const v = $("#camV"); let code = "";
+  if(v.readyState >= 2){
+    try{
+      if(scan.det){ const r = await scan.det.detect(v); code = r[0]?.rawValue || ""; }
+      else if(scan.zx) code = zxRead(v);
+    }catch{}
+  }
+  if(!scan.on) return;
+  if(/^\d{8,14}$/.test(code)) return onCode(code, true);
+  setTimeout(tick, 110);
+}
+const OPEN_DB = "https://world.openbeautyfacts.org/api/v2/product/";
+async function onCode(code, fromCam){
+  scan.on = false;
+  if(fromCam){ $("#camV").pause(); $("#cam").classList.add("lock"); $("#camHint").textContent = t("scan.found"); try{ navigator.vibrate?.(40); }catch{} }
+  const p = byCode(code);
+  if(p){
+    TRACK.event("act","scan_hit",{ pid:p.id });
+    if(fromCam) await wait(650);
+    // 이 매장 재고가 0이면 빈 매대의 가격표를 찍은 것으로 보고 위치·옆 매장 재고를 먼저 보여 준다
+    return route("prod", { p, ctx:(p.stock[here]??0)===0 ? "find" : "hand" });
+  }
+  // 등록되지 않은 상품: 공개 화장품 데이터베이스(Open Beauty Facts)에서 기본 정보를 찾는다
+  let o = null;
+  try{
+    const ac = new AbortController(); const tm = setTimeout(()=>ac.abort(), 6000);
+    const r = await fetch(OPEN_DB + code + ".json?fields=code,product_name,product_name_en,brands,quantity,image_front_small_url,ingredients_text,ingredients_text_en", { signal: ac.signal });
+    clearTimeout(tm);
+    const j = await r.json();
+    if(j.status===1 && j.product && (j.product.product_name_en || j.product.product_name)) o = j.product;
+  }catch{}
+  TRACK.event("act", o ? "scan_open" : "scan_miss", { pid:code });
+  route("code", { code, o });
+}
+$("#camAllow").onclick = ()=>startScan();
+$("#ean").oninput = e=>{ e.target.value = e.target.value.replace(/\D/g,""); $("#eanGo").hidden = e.target.value.length < 8; };
+$("#eanForm").onsubmit = e=>{ e.preventDefault(); const v = $("#ean").value; if(v.length >= 8){ $("#ean").blur(); onCode(v, false); } };
+
+// 등록되지 않은 바코드
+function renderCode(arg){
+  state.code = arg; const { code, o } = arg;
+  const name = o ? (o.product_name_en || o.product_name || "") : "";
+  const brand = o ? (o.brands || "").split(",")[0].trim() : "";
+  const inci = o ? (o.ingredients_text_en || o.ingredients_text || "") : "";
+  const img = o && /^https:\/\/images\.openbeautyfacts\.org\//.test(o.image_front_small_url || "") ? o.image_front_small_url : "";
+  const q = encodeURIComponent((brand && !name.toLowerCase().includes(brand.toLowerCase()) ? brand + " " : "") + name);
+  $("#s-code").innerHTML = o ? `
+    <div class="phead">${img ? `<img src="${esc(img)}" alt="" referrerpolicy="no-referrer">` : ""}<div>
+    <div class="brand">${esc(brand)}${o.quantity ? " · " + esc(o.quantity) : ""}</div>
+    <h2 class="pname">${esc(name)}</h2>
+    <div class="pko" dir="ltr">${t("code.barcode",{code})}</div></div></div>
+    <p class="note">${t("code.open")}</p>
+    ${inci ? `<details><summary>${t("inci")}</summary><div class="inci">${esc(inci)}</div></details>` : ""}
+    <div class="cta"><a class="sec" id="toSearch" href="https://global.oliveyoung.com/display/search?query=${q}" target="_blank" rel="noopener">${t("code.search")}</a><button class="pri" id="codeStaff">${t("cta.staff")}</button></div>`
+  : `<div class="miss"><div class="num">${code}</div><h2>${t("code.none")}</h2></div>
+    <div class="cta"><button class="sec" id="codeAgain">${t("code.again")}</button><button class="pri" id="codeStaff">${t("cta.staff")}</button></div>`;
+  show("code", brand ? { text: brand } : { key: "title.scan" });
+  $("#codeStaff").onclick = ()=>route("staff", { code, name, img });
+  const again = $("#codeAgain"); if(again) again.onclick = ()=>{ state.stack = state.stack.filter(x=>x!=="code" && x!=="scan"); route("scan"); };
+  const ts = $("#toSearch"); if(ts) ts.onclick = ()=>TRACK.event("act","search_click",{ pid:code });
+}
 
 // ── 검색 ──
 $("#q").oninput = e=>{
@@ -482,10 +610,10 @@ function renderProduct(arg){
   const f = p.flags;
   const nearRows = near.slice(0,3).map(({s,n})=>{const [l,c]=stockLabel(n);return `<div class="row"><span class="nm">${s.name}<small>${t("walk",{min:s.walkMin,crowd:s.crowd})}</small></span><span class="st ${c}">${l}</span></div>`}).join("");
   // 손에 든 상품(hand): 이 매장 재고·위치는 묻지 않는다. 색상이 있으면 다른 호수 재고만.
-  let shadeBlock = "";
+  let shadeBlock = "", shadeOut = false;
   if(p.shades && ctx==="hand"){
     const cur = p.name.split(" ").pop(); const ss = p.shadeStock?.[here] || {};
-    const missing = p.shades.filter(x=>(ss[x]??0)===0);
+    const missing = p.shades.filter(x=>(ss[x]??0)===0); shadeOut = missing.includes(cur);
     const elsewhere = D.stores.filter(s=>s.id!==here && (p.shadeStock?.[s.id]?.[cur]??0)>0).sort((a,b)=>a.walkMin-b.walkMin)[0];
     shadeBlock = `<div class="stock"><div class="h">${t("shades.here")}</div><div class="sub st ${missing.includes(cur)?'out':'ok'}">${t(missing.includes(cur)?"shade.out":"shade.ok",{shade:cur})}</div>
       ${p.shades.map(x=>{const [l,c]=stockLabel(ss[x]??0);return `<div class="shade"><b class="${x===cur?'cur':''}">${x}${p.shadeNames?.[x]?" "+p.shadeNames[x]:""}</b><span class="st ${c}">${l}</span></div>`}).join("")}
@@ -507,18 +635,34 @@ function renderProduct(arg){
     <div class="price"><b>${krw(p.price)}</b>${p.sale?`<s>${krw(p.listPrice)}</s><span class="off">${p.sale}%</span>`:""}<small>≈ ${fx(p.price)}</small></div>
     ${p.promo?`<div class="promo" id="promoBox"><span class="tag">${promoType(p)}</span><div><p>${t(p.promo.note)}</p></div></div>`:""}
     ${findBlock}${shadeBlock}
+    ${ORD && ((p.stock[here]??0)<=3 || shadeOut) ? `<button class="ask" id="ordOpen"><span>${t("ord.card")}<small>${t("ord.card.sub")}</small></span></button>` : ""}
     ${p.krOnly?`<div class="kr"><b>${t("kr.title")}</b>${t(p.krOnlyNote)}</div>`:""}
     <div class="flags">${flag(f.fragrance,"fragrance")}${flag(f.alcohol,"alcohol")}${flag(f.essentialOil,"oil")}${f.vegan?`<span>${t("flag.vegan")}</span>`:""}${p.skin.includes("all")?`<span>${t("flag.allskin")}</span>`:""}</div>
     ${p.rating?`<div class="rating"><b>${p.rating}</b> / 5 · ${t("rating",{n:num(p.reviewCount)})}</div>`:""}
     ${p.inci?`<details><summary>${t("inci")}</summary><div class="inci">${p.inci}${p.inciMore?`, <span dir="auto">${t("inci.more",{n:p.inciMore})}</span>`:""}</div></details>`:""}
-    <div class="cta"><a class="sec" id="toGlobal" href="${D.links.global}" target="_blank" rel="noopener">${t("cta.online")}</a><button class="pri" id="toStaff">${t("cta.staff")}</button></div>`;
+    <a class="ask" id="toPage" href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=${p.id}" target="_blank" rel="noopener"><span>${t("prod.page")}</span></a>
+    <div class="cta"><a class="sec" id="toGlobal" href="https://global.oliveyoung.com/display/search?query=${encodeURIComponent(p.q || p.brand+" "+p.name)}" target="_blank" rel="noopener">${t("cta.online")}</a><button class="pri" id="toStaff">${t("cta.staff")}</button></div>`;
   show("prod", {text:p.brand});
-  $("#toStaff").onclick = ()=>route("staff");
+  $("#toStaff").onclick = ()=>route("staff", {p, ctx});
   $("#toGlobal").onclick = ()=>TRACK.event("act","online_click",{pid:p.id});
+  $("#toPage").onclick = ()=>TRACK.event("act","page_click",{pid:p.id});
+  const oo = $("#ordOpen"); if(oo) oo.onclick = ()=>openOrder(p);
 }
 
 // ── 직원에게 보여 주기: 큰 글씨는 한국어, 아래에 그 뜻을 손님 언어로 ──
 function renderStaff(st){
+  state.staff = st;
+  if(st.code){
+    $("#s-staff").innerHTML = `
+    <div class="staff">
+      ${st.img ? `<div class="img"><img src="${esc(st.img)}" alt="" referrerpolicy="no-referrer"></div>` : ""}
+      <div class="big" dir="ltr">${st.name ? esc(st.name) : "바코드 " + st.code}</div>
+      <div class="mid" lang="ko" dir="ltr">이 상품에 대해 여쭤볼 게 있습니다.</div>
+      <div class="code">EAN ${st.code}</div>
+      ${state.lang==="ko" ? "" : `<div class="means">${t("staff.means")}<ul><li>${t("staff.ask.general")}</li></ul></div>`}
+    </div>`;
+    return show("staff",{key:"title.staff"});
+  }
   const p = st.p, ctx = st.ctx;
   const shade = p.shades ? p.name.split(" ").pop() : null;
   const ss = p.shadeStock?.[here] || {};
@@ -543,11 +687,60 @@ function renderStaff(st){
 
 function renderStores(){
   const rows = [...D.stores].sort((a,b)=>a.crowd-b.crowd).map(s=>`<div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><span class="nm" style="flex:1;min-width:0"><b>${s.name}</b><small style="display:block;color:var(--mute);font-size:13px">${s.id===here?t("here"):t("walk.only",{min:s.walkMin})} · 1F${s.floors>1?"–"+s.floors+"F":""}</small></span><span class="st ${s.crowd>80?'out':s.crowd>60?'low':'ok'}" style="font-weight:700;text-align:end">${t("busy",{crowd:s.crowd})}</span></div>`).join("");
-  $("#s-stores").innerHTML = `<div class="list" style="margin-top:0">${rows}</div><p class="note">${t("stores.note")}</p>`;
+  $("#s-stores").innerHTML = `<div class="list" style="margin-top:0">${rows}</div>`;
   show("stores",{key:"title.stores"});
 }
 
-// ── 영수증 확인(데모) ──
+// ── 매장 픽업 · 숙소 배송 ──
+// 주문·결제는 하지 않는다. 손님이 적은 이름·숙소는 이 화면 안에만 있고 어디로도 보내지 않는다.
+// 실제 주문이 붙기 전까지는 ?order=1 로 연 화면에서만 보인다.
+const ORD = (()=>{ try{ if(new URLSearchParams(location.search).has("order")) sessionStorage.setItem("hs_ord","1"); return sessionStorage.getItem("hs_ord")==="1"; }catch{ return false; } })();
+const ord = { how:"pickup", p:null, done:null };
+function ordCheck(){ $("#ordGo").disabled = !($("#ordName").value.trim().length >= 2 && (ord.how==="pickup" || $("#ordPlace").value.trim().length >= 3)); }
+function ordSetHow(h){
+  ord.how = h;
+  $("#ordHow").querySelectorAll("button").forEach(b=>b.classList.toggle("on", b.dataset.v===h));
+  $("#ordStoreW").hidden = h!=="pickup"; $("#ordPlace").hidden = h!=="delivery";
+  ordCheck();
+}
+function openOrder(p){
+  ord.p = p;
+  if(ord.done && ord.done.p.id===p.id){ showOrderDone(); }
+  else{
+    const shade = p.shades ? p.name.split(" ").pop() : null;
+    const has = s => shade ? (p.shadeStock?.[s.id]?.[shade] ?? 0) : (p.stock[s.id] ?? 0);
+    let list = D.stores.filter(s=>s.id!==here && has(s) > 0).sort((a,b)=>a.walkMin-b.walkMin);
+    if(!list.length) list = D.stores.filter(s=>s.id!==here);
+    $("#ordStore").innerHTML = list.map(s=>`<option value="${s.id}">${s.name} · ${t("walk.only",{min:s.walkMin})}</option>`).join("");
+    $("#ordForm").hidden = false; $("#ordDone").hidden = true;
+    ordSetHow(ord.how);
+  }
+  openSheet("#shOrd"); TRACK.event("act","order_open",{ pid:p.id });
+}
+function showOrderDone(){
+  const d = ord.done, p = d.p, st = D.stores.find(s=>s.id===d.store);
+  const shade = p.shades ? p.name.split(" ").pop() : null;
+  $("#ordHead").textContent = d.how==="pickup" ? t("ord.done.pickup",{store:st.name}) : t("ord.done.delivery",{place:d.place});
+  $("#ordCode").textContent = d.code; $("#ordWho").textContent = d.name;
+  $("#ordHowTo").textContent = t(d.how==="pickup" ? "ord.how.pickup" : "ord.how.delivery");
+  $("#ordKo").innerHTML = `<b>외국인 통합 계정 주문 · ${d.how==="pickup" ? "매장 픽업" : "오늘드림"}</b><br>${esc(p.nameKo)}${shade && !p.nameKo.endsWith(shade) ? " · " + shade + "호" : ""}<br>${d.how==="pickup" ? "픽업 매장 " + st.nameKo : "배송지 " + esc(d.place)}<br>구매자 ${esc(d.name)} · 코드 ${d.code}`;
+  $("#ordForm").hidden = true; $("#ordDone").hidden = false;
+}
+function refreshOrdCard(){
+  $("#ordCard").hidden = !ord.done;
+  if(ord.done) $("#ordCardT").textContent = t("ord.mine",{code:ord.done.code});
+}
+$("#ordHow").onclick = e=>{ const b = e.target.closest("button"); if(b) ordSetHow(b.dataset.v); };
+$("#ordName").oninput = $("#ordPlace").oninput = ordCheck;
+$("#ordGo").onclick = ()=>{
+  ord.done = { p:ord.p, how:ord.how, store:$("#ordStore").value, place:$("#ordPlace").value.trim(), name:$("#ordName").value.trim().toUpperCase(), code:"HS-" + String(Math.floor(1000 + Math.random()*9000)) };
+  TRACK.event("act","order_"+ord.how,{ pid:ord.p.id });
+  showOrderDone(); refreshOrdCard();
+};
+$("#ordClose").onclick = closeSheet;
+$("#ordCard").onclick = ()=>openOrder(ord.done.p);
+
+// ── 영수증 확인 ──
 function renderReceipt(){
   const items = [
     { p: D.products[1], qty: 1, charged: 24300, state: "ok", label: t("rc.ok.set") },
@@ -564,7 +757,7 @@ function renderReceipt(){
   ${TRACK.enabled && !LS.get("hs_sv_done") ? `<button class="ask" id="rcSv"><span>${t("sv.card")}<small>${t("sv.card.sub")}</small></span></button>` : ""}`;
   const b = $("#rcSv"); if(b) b.onclick = openSurvey;
 }
-$("#rcDemo").onclick = ()=>{ LS.set("hs_rc_used","1"); renderReceipt(); TRACK.event("act","receipt_result"); };
+$("#rcShot").onclick = ()=>{ LS.set("hs_rc_used","1"); renderReceipt(); TRACK.event("act","receipt_result"); };
 
 // ── 시작 ──
 (async function start(){

@@ -1,5 +1,4 @@
 I18N.add("ko", {
-  "demo": "데모",
   "a.back": "뒤로",
   "a.settings": "설정",
   "yes": "네",
@@ -22,9 +21,6 @@ I18N.add("ko", {
   "title.scan": "스캔",
   "scan.hint": "상품 바코드나 진열대 가격표를 비춰 주세요",
   "scan.found": "바코드를 찾았어요",
-  "scan.demo.hand": "데모 · 손에 든 상품",
-  "scan.demo.shelf": "데모 · 빈 자리의 진열대 가격표",
-  "scan.shelf.sub": "진열대 가격표 · 빈 자리",
 
   "stock.out": "품절",
   "stock.left": "{n}개 남음",
@@ -84,9 +80,6 @@ I18N.add("ko", {
 
   "title.receipt": "영수증 확인",
   "rc.photo": "영수증 사진 찍기",
-  "rc.demo": "데모 · 샘플 영수증",
-  "rc.demo.btn": "영수증 · {store} · {time}",
-  "rc.demo.sub": "상품 {n}개 · {total}",
   "rc.ok.set": "1+1 세트 가격",
   "rc.ok.sale": "할인가 적용됨",
   "rc.warn": "할인가 미적용",
@@ -94,14 +87,13 @@ I18N.add("ko", {
   "rc.note": "{product} 할인가는 {sale}인데 실제로는 {charged} 결제됐어요. 계산대에서 이 화면을 보여 주세요.",
 
   "title.stores": "가까운 매장",
-  "stores.note": "데모 데이터: 재고와 혼잡도는 예시예요.",
 
   "title.set": "설정",
   "set.lang": "언어",
   "set.cur": "통화",
   "set.country": "오신 나라",
   "set.feedback": "쇼핑이 어땠는지 알려 주세요",
-  "set.about": "HAUL / SEOUL은 Olive Young 공식 서비스가 아닌 독립 데모예요. 재고, 진열 위치, 혼잡도는 예시 데이터예요.",
+  "set.about": "HAUL / SEOUL은 Olive Young 공식 서비스가 아닌 독립 안내 서비스예요. 재고, 진열 위치, 혼잡도는 예시 데이터예요.",
   "set.privacy": "방문과 응답은 익명으로 집계해요. 계정도 쿠키도 쓰지 않아요.",
 
   "cty.title": "어느 나라에서 오셨어요?",
@@ -125,5 +117,30 @@ I18N.add("ko", {
   "sv.comment": "고쳤으면 하는 점이 있나요? (선택)",
   "sv.send": "보내기",
   "sv.thanks": "감사합니다. 응답을 보냈어요.",
-  "sv.fail": "보내지 못했어요. 다시 시도해 주세요."
+  "sv.fail": "보내지 못했어요. 다시 시도해 주세요.",
+
+  // 스캔 · 등록되지 않은 상품 · 올리브영 링크 · 픽업과 배송
+  "scan.blocked": "카메라를 쓸 수 없어요. 브라우저에서 카메라 사용을 허용하거나 바코드 번호를 입력해 주세요.",
+  "scan.allow": "카메라 켜기",
+  "scan.type": "바코드 번호",
+  "code.none": "아직 정보가 없는 상품이에요",
+  "code.open": "공개 상품 데이터베이스의 기본 정보예요. 이 상품은 가격과 재고가 표시되지 않아요.",
+  "code.search": "Olive Young에서 검색",
+  "code.again": "다시 스캔",
+  "code.barcode": "바코드 {code}",
+  "prod.page": "Olive Young 상품 페이지",
+  "ord.card": "매대에 없나요?",
+  "ord.card.sub": "다른 매장에서 픽업하거나 오늘 숙소로 받아 보세요",
+  "ord.title": "어떻게 받으시겠어요?",
+  "ord.pickup": "매장 픽업",
+  "ord.delivery": "숙소로 배송",
+  "ord.place": "호텔 이름 또는 주소",
+  "ord.name": "여권에 적힌 이름",
+  "ord.go": "코드 받기",
+  "ord.done.pickup": "{store}에서 픽업",
+  "ord.done.delivery": "오늘 배송 · {place}",
+  "ord.how.pickup": "계산대에서 이 코드와 여권을 보여 주세요. 결제는 픽업할 때 합니다.",
+  "ord.how.delivery": "이 매장 계산대에서 이 코드를 보여 주고 결제해 주세요. 오늘 숙소로 배송됩니다.",
+  "ord.mine": "내 코드 {code}",
+  "done": "완료"
 });

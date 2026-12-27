@@ -1,5 +1,4 @@
 I18N.add("zh-Hans", {
-  "demo": "演示",
   "a.back": "返回",
   "a.settings": "设置",
   "yes": "买了",
@@ -22,9 +21,6 @@ I18N.add("zh-Hans", {
   "title.scan": "扫描",
   "scan.hint": "对准商品条码或货架价签",
   "scan.found": "已识别条码",
-  "scan.demo.hand": "演示 · 手中的商品",
-  "scan.demo.shelf": "演示 · 商品已空的货架价签",
-  "scan.shelf.sub": "货架价签 · 商品已空",
 
   "stock.out": "已售罄",
   "stock.left": "仅剩{n}件",
@@ -84,9 +80,6 @@ I18N.add("zh-Hans", {
 
   "title.receipt": "小票核对",
   "rc.photo": "拍摄小票",
-  "rc.demo": "演示 · 示例小票",
-  "rc.demo.btn": "小票 · {store} · {time}",
-  "rc.demo.sub": "{n}件商品 · {total}",
   "rc.ok.set": "1+1套装价",
   "rc.ok.sale": "已按优惠价结算",
   "rc.warn": "未按优惠价结算",
@@ -94,14 +87,13 @@ I18N.add("zh-Hans", {
   "rc.note": "{product} 的优惠价为{sale}，但实际收取了{charged}。请在收银台出示此页面。",
 
   "title.stores": "附近门店",
-  "stores.note": "演示数据：库存和拥挤度均为示例。",
 
   "title.set": "设置",
   "set.lang": "语言",
   "set.cur": "货币",
   "set.country": "来自的国家/地区",
   "set.feedback": "说说这次购物的感受",
-  "set.about": "HAUL / SEOUL 是独立制作的演示，并非 Olive Young 官方服务。库存、货架位置和拥挤度均为示例数据。",
+  "set.about": "HAUL / SEOUL 是独立的指南服务，并非 Olive Young 官方服务。库存、货架位置和拥挤度均为示例数据。",
   "set.privacy": "访问和回答均匿名统计。无需账号，不使用 Cookie。",
 
   "cty.title": "您来自哪个国家或地区？",
@@ -125,5 +117,30 @@ I18N.add("zh-Hans", {
   "sv.comment": "有什么需要改进的吗？（选填）",
   "sv.send": "提交",
   "sv.thanks": "谢谢，您的回答已提交。",
-  "sv.fail": "提交失败，请重试。"
+  "sv.fail": "提交失败，请重试。",
+
+  // 스캔 · 등록되지 않은 상품 · 올리브영 링크 · 픽업과 배송
+  "scan.blocked": "无法使用摄像头。请在浏览器中允许使用摄像头，或输入条码号。",
+  "scan.allow": "开启摄像头",
+  "scan.type": "条码号",
+  "code.none": "暂无此商品的信息",
+  "code.open": "基本信息来自公开的商品数据库。此商品不显示价格和库存。",
+  "code.search": "在 Olive Young 搜索",
+  "code.again": "重新扫描",
+  "code.barcode": "条码 {code}",
+  "prod.page": "Olive Young 商品页面（韩文）",
+  "ord.card": "货架上没找到？",
+  "ord.card.sub": "可到其他门店自提，或今天送到住处",
+  "ord.title": "您想如何收货？",
+  "ord.pickup": "门店自提",
+  "ord.delivery": "配送到住处",
+  "ord.place": "酒店名称或地址",
+  "ord.name": "护照上的姓名",
+  "ord.go": "获取代码",
+  "ord.done.pickup": "到 {store} 取货",
+  "ord.done.delivery": "今日配送 · {place}",
+  "ord.how.pickup": "请在收银台出示此代码和护照。取货时付款。",
+  "ord.how.delivery": "请在本门店收银台出示此代码并付款。今天会送到您的住处。",
+  "ord.mine": "我的代码 {code}",
+  "done": "完成"
 });

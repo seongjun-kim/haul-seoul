@@ -2,7 +2,6 @@
 // 주석은 번역자를 위한 맥락이다. 값만 번역한다.
 I18N.add("en", {
   // 공통
-  "demo": "Demo",                                   // 워드마크 옆 작은 표시. 견본 데이터임을 알린다
   "a.back": "Back",                                 // 접근성 라벨
   "a.settings": "Settings",
   "yes": "Yes",
@@ -27,9 +26,6 @@ I18N.add("en", {
   "title.scan": "Scan",
   "scan.hint": "Point at the product barcode or the shelf label",
   "scan.found": "Barcode found",
-  "scan.demo.hand": "Demo · product in your hand",  // 데모용 목록 제목: 손에 든 상품
-  "scan.demo.shelf": "Demo · shelf label of an empty slot", // 데모용 목록 제목: 상품이 빠진 빈 매대의 가격표
-  "scan.shelf.sub": "Shelf label · empty slot",
 
   // 재고 표기
   "stock.out": "Sold out",
@@ -95,9 +91,6 @@ I18N.add("en", {
   // 영수증 확인
   "title.receipt": "Receipt check",
   "rc.photo": "Take a photo of your receipt",
-  "rc.demo": "Demo · sample receipt",
-  "rc.demo.btn": "Receipt · {store} · {time}",
-  "rc.demo.sub": "{n} items · {total}",
   "rc.ok.set": "1+1 set price",                     // 1+1 세트 가격으로 맞게 계산됨
   "rc.ok.sale": "Sale price applied",
   "rc.warn": "Sale price missing",                  // 할인가가 빠지고 정가로 계산됨
@@ -106,7 +99,6 @@ I18N.add("en", {
 
   // 매장 목록
   "title.stores": "Nearby stores",
-  "stores.note": "Demo data: stock and crowd levels are samples.",
 
   // 설정
   "title.set": "Settings",
@@ -114,7 +106,7 @@ I18N.add("en", {
   "set.cur": "Currency",
   "set.country": "Visiting from",                   // 어느 나라에서 왔는지
   "set.feedback": "Tell us how your shopping went", // 설문 열기
-  "set.about": "HAUL / SEOUL is an independent demo, not an official Olive Young service. Stock, shelf locations and crowd levels are sample data.",
+  "set.about": "HAUL / SEOUL is an independent guide, not an official Olive Young service. Stock, shelf locations and crowd levels are sample data.",
   "set.privacy": "Visits and answers are counted anonymously. No account, no cookies.",
 
   // 첫 방문: 나라 확인
@@ -140,5 +132,30 @@ I18N.add("en", {
   "sv.comment": "Anything we should fix? (optional)",
   "sv.send": "Send",
   "sv.thanks": "Thank you. Your answer was sent.",
-  "sv.fail": "Couldn't send. Please try again."
+  "sv.fail": "Couldn't send. Please try again.",
+
+  // 스캔 · 등록되지 않은 상품 · 올리브영 링크 · 픽업과 배송
+  "scan.blocked": "Camera isn't available. Allow camera access in your browser, or type the barcode number.",
+  "scan.allow": "Turn on camera",
+  "scan.type": "Barcode number",
+  "code.none": "We don't have details for this product yet",
+  "code.open": "Basic details from an open product database. Price and stock aren't shown for this product.",
+  "code.search": "Search on Olive Young",
+  "code.again": "Scan again",
+  "code.barcode": "Barcode {code}",
+  "prod.page": "Olive Young product page (Korean)",
+  "ord.card": "Not on the shelf?",
+  "ord.card.sub": "Pick it up at another store or get it delivered today",
+  "ord.title": "How would you like to get it?",
+  "ord.pickup": "Store pickup",
+  "ord.delivery": "Delivery to my stay",
+  "ord.place": "Hotel name or address",
+  "ord.name": "Name as on your passport",
+  "ord.go": "Get my code",
+  "ord.done.pickup": "Pick up at {store}",
+  "ord.done.delivery": "Delivery today · {place}",
+  "ord.how.pickup": "Show this code and your passport at the counter. You pay when you pick it up.",
+  "ord.how.delivery": "Show this code at the counter in this store and pay there. It is delivered to your stay today.",
+  "ord.mine": "Your code {code}",
+  "done": "Done"
 });

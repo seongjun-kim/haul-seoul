@@ -1,5 +1,4 @@
 I18N.add("zh-Hant", {
-  "demo": "示範",
   "a.back": "返回",
   "a.settings": "設定",
   "yes": "有",
@@ -22,9 +21,6 @@ I18N.add("zh-Hant", {
   "title.scan": "掃描",
   "scan.hint": "對準商品條碼或貨架價格牌",
   "scan.found": "已讀取條碼",
-  "scan.demo.hand": "示範 · 手上的商品",
-  "scan.demo.shelf": "示範 · 商品已空的貨架價格牌",
-  "scan.shelf.sub": "貨架價格牌 · 商品已空",
 
   "stock.out": "已售完",
   "stock.left": "只剩{n}件",
@@ -84,9 +80,6 @@ I18N.add("zh-Hant", {
 
   "title.receipt": "收據核對",
   "rc.photo": "拍攝收據",
-  "rc.demo": "示範 · 範例收據",
-  "rc.demo.btn": "收據 · {store} · {time}",
-  "rc.demo.sub": "{n}件商品 · {total}",
   "rc.ok.set": "1+1組合價",
   "rc.ok.sale": "已套用優惠價",
   "rc.warn": "未套用優惠價",
@@ -94,14 +87,13 @@ I18N.add("zh-Hant", {
   "rc.note": "{product} 的優惠價是{sale}，但實際收了{charged}。請在結帳櫃檯出示此畫面。",
 
   "title.stores": "附近門市",
-  "stores.note": "示範資料：庫存和擁擠度皆為範例。",
 
   "title.set": "設定",
   "set.lang": "語言",
   "set.cur": "貨幣",
   "set.country": "來自的國家/地區",
   "set.feedback": "分享這次購物的感想",
-  "set.about": "HAUL / SEOUL 是獨立製作的示範，並非 Olive Young 官方服務。庫存、貨架位置和擁擠度皆為範例資料。",
+  "set.about": "HAUL / SEOUL 是獨立的指南服務，並非 Olive Young 官方服務。庫存、貨架位置和擁擠度皆為範例資料。",
   "set.privacy": "造訪次數與回答皆以匿名方式統計。不需帳號，也不使用 Cookie。",
 
   "cty.title": "您來自哪個國家或地區？",
@@ -125,5 +117,30 @@ I18N.add("zh-Hant", {
   "sv.comment": "有什麼需要改進的地方嗎？（選填）",
   "sv.send": "送出",
   "sv.thanks": "謝謝，您的回答已送出。",
-  "sv.fail": "送出失敗，請再試一次。"
+  "sv.fail": "送出失敗，請再試一次。",
+
+  // 스캔 · 등록되지 않은 상품 · 올리브영 링크 · 픽업과 배송
+  "scan.blocked": "無法使用相機。請在瀏覽器中允許使用相機，或輸入條碼號碼。",
+  "scan.allow": "開啟相機",
+  "scan.type": "條碼號碼",
+  "code.none": "目前還沒有這項商品的資訊",
+  "code.open": "基本資訊來自公開的商品資料庫。這項商品不會顯示價格和庫存。",
+  "code.search": "在 Olive Young 搜尋",
+  "code.again": "重新掃描",
+  "code.barcode": "條碼 {code}",
+  "prod.page": "Olive Young 商品頁面（韓文）",
+  "ord.card": "架上找不到？",
+  "ord.card.sub": "可到其他門市取貨，或今天送到住宿地點",
+  "ord.title": "您想用哪種方式取貨？",
+  "ord.pickup": "門市取貨",
+  "ord.delivery": "送到住宿地點",
+  "ord.place": "飯店名稱或地址",
+  "ord.name": "護照上的姓名",
+  "ord.go": "取得代碼",
+  "ord.done.pickup": "到 {store} 取貨",
+  "ord.done.delivery": "今日配送 · {place}",
+  "ord.how.pickup": "請在結帳櫃檯出示此代碼和護照。取貨時付款。",
+  "ord.how.delivery": "請在本門市的結帳櫃檯出示此代碼並付款。今天就會送到您的住宿地點。",
+  "ord.mine": "我的代碼 {code}",
+  "done": "完成"
 });

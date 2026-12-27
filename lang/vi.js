@@ -1,5 +1,4 @@
 I18N.add("vi", {
-  "demo": "Demo",
   "a.back": "Quay lại",
   "a.settings": "Cài đặt",
   "yes": "Có",
@@ -22,9 +21,6 @@ I18N.add("vi", {
   "title.scan": "Quét",
   "scan.hint": "Hướng camera vào mã vạch sản phẩm hoặc nhãn giá trên kệ",
   "scan.found": "Đã tìm thấy mã vạch",
-  "scan.demo.hand": "Demo · sản phẩm bạn đang cầm",
-  "scan.demo.shelf": "Demo · nhãn giá của vị trí trống trên kệ",
-  "scan.shelf.sub": "Nhãn giá trên kệ · vị trí trống",
 
   "stock.out": "Hết hàng",
   "stock.left": "Còn {n} sản phẩm",
@@ -84,9 +80,6 @@ I18N.add("vi", {
 
   "title.receipt": "Kiểm tra hóa đơn",
   "rc.photo": "Chụp ảnh hóa đơn",
-  "rc.demo": "Demo · hóa đơn mẫu",
-  "rc.demo.btn": "Hóa đơn · {store} · {time}",
-  "rc.demo.sub": "{n} sản phẩm · {total}",
   "rc.ok.set": "Giá bộ 1+1",
   "rc.ok.sale": "Đã tính giá khuyến mãi",
   "rc.warn": "Chưa tính giá khuyến mãi",
@@ -94,14 +87,13 @@ I18N.add("vi", {
   "rc.note": "{product} đang có giá khuyến mãi {sale}, nhưng bạn bị tính {charged}. Hãy đưa màn hình này cho nhân viên tại quầy thanh toán.",
 
   "title.stores": "Cửa hàng gần đây",
-  "stores.note": "Dữ liệu demo: lượng hàng và mức đông chỉ là dữ liệu mẫu.",
 
   "title.set": "Cài đặt",
   "set.lang": "Ngôn ngữ",
   "set.cur": "Tiền tệ",
   "set.country": "Bạn đến từ",
   "set.feedback": "Chia sẻ về buổi mua sắm của bạn",
-  "set.about": "HAUL / SEOUL là bản demo độc lập, không phải dịch vụ chính thức của Olive Young. Lượng hàng, vị trí kệ và mức đông là dữ liệu mẫu.",
+  "set.about": "HAUL / SEOUL là trang hướng dẫn độc lập, không phải dịch vụ chính thức của Olive Young. Lượng hàng, vị trí kệ và mức đông là dữ liệu mẫu.",
   "set.privacy": "Lượt truy cập và câu trả lời được thống kê ẩn danh. Không cần tài khoản, không dùng cookie.",
 
   "cty.title": "Bạn đến từ quốc gia nào?",
@@ -125,5 +117,30 @@ I18N.add("vi", {
   "sv.comment": "Có điều gì chúng tôi nên cải thiện không? (không bắt buộc)",
   "sv.send": "Gửi",
   "sv.thanks": "Cảm ơn bạn. Câu trả lời đã được gửi.",
-  "sv.fail": "Gửi không thành công. Vui lòng thử lại."
+  "sv.fail": "Gửi không thành công. Vui lòng thử lại.",
+
+  // 스캔 · 등록되지 않은 상품 · 올리브영 링크 · 픽업과 배송
+  "scan.blocked": "Không dùng được camera. Hãy cho phép trình duyệt dùng camera hoặc nhập số mã vạch.",
+  "scan.allow": "Bật camera",
+  "scan.type": "Số mã vạch",
+  "code.none": "Chưa có thông tin về sản phẩm này",
+  "code.open": "Thông tin cơ bản từ cơ sở dữ liệu sản phẩm mở. Sản phẩm này không hiển thị giá và lượng hàng.",
+  "code.search": "Tìm trên Olive Young",
+  "code.again": "Quét lại",
+  "code.barcode": "Mã vạch {code}",
+  "prod.page": "Trang sản phẩm Olive Young (tiếng Hàn)",
+  "ord.card": "Không thấy trên kệ?",
+  "ord.card.sub": "Nhận tại cửa hàng khác hoặc giao đến chỗ ở trong hôm nay",
+  "ord.title": "Bạn muốn nhận hàng bằng cách nào?",
+  "ord.pickup": "Nhận tại cửa hàng",
+  "ord.delivery": "Giao đến chỗ ở",
+  "ord.place": "Tên khách sạn hoặc địa chỉ",
+  "ord.name": "Họ tên theo hộ chiếu",
+  "ord.go": "Nhận mã",
+  "ord.done.pickup": "Nhận hàng tại {store}",
+  "ord.done.delivery": "Giao hôm nay · {place}",
+  "ord.how.pickup": "Hãy xuất trình mã này và hộ chiếu tại quầy thanh toán. Bạn thanh toán khi nhận hàng.",
+  "ord.how.delivery": "Hãy xuất trình mã này tại quầy thanh toán của cửa hàng này và thanh toán tại đó. Hàng sẽ được giao đến chỗ ở của bạn trong hôm nay.",
+  "ord.mine": "Mã của bạn {code}",
+  "done": "Xong"
 });

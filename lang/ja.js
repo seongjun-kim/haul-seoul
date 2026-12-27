@@ -1,5 +1,4 @@
 I18N.add("ja", {
-  "demo": "デモ",
   "a.back": "戻る",
   "a.settings": "設定",
   "yes": "はい",
@@ -22,9 +21,6 @@ I18N.add("ja", {
   "title.scan": "スキャン",
   "scan.hint": "商品のバーコードか棚の値札にカメラを向けてください",
   "scan.found": "バーコードを読み取りました",
-  "scan.demo.hand": "デモ · 手に取った商品",
-  "scan.demo.shelf": "デモ · 商品がない棚の値札",
-  "scan.shelf.sub": "棚の値札 · 商品なし",
 
   "stock.out": "売り切れ",
   "stock.left": "残り{n}点",
@@ -84,9 +80,6 @@ I18N.add("ja", {
 
   "title.receipt": "レシート確認",
   "rc.photo": "レシートを撮影",
-  "rc.demo": "デモ · サンプルレシート",
-  "rc.demo.btn": "レシート · {store} · {time}",
-  "rc.demo.sub": "{n}点 · {total}",
   "rc.ok.set": "1+1セット価格",
   "rc.ok.sale": "セール価格適用済み",
   "rc.warn": "セール価格未適用",
@@ -94,14 +87,13 @@ I18N.add("ja", {
   "rc.note": "{product}のセール価格は{sale}ですが、{charged}で会計されています。レジでこの画面を見せてください。",
 
   "title.stores": "近くの店舗",
-  "stores.note": "デモデータ：在庫と混雑度はサンプルです。",
 
   "title.set": "設定",
   "set.lang": "言語",
   "set.cur": "通貨",
   "set.country": "お住まいの国・地域",
   "set.feedback": "お買い物の感想を聞かせてください",
-  "set.about": "HAUL / SEOULは独自に制作したデモで、Olive Youngの公式サービスではありません。在庫・売り場の位置・混雑度はサンプルデータです。",
+  "set.about": "HAUL / SEOULは独立したガイドサービスで、Olive Youngの公式サービスではありません。在庫・売り場の位置・混雑度はサンプルデータです。",
   "set.privacy": "訪問数と回答は匿名で集計します。アカウント登録は不要で、Cookieも使いません。",
 
   "cty.title": "どちらからお越しですか？",
@@ -125,5 +117,30 @@ I18N.add("ja", {
   "sv.comment": "改善してほしい点はありますか？（任意）",
   "sv.send": "送信",
   "sv.thanks": "ありがとうございます。回答を送信しました。",
-  "sv.fail": "送信できませんでした。もう一度お試しください。"
+  "sv.fail": "送信できませんでした。もう一度お試しください。",
+
+  // 스캔 · 등록되지 않은 상품 · 올리브영 링크 · 픽업과 배송
+  "scan.blocked": "カメラを使用できません。ブラウザでカメラの使用を許可するか、バーコード番号を入力してください。",
+  "scan.allow": "カメラをオンにする",
+  "scan.type": "バーコード番号",
+  "code.none": "この商品の情報はまだありません",
+  "code.open": "公開されている商品データベースの基本情報です。この商品の価格と在庫は表示されません。",
+  "code.search": "Olive Youngで検索",
+  "code.again": "もう一度スキャン",
+  "code.barcode": "バーコード {code}",
+  "prod.page": "Olive Youngの商品ページ（韓国語）",
+  "ord.card": "棚に見当たりませんか？",
+  "ord.card.sub": "別の店舗での受け取りか、宿泊先への当日配送を選べます",
+  "ord.title": "どのように受け取りますか？",
+  "ord.pickup": "店舗受け取り",
+  "ord.delivery": "宿泊先へ配送",
+  "ord.place": "ホテル名または住所",
+  "ord.name": "パスポートに記載の氏名",
+  "ord.go": "コードを受け取る",
+  "ord.done.pickup": "{store}で受け取り",
+  "ord.done.delivery": "本日配送 · {place}",
+  "ord.how.pickup": "レジでこのコードとパスポートを見せてください。お支払いは受け取り時です。",
+  "ord.how.delivery": "この店舗のレジでこのコードを見せて、お支払いください。本日中に宿泊先へお届けします。",
+  "ord.mine": "あなたのコード {code}",
+  "done": "完了"
 });

@@ -1,5 +1,4 @@
 I18N.add("de", {
-  "demo": "Demo",
   "a.back": "Zurück",
   "a.settings": "Einstellungen",
   "yes": "Ja",
@@ -22,9 +21,6 @@ I18N.add("de", {
   "title.scan": "Scannen",
   "scan.hint": "Kamera auf den Barcode des Produkts oder das Regaletikett richten",
   "scan.found": "Barcode erkannt",
-  "scan.demo.hand": "Demo · Produkt in der Hand",
-  "scan.demo.shelf": "Demo · Regaletikett an leerem Regalplatz",
-  "scan.shelf.sub": "Regaletikett · leerer Regalplatz",
 
   "stock.out": "Ausverkauft",
   "stock.left": "Nur noch {n} vorrätig",
@@ -84,9 +80,6 @@ I18N.add("de", {
 
   "title.receipt": "Kassenbon prüfen",
   "rc.photo": "Kassenbon fotografieren",
-  "rc.demo": "Demo · Beispiel-Kassenbon",
-  "rc.demo.btn": "Kassenbon · {store} · {time}",
-  "rc.demo.sub": "{n} Artikel · {total}",
   "rc.ok.set": "1+1-Setpreis",
   "rc.ok.sale": "Angebotspreis berechnet",
   "rc.warn": "Angebotspreis nicht berechnet",
@@ -94,14 +87,13 @@ I18N.add("de", {
   "rc.note": "{product} ist für {sale} im Angebot, berechnet wurden aber {charged}. Diesen Bildschirm bitte an der Kasse zeigen.",
 
   "title.stores": "Filialen in der Nähe",
-  "stores.note": "Demo-Daten: Bestand und Auslastung sind Beispielwerte.",
 
   "title.set": "Einstellungen",
   "set.lang": "Sprache",
   "set.cur": "Währung",
   "set.country": "Angereist aus",
   "set.feedback": "Feedback zum Einkauf geben",
-  "set.about": "HAUL / SEOUL ist eine unabhängige Demo und kein offizieller Service von Olive Young. Bestand, Regalplätze und Auslastung sind Beispieldaten.",
+  "set.about": "HAUL / SEOUL ist ein unabhängiger Guide und kein offizieller Service von Olive Young. Bestand, Regalplätze und Auslastung sind Beispieldaten.",
   "set.privacy": "Besuche und Antworten werden anonym gezählt. Kein Konto, keine Cookies.",
 
   "cty.title": "Aus welchem Land bist du zu Besuch?",
@@ -125,5 +117,30 @@ I18N.add("de", {
   "sv.comment": "Was sollten wir verbessern? (optional)",
   "sv.send": "Senden",
   "sv.thanks": "Danke. Die Antwort wurde gesendet.",
-  "sv.fail": "Senden fehlgeschlagen. Bitte erneut versuchen."
+  "sv.fail": "Senden fehlgeschlagen. Bitte erneut versuchen.",
+
+  // 스캔 · 등록되지 않은 상품 · 올리브영 링크 · 픽업과 배송
+  "scan.blocked": "Die Kamera ist nicht verfügbar. Bitte den Kamerazugriff im Browser erlauben oder die Barcode-Nummer eingeben.",
+  "scan.allow": "Kamera einschalten",
+  "scan.type": "Barcode-Nummer",
+  "code.none": "Zu diesem Produkt haben wir noch keine Details",
+  "code.open": "Basisdaten aus einer offenen Produktdatenbank. Preis und Bestand werden für dieses Produkt nicht angezeigt.",
+  "code.search": "Bei Olive Young suchen",
+  "code.again": "Erneut scannen",
+  "code.barcode": "Barcode {code}",
+  "prod.page": "Produktseite bei Olive Young (auf Koreanisch)",
+  "ord.card": "Nicht im Regal?",
+  "ord.card.sub": "In einer anderen Filiale abholen oder heute liefern lassen",
+  "ord.title": "Wie möchtest du es bekommen?",
+  "ord.pickup": "In Filiale abholen",
+  "ord.delivery": "Zur Unterkunft liefern",
+  "ord.place": "Hotelname oder Adresse",
+  "ord.name": "Name wie im Reisepass",
+  "ord.go": "Code erhalten",
+  "ord.done.pickup": "Abholung bei {store}",
+  "ord.done.delivery": "Lieferung heute · {place}",
+  "ord.how.pickup": "Diesen Code und den Reisepass bitte an der Kasse zeigen. Bezahlt wird bei der Abholung.",
+  "ord.how.delivery": "Diesen Code bitte an der Kasse dieser Filiale zeigen und dort bezahlen. Geliefert wird heute zur Unterkunft.",
+  "ord.mine": "Dein Code {code}",
+  "done": "Fertig"
 });

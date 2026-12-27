@@ -1,5 +1,4 @@
 I18N.add("id", {
-  "demo": "Demo",
   "a.back": "Kembali",
   "a.settings": "Pengaturan",
   "yes": "Ya",
@@ -22,9 +21,6 @@ I18N.add("id", {
   "title.scan": "Scan",
   "scan.hint": "Arahkan kamera ke barcode produk atau label harga di rak",
   "scan.found": "Barcode ditemukan",
-  "scan.demo.hand": "Demo · produk di tanganmu",
-  "scan.demo.shelf": "Demo · label harga di rak yang kosong",
-  "scan.shelf.sub": "Label harga rak · rak kosong",
 
   "stock.out": "Stok habis",
   "stock.left": "Sisa {n}",
@@ -84,9 +80,6 @@ I18N.add("id", {
 
   "title.receipt": "Cek struk",
   "rc.photo": "Foto strukmu",
-  "rc.demo": "Demo · contoh struk",
-  "rc.demo.btn": "Struk · {store} · {time}",
-  "rc.demo.sub": "{n} barang · {total}",
   "rc.ok.set": "Harga set 1+1",
   "rc.ok.sale": "Harga promo sudah diterapkan",
   "rc.warn": "Harga promo belum diterapkan",
@@ -94,14 +87,13 @@ I18N.add("id", {
   "rc.note": "{product} sedang promo seharga {sale}, tetapi kamu ditagih {charged}. Tunjukkan layar ini di kasir.",
 
   "title.stores": "Toko terdekat",
-  "stores.note": "Data demo: stok dan tingkat keramaian hanya contoh.",
 
   "title.set": "Pengaturan",
   "set.lang": "Bahasa",
   "set.cur": "Mata uang",
   "set.country": "Asal negara",
   "set.feedback": "Ceritakan pengalaman belanjamu",
-  "set.about": "HAUL / SEOUL adalah demo independen, bukan layanan resmi Olive Young. Stok, lokasi rak, dan tingkat keramaian adalah data contoh.",
+  "set.about": "HAUL / SEOUL adalah panduan independen, bukan layanan resmi Olive Young. Stok, lokasi rak, dan tingkat keramaian adalah data contoh.",
   "set.privacy": "Kunjungan dan jawaban dihitung secara anonim. Tanpa akun, tanpa cookie.",
 
   "cty.title": "Kamu datang dari negara mana?",
@@ -125,5 +117,30 @@ I18N.add("id", {
   "sv.comment": "Ada yang perlu kami perbaiki? (opsional)",
   "sv.send": "Kirim",
   "sv.thanks": "Terima kasih. Jawabanmu sudah terkirim.",
-  "sv.fail": "Gagal mengirim. Silakan coba lagi."
+  "sv.fail": "Gagal mengirim. Silakan coba lagi.",
+
+  // 스캔 · 등록되지 않은 상품 · 올리브영 링크 · 픽업과 배송
+  "scan.blocked": "Kamera tidak bisa digunakan. Izinkan akses kamera di browser, atau ketik nomor barcode.",
+  "scan.allow": "Nyalakan kamera",
+  "scan.type": "Nomor barcode",
+  "code.none": "Kami belum punya info produk ini",
+  "code.open": "Info dasar dari database produk terbuka. Harga dan stok tidak ditampilkan untuk produk ini.",
+  "code.search": "Cari di Olive Young",
+  "code.again": "Scan lagi",
+  "code.barcode": "Barcode {code}",
+  "prod.page": "Halaman produk Olive Young (bahasa Korea)",
+  "ord.card": "Tidak ada di rak?",
+  "ord.card.sub": "Ambil di toko lain atau minta diantar ke penginapanmu hari ini",
+  "ord.title": "Bagaimana kamu ingin menerimanya?",
+  "ord.pickup": "Ambil di toko",
+  "ord.delivery": "Antar ke penginapan",
+  "ord.place": "Nama hotel atau alamat",
+  "ord.name": "Nama sesuai paspor",
+  "ord.go": "Dapatkan kode",
+  "ord.done.pickup": "Ambil di {store}",
+  "ord.done.delivery": "Diantar hari ini · {place}",
+  "ord.how.pickup": "Tunjukkan kode ini dan paspormu di kasir. Pembayaran dilakukan saat kamu mengambil barang.",
+  "ord.how.delivery": "Tunjukkan kode ini di kasir toko ini dan bayar di sana. Barang diantar ke penginapanmu hari ini.",
+  "ord.mine": "Kodemu {code}",
+  "done": "Selesai"
 });
