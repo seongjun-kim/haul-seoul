@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: "23 */8 * * *"
   workflow_dispatch:
+    inputs:
+      only:
+        description: "나라 코드(쉼표로 구분). 비우면 전체"
+        required: false
 permissions:
   contents: write
 concurrency:
@@ -16,7 +20,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: node .github/scripts/collect-feeds.mjs
+      - run: node .github/scripts/collect-feeds.mjs ${ONLY:+--only=$ONLY}
+        env:
+          ONLY: ${{ inputs.only }}
       - name: 바뀐 목록만 올린다
         run: |
           git config user.name "github-actions[bot]"
