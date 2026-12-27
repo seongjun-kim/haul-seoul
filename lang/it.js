@@ -142,5 +142,22 @@ I18N.add("it", {
   "ord.how.pickup": "Mostra questo codice e il passaporto in cassa. Paghi al momento del ritiro.",
   "ord.how.delivery": "Mostra questo codice alla cassa di questo negozio e paga lì. L'ordine viene consegnato oggi al tuo alloggio.",
   "ord.mine": "Il tuo codice {code}",
-  "done": "Fine"
+  "done": "Fine",
+  "picks.card": "Prodotti dai video YouTube",
+  "title.picks": "Visti nei video",
+  "picks.paste": "Incolla un link YouTube",
+  "picks.h.creators": "Scelti dai creator",
+  "picks.h.mine": "I tuoi video",
+  "picks.count": "{n} prodotti",
+  "picks.bad": "Il link YouTube non si apre. Controllalo e riprova.",
+  "picks.none": "Ancora nessun prodotto trovato in questo video. Cerca e aggiungi quelli che hai visto.",
+  "clip.watch": "Guarda su YouTube",
+  "clip.saveall": "Salva tutti",
+  "title.list": "La mia lista",
+  "list.open": "La mia lista · {n}",
+  "list.empty": "Salva i prodotti di un video e scopri dove trovarli.",
+  "list.add": "Salva nella mia lista",
+  "list.remove": "Rimuovi dalla mia lista",
+  "list.saved": "Salvato nella mia lista",
+  "pn.pad": "La confezione contiene 70 pad e 10 pad extra."
 });

@@ -3,5 +3,5 @@
 // Supabase:   { type: "supabase", url: "https://xxxx.supabase.co", anonKey: "..." }
 // 두 값 모두 브라우저에 공개되는 값이다. 쓰기만 허용하는 규칙은 backend/ 폴더에 있다.
 window.HAUL_CONFIG = {
-  backend: null
+  backend: { type: "firestore", projectId: "haul-seoul-2tqiy", apiKey: "AIzaSyDTmEuhK3JTfOvmE9ClwyGhSYEo8J7-Aqc" }
 };

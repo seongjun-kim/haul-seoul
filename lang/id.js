@@ -142,5 +142,22 @@ I18N.add("id", {
   "ord.how.pickup": "Tunjukkan kode ini dan paspormu di kasir. Pembayaran dilakukan saat kamu mengambil barang.",
   "ord.how.delivery": "Tunjukkan kode ini di kasir toko ini dan bayar di sana. Barang diantar ke penginapanmu hari ini.",
   "ord.mine": "Kodemu {code}",
-  "done": "Selesai"
+  "done": "Selesai",
+  "picks.card": "Produk dari video YouTube",
+  "title.picks": "Pilihan dari video",
+  "picks.paste": "Tempel link YouTube",
+  "picks.h.creators": "Pilihan kreator",
+  "picks.h.mine": "Video kamu",
+  "picks.count": "{n} produk",
+  "picks.bad": "Link YouTube itu tidak bisa dibuka. Cek link-nya lalu coba lagi.",
+  "picks.none": "Belum ada produk yang ditemukan dari video ini. Cari dan tambahkan produk yang kamu lihat.",
+  "clip.watch": "Tonton di YouTube",
+  "clip.saveall": "Simpan semua",
+  "title.list": "Daftar saya",
+  "list.open": "Daftar saya · {n}",
+  "list.empty": "Simpan produk dari video dan lihat di mana bisa membelinya.",
+  "list.add": "Simpan ke daftar saya",
+  "list.remove": "Hapus dari daftar saya",
+  "list.saved": "Disimpan ke daftar saya",
+  "pn.pad": "Kotak berisi 70 pad dan 10 pad tambahan."
 });

@@ -142,5 +142,22 @@ I18N.add("fr", {
   "ord.how.pickup": "Présentez ce code et votre passeport en caisse. Vous payez au moment du retrait.",
   "ord.how.delivery": "Présentez ce code à la caisse de ce magasin et payez sur place. Votre commande sera livrée aujourd'hui à votre hébergement.",
   "ord.mine": "Votre code {code}",
-  "done": "Terminé"
+  "done": "Terminé",
+  "picks.card": "Produits vus sur YouTube",
+  "title.picks": "Vus en vidéo",
+  "picks.paste": "Collez un lien YouTube",
+  "picks.h.creators": "Sélection des créateurs",
+  "picks.h.mine": "Vos vidéos",
+  "picks.count": "{n} produits",
+  "picks.bad": "Ce lien YouTube ne s’ouvre pas. Vérifiez le lien et réessayez.",
+  "picks.none": "Aucun produit trouvé dans cette vidéo pour l’instant. Cherchez et ajoutez ceux que vous avez vus.",
+  "clip.watch": "Regarder sur YouTube",
+  "clip.saveall": "Tout enregistrer",
+  "title.list": "Ma liste",
+  "list.open": "Ma liste · {n}",
+  "list.empty": "Enregistrez les produits d’une vidéo pour voir où les trouver.",
+  "list.add": "Ajouter à ma liste",
+  "list.remove": "Retirer de ma liste",
+  "list.saved": "Ajouté à ma liste",
+  "pn.pad": "La boîte contient 70 pads et 10 pads supplémentaires."
 });

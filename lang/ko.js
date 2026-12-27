@@ -142,5 +142,22 @@ I18N.add("ko", {
   "ord.how.pickup": "계산대에서 이 코드와 여권을 보여 주세요. 결제는 픽업할 때 합니다.",
   "ord.how.delivery": "이 매장 계산대에서 이 코드를 보여 주고 결제해 주세요. 오늘 숙소로 배송됩니다.",
   "ord.mine": "내 코드 {code}",
-  "done": "완료"
+  "done": "완료",
+  "picks.card": "유튜브 영상 속 추천템",
+  "title.picks": "영상 추천템",
+  "picks.paste": "유튜브 링크 붙여넣기",
+  "picks.h.creators": "크리에이터 추천",
+  "picks.h.mine": "내가 넣은 영상",
+  "picks.count": "상품 {n}개",
+  "picks.bad": "유튜브 링크가 열리지 않아요. 링크를 확인해 주세요.",
+  "picks.none": "이 영상에서 찾은 상품이 아직 없어요. 본 상품을 검색해서 담아 주세요.",
+  "clip.watch": "유튜브에서 보기",
+  "clip.saveall": "모두 담기",
+  "title.list": "내 목록",
+  "list.open": "내 목록 · {n}",
+  "list.empty": "영상 속 상품을 담으면 어디서 살 수 있는지 보여 드려요.",
+  "list.add": "내 목록에 담기",
+  "list.remove": "내 목록에서 빼기",
+  "list.saved": "내 목록에 담았어요",
+  "pn.pad": "상자에 패드 70매와 추가 패드 10매가 들어 있어요."
 });

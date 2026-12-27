@@ -157,5 +157,22 @@ I18N.add("en", {
   "ord.how.pickup": "Show this code and your passport at the counter. You pay when you pick it up.",
   "ord.how.delivery": "Show this code at the counter in this store and pay there. It is delivered to your stay today.",
   "ord.mine": "Your code {code}",
-  "done": "Done"
+  "done": "Done",
+  "picks.card": "Products from YouTube videos",
+  "title.picks": "Video picks",
+  "picks.paste": "Paste a YouTube link",
+  "picks.h.creators": "Creator picks",
+  "picks.h.mine": "Your videos",
+  "picks.count": "{n} products",
+  "picks.bad": "That YouTube link didn't open. Check the link and try again.",
+  "picks.none": "No products found from this video yet. Search and add the ones you saw.",
+  "clip.watch": "Watch on YouTube",
+  "clip.saveall": "Save all",
+  "title.list": "My list",
+  "list.open": "My list · {n}",
+  "list.empty": "Save products from a video and see where to get each one.",
+  "list.add": "Save to my list",
+  "list.remove": "Remove from my list",
+  "list.saved": "Saved to my list",
+  "pn.pad": "The box includes 70 pads and 10 extra pads."
 });

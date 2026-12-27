@@ -2,6 +2,7 @@
 // 실제 값: 상품명·용량·가격·할인율·구성·옵션·전성분·평점·리뷰 수·썸네일 (oliveyoung.co.kr 온라인몰, 2026-12-26 열람. 매장 가격은 다를 수 있다)
 // 문구(구성 안내·구역 이름)는 lang/*.js 언어팩의 키로 둔다.
 // 견본 값: 매장별 재고·진열 위치·붐빔·바코드. 실제 상자의 바코드를 알게 되면 상품의 codes 배열에 더한다.
+// 넘버즈인 패드의 바코드만 실제 값이다(상자에 인쇄된 번호. 유튜브 영상 Tc02j-MdnTM 의 스캔 장면에서 읽음, 2026-12-27).
 // q: 올리브영 글로벌몰 검색어.
 window.OY_DATA = {
   stores: [
@@ -89,6 +90,18 @@ window.OY_DATA = {
       krOnly: false, flags: { fragrance: false, alcohol: false, essentialOil: false, vegan: false }, skin: ["all"],
       stock: { mdt: 20, mdc: 18, mds: 11, hdt: 16 },
       zone: { mdt: ["1F", "mask", "K-1"], mdc: ["2F", "mask", ""], mds: ["1F", "mask", ""], hdt: ["1F", "mask", "K-1"] }
+    },
+    {
+      id: "A000000177758", barcode: "8809652581514", q: "numbuzin No.1 Centella Re-Leaf Green Toner Pad", img: "assets/products/numbuzin-no1-pad.jpg",
+      brand: "numbuzin", name: "No.1 Centella Re-Leaf Green Toner Pad", nameKo: "1번 시카 갈아만든 초록패드 70매 기획 (+10매)",
+      size: "70 pads + 10", price: 18900, listPrice: 26000, sale: 27,
+      promo: { type: "gift", note: "pn.pad" },
+      krOnly: false,
+      flags: { fragrance: false, alcohol: false, essentialOil: true, vegan: false },
+      skin: [], rating: 4.8, reviewCount: 31505,
+      inci: "Water, 1,2-Hexanediol, Butylene Glycol, Glycerin, Dipropylene Glycol, Propanediol, Glycyrrhiza Glabra (Licorice) Root Extract, Ethylhexylglycerin, Carbomer, Hydroxyethylcellulose, Houttuynia Cordata Extract, Centella Asiatica Extract, Polyglyceryl-10 Laurate, Polyglyceryl-10 Myristate, Arginine, Allantoin, Disodium EDTA, Polygonum Multiflorum Extract, Ricinus Communis (Castor) Seed Oil, Betaine, Hyacinthus Orientalis (Hyacinth) Extract, Panthenol, Nymphaea Alba Flower Extract, Citrus Paradisi (Grapefruit) Peel Oil, Pelargonium Graveolens Flower Oil, Melaleuca Alternifolia (Tea Tree) Leaf Oil, Rosmarinus Officinalis (Rosemary) Leaf Oil",
+      stock: { mdt: 6, mdc: 10, mds: 0, hdt: 12 },
+      zone: { mdt: ["1F", "skincare", "A-5"], mdc: ["1F", "skincare", ""], hdt: ["1F", "skincare", "B-2"] }
     }
   ],
   // 결제 수단 이름은 번역하지 않는다

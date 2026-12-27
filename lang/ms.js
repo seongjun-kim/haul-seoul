@@ -142,5 +142,22 @@ I18N.add("ms", {
   "ord.how.pickup": "Tunjukkan kod ini dan pasport anda di kaunter bayaran. Bayaran dibuat semasa anda mengambil barang.",
   "ord.how.delivery": "Tunjukkan kod ini di kaunter bayaran kedai ini dan bayar di sana. Barang akan dihantar ke penginapan anda hari ini.",
   "ord.mine": "Kod anda {code}",
-  "done": "Selesai"
+  "done": "Selesai",
+  "picks.card": "Produk daripada video YouTube",
+  "title.picks": "Pilihan video",
+  "picks.paste": "Tampal pautan YouTube",
+  "picks.h.creators": "Pilihan pencipta",
+  "picks.h.mine": "Video anda",
+  "picks.count": "{n} produk",
+  "picks.bad": "Pautan YouTube itu tidak dapat dibuka. Semak pautan dan cuba lagi.",
+  "picks.none": "Belum ada produk ditemui daripada video ini. Cari dan tambah produk yang anda lihat.",
+  "clip.watch": "Tonton di YouTube",
+  "clip.saveall": "Simpan semua",
+  "title.list": "Senarai saya",
+  "list.open": "Senarai saya · {n}",
+  "list.empty": "Simpan produk daripada video dan lihat di mana boleh mendapatkannya.",
+  "list.add": "Simpan ke senarai saya",
+  "list.remove": "Buang daripada senarai saya",
+  "list.saved": "Disimpan ke senarai saya",
+  "pn.pad": "Kotak ini mengandungi 70 pad dan 10 pad tambahan."
 });

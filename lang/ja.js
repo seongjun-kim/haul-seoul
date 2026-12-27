@@ -142,5 +142,22 @@ I18N.add("ja", {
   "ord.how.pickup": "レジでこのコードとパスポートを見せてください。お支払いは受け取り時です。",
   "ord.how.delivery": "この店舗のレジでこのコードを見せて、お支払いください。本日中に宿泊先へお届けします。",
   "ord.mine": "あなたのコード {code}",
-  "done": "完了"
+  "done": "完了",
+  "picks.card": "YouTube動画の紹介アイテム",
+  "title.picks": "動画のおすすめ",
+  "picks.paste": "YouTubeのリンクを貼り付け",
+  "picks.h.creators": "クリエイターのおすすめ",
+  "picks.h.mine": "追加した動画",
+  "picks.count": "商品{n}点",
+  "picks.bad": "YouTubeのリンクを開けませんでした。リンクを確認してもう一度お試しください。",
+  "picks.none": "この動画の商品はまだ見つかっていません。気になった商品を検索して追加してください。",
+  "clip.watch": "YouTubeで見る",
+  "clip.saveall": "すべて追加",
+  "title.list": "マイリスト",
+  "list.open": "マイリスト · {n}",
+  "list.empty": "動画の商品を追加すると、どこで買えるかがわかります。",
+  "list.add": "マイリストに追加",
+  "list.remove": "マイリストから削除",
+  "list.saved": "マイリストに追加しました",
+  "pn.pad": "箱にはパッド70枚と追加パッド10枚が入っています。"
 });

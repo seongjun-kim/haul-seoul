@@ -142,5 +142,22 @@ I18N.add("vi", {
   "ord.how.pickup": "Hãy xuất trình mã này và hộ chiếu tại quầy thanh toán. Bạn thanh toán khi nhận hàng.",
   "ord.how.delivery": "Hãy xuất trình mã này tại quầy thanh toán của cửa hàng này và thanh toán tại đó. Hàng sẽ được giao đến chỗ ở của bạn trong hôm nay.",
   "ord.mine": "Mã của bạn {code}",
-  "done": "Xong"
+  "done": "Xong",
+  "picks.card": "Sản phẩm trong video YouTube",
+  "title.picks": "Gợi ý từ video",
+  "picks.paste": "Dán link YouTube",
+  "picks.h.creators": "Nhà sáng tạo gợi ý",
+  "picks.h.mine": "Video của bạn",
+  "picks.count": "{n} sản phẩm",
+  "picks.bad": "Không mở được link YouTube này. Hãy kiểm tra link rồi thử lại.",
+  "picks.none": "Chưa tìm thấy sản phẩm nào trong video này. Hãy tìm và thêm những món bạn đã thấy.",
+  "clip.watch": "Xem trên YouTube",
+  "clip.saveall": "Lưu tất cả",
+  "title.list": "Danh sách của tôi",
+  "list.open": "Danh sách của tôi · {n}",
+  "list.empty": "Lưu sản phẩm trong video để xem từng món mua ở đâu.",
+  "list.add": "Lưu vào danh sách của tôi",
+  "list.remove": "Xóa khỏi danh sách của tôi",
+  "list.saved": "Đã lưu vào danh sách của tôi",
+  "pn.pad": "Hộp gồm 70 miếng pad và thêm 10 miếng pad."
 });

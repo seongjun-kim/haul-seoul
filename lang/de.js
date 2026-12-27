@@ -142,5 +142,22 @@ I18N.add("de", {
   "ord.how.pickup": "Diesen Code und den Reisepass bitte an der Kasse zeigen. Bezahlt wird bei der Abholung.",
   "ord.how.delivery": "Diesen Code bitte an der Kasse dieser Filiale zeigen und dort bezahlen. Geliefert wird heute zur Unterkunft.",
   "ord.mine": "Dein Code {code}",
-  "done": "Fertig"
+  "done": "Fertig",
+  "picks.card": "Produkte aus YouTube-Videos",
+  "title.picks": "Video-Tipps",
+  "picks.paste": "YouTube-Link einfügen",
+  "picks.h.creators": "Creator-Tipps",
+  "picks.h.mine": "Deine Videos",
+  "picks.count": "{n} Produkte",
+  "picks.bad": "Der YouTube-Link lässt sich nicht öffnen. Prüfe den Link und versuche es erneut.",
+  "picks.none": "Zu diesem Video gibt es noch keine Produkte. Suche die gesehenen Produkte und füge sie hinzu.",
+  "clip.watch": "Auf YouTube ansehen",
+  "clip.saveall": "Alle speichern",
+  "title.list": "Meine Liste",
+  "list.open": "Meine Liste · {n}",
+  "list.empty": "Speichere Produkte aus einem Video und sieh, wo du sie findest.",
+  "list.add": "Zur Liste hinzufügen",
+  "list.remove": "Von der Liste entfernen",
+  "list.saved": "Zur Liste hinzugefügt",
+  "pn.pad": "Die Box enthält 70 Pads und 10 zusätzliche Pads."
 });

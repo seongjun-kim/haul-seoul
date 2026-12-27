@@ -142,5 +142,22 @@ I18N.add("zh-Hant", {
   "ord.how.pickup": "請在結帳櫃檯出示此代碼和護照。取貨時付款。",
   "ord.how.delivery": "請在本門市的結帳櫃檯出示此代碼並付款。今天就會送到您的住宿地點。",
   "ord.mine": "我的代碼 {code}",
-  "done": "完成"
+  "done": "完成",
+  "picks.card": "YouTube 影片裡的好物",
+  "title.picks": "影片好物",
+  "picks.paste": "貼上 YouTube 連結",
+  "picks.h.creators": "創作者推薦",
+  "picks.h.mine": "我加入的影片",
+  "picks.count": "{n} 件商品",
+  "picks.bad": "這個 YouTube 連結打不開，請確認連結後再試一次。",
+  "picks.none": "還沒找到這部影片裡的商品。可以搜尋你看到的商品並加入。",
+  "clip.watch": "在 YouTube 上觀看",
+  "clip.saveall": "全部加入",
+  "title.list": "我的清單",
+  "list.open": "我的清單 · {n}",
+  "list.empty": "把影片裡的商品加入清單，就能查看哪裡買得到。",
+  "list.add": "加入我的清單",
+  "list.remove": "從我的清單移除",
+  "list.saved": "已加入我的清單",
+  "pn.pad": "盒內含 70 片棉片，另附 10 片。"
 });

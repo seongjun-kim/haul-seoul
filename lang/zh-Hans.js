@@ -142,5 +142,22 @@ I18N.add("zh-Hans", {
   "ord.how.pickup": "请在收银台出示此代码和护照。取货时付款。",
   "ord.how.delivery": "请在本门店收银台出示此代码并付款。今天会送到您的住处。",
   "ord.mine": "我的代码 {code}",
-  "done": "完成"
+  "done": "完成",
+  "picks.card": "YouTube 视频里的好物",
+  "title.picks": "视频好物",
+  "picks.paste": "粘贴 YouTube 链接",
+  "picks.h.creators": "博主推荐",
+  "picks.h.mine": "我添加的视频",
+  "picks.count": "{n} 件商品",
+  "picks.bad": "这个 YouTube 链接打不开，请检查链接后重试。",
+  "picks.none": "暂未找到这个视频里的商品。可以搜索你看到的商品并添加。",
+  "clip.watch": "在 YouTube 观看",
+  "clip.saveall": "全部加入",
+  "title.list": "我的清单",
+  "list.open": "我的清单 · {n}",
+  "list.empty": "把视频里的商品加入清单，就能查看在哪里买到。",
+  "list.add": "加入我的清单",
+  "list.remove": "从我的清单移除",
+  "list.saved": "已加入我的清单",
+  "pn.pad": "盒内含 70 片棉片，另附 10 片。"
 });

@@ -174,6 +174,29 @@
   .chk button:last-child{border-bottom:0}
   .chk button::before{content:"";flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #cfd2d9}
   .chk button.on::before{border-color:var(--brand);background:var(--brand) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+  /* 영상 속 추천템 · 내 목록 */
+  .hsec{font-size:15px;font-weight:700;margin:22px 0 2px}
+  .vrow{width:100%;display:flex;gap:12px;align-items:center;text-align:start;padding:10px 0;border-bottom:1px solid var(--line)}
+  .vrow img{width:128px;aspect-ratio:16/9;flex:none;border-radius:10px;object-fit:cover;background:var(--soft)}
+  .vrow span{flex:1;min-width:0}
+  .vrow b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:600;line-height:1.3}
+  .vrow small,.prow small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+  .vhead{position:relative;display:block;border-radius:16px;overflow:hidden;background:#141417}
+  .vhead img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .vhead i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(0,0,0,.62) 54% 50%/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M7 4.5v15l13-7.5z'/%3E%3C/svg%3E")}
+  .vtitle{font-size:18px;font-weight:800;margin:12px 0 2px;line-height:1.3}
+  .prow{display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--line)}
+  .prow:last-child{border-bottom:0}
+  .prow .pmain{flex:1;min-width:0;display:flex;gap:12px;align-items:center;text-align:start;padding:10px 0;min-height:64px}
+  .prow .pmain>span{flex:1;min-width:0;line-height:1.3}
+  .prow small .st{font-weight:700}
+  .prow .ts{flex:none;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 6px;font:600 13px ui-monospace,Menlo,monospace;color:var(--mute);text-decoration:underline;text-underline-offset:3px;direction:ltr}
+  .save{flex:none;width:44px;height:44px;display:grid;place-items:center;color:#c3c6ce;border-radius:12px}
+  .save.on{color:var(--brand)}
+  .save.on svg{fill:currentColor}
+  .phead .save{margin-inline-start:auto;align-self:flex-start}
+  .grp{margin-top:18px}
+  .grp:first-child{margin-top:0}
   textarea{display:block;width:100%;min-height:76px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;color:var(--fg);resize:none;margin-top:16px;background:var(--bg)}
 </style>
 </head>
@@ -203,6 +226,8 @@
         <button id="goReceipt"><span data-t="home.receipt"></span><small data-t="home.receipt.sub"></small></button>
         <button id="goStores"><span data-t="home.stores"></span><small data-t="home.stores.sub"></small></button>
       </div>
+      <button class="ask" id="goPicks"><span data-t="picks.card"></span></button>
+      <button class="ask" id="listCard" hidden><span id="listCardT"></span></button>
       <button class="ask" id="ordCard" hidden><span id="ordCardT"></span></button>
       <button class="ask" id="svCard" hidden><span><span data-t="sv.card"></span><small data-t="sv.card.sub"></small></span></button>
       <div class="list">
@@ -233,6 +258,9 @@
     </section>
 
     <section class="screen" id="s-stores"></section>
+    <section class="screen" id="s-picks"></section>
+    <section class="screen" id="s-clip"></section>
+    <section class="screen" id="s-list"></section>
 
     <!-- SETTINGS -->
     <section class="screen" id="s-set">
@@ -292,6 +320,7 @@
 <script>window.I18N = { packs: {}, add(l, o) { this.packs[l] = o; } };</script>
 <script src="lang/en.js"></script>
 <script src="data.js"></script>
+<script src="clips.js"></script>
 <script src="config.js"></script>
 <script src="track.js"></script>
 <script>
@@ -359,7 +388,7 @@ function applyStatic(){
   $("#storeSub").textContent = t("home.here", { floors: "1F–"+s.floors+"F", crowd: s.crowd });
   $("#camHint").textContent = t($("#cam").classList.contains("lock") ? "scan.found" : "scan.hint");
   if(!$("#camAllow").hidden) $("#camMsg").textContent = t("scan.blocked");
-  fillCountries(); setTitle(); refreshOrdCard();
+  fillCountries(); setTitle(); refreshOrdCard(); refreshListCard();
   if(ord.done && !$("#ordDone").hidden) showOrderDone();
 }
 async function setLang(l, save){
@@ -369,7 +398,7 @@ async function setLang(l, save){
   $("#lang").value = l;
   applyStatic();
   const top = state.stack[state.stack.length-1];
-  if(top==="prod" || top==="staff" || top==="stores" || top==="code") route(top);
+  if(["prod","staff","stores","code","picks","clip","list"].includes(top)) route(top);
   if(top==="receipt" && $("#rcOut").innerHTML) renderReceipt();
 }
 
@@ -387,12 +416,12 @@ function show(id, title, back=true){
   setTitle();
   $("#back").hidden = !back;
   if(id!=="scan") stopScan();
-  if(state.stack[state.stack.length-1]!==id){ state.stack.push(id); TRACK.event("screen", id, { pid: id==="prod" ? state.prod.p.id : id==="code" ? state.code.code : id==="staff" ? (state.staff.p?.id || state.staff.code) : "" }); }
+  if(state.stack[state.stack.length-1]!==id){ state.stack.push(id); TRACK.event("screen", id, { pid: id==="prod" ? state.prod.p.id : id==="code" ? state.code.code : id==="staff" ? (state.staff.p?.id || state.staff.code) : id==="clip" ? state.clip.id : "" }); }
   window.scrollTo(0,0);
 }
 $("#back").onclick = ()=>{ state.stack.pop(); const prev = state.stack.pop() || "home"; route(prev); };
 function route(id, arg){
-  if(id==="home"){ show("home",{key:"home"},false); refreshSurveyCard(); }
+  if(id==="home"){ show("home",{key:"home"},false); refreshSurveyCard(); refreshListCard(); }
   else if(id==="scan"){ show("scan",{key:"title.scan"}); startScan(); }
   else if(id==="prod") renderProduct(arg||state.prod);
   else if(id==="code") renderCode(arg||state.code);
@@ -400,11 +429,16 @@ function route(id, arg){
   else if(id==="receipt") show("receipt",{key:"title.receipt"});
   else if(id==="stores") renderStores();
   else if(id==="set") show("set",{key:"title.set"});
+  else if(id==="picks") renderPicks();
+  else if(id==="clip") renderClip(arg||state.clip);
+  else if(id==="list") renderList();
 }
 $("#gear").onclick = ()=>route("set");
 $("#goScan").onclick = ()=>route("scan");
 $("#goReceipt").onclick = ()=>route("receipt");
 $("#goStores").onclick = ()=>route("stores");
+$("#goPicks").onclick = ()=>route("picks");
+$("#listCard").onclick = ()=>route("list");
 $("#pay").textContent = D.links.payment;
 $("#taxref").onclick = e=>{ e.preventDefault(); toast(t("tax.toast"), 5200); };
 function toast(msg, ms=2600){ const el=$("#toast"); el.textContent=msg; el.classList.add("on"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"),ms); }
@@ -631,7 +665,7 @@ function renderProduct(arg){
     <div class="phead"><img src="${p.img}" alt=""><div>
     <div class="brand">${p.brand} · ${p.size}</div>
     <h2 class="pname">${p.name}</h2>
-    <div class="pko" lang="ko">${p.nameKo}</div></div></div>
+    <div class="pko" lang="ko">${p.nameKo}</div></div>${saveBtn(p.id)}</div>
     <div class="price"><b>${krw(p.price)}</b>${p.sale?`<s>${krw(p.listPrice)}</s><span class="off">${p.sale}%</span>`:""}<small>≈ ${fx(p.price)}</small></div>
     ${p.promo?`<div class="promo" id="promoBox"><span class="tag">${promoType(p)}</span><div><p>${t(p.promo.note)}</p></div></div>`:""}
     ${findBlock}${shadeBlock}
@@ -647,6 +681,7 @@ function renderProduct(arg){
   $("#toGlobal").onclick = ()=>TRACK.event("act","online_click",{pid:p.id});
   $("#toPage").onclick = ()=>TRACK.event("act","page_click",{pid:p.id});
   const oo = $("#ordOpen"); if(oo) oo.onclick = ()=>openOrder(p);
+  $("#s-prod .save").onclick = e=>toggleSave(e.currentTarget);
 }
 
 // ── 직원에게 보여 주기: 큰 글씨는 한국어, 아래에 그 뜻을 손님 언어로 ──
@@ -739,6 +774,142 @@ $("#ordGo").onclick = ()=>{
 };
 $("#ordClose").onclick = closeSheet;
 $("#ordCard").onclick = ()=>openOrder(ord.done.p);
+
+// ── 영상 속 추천템 · 내 목록 ──
+// 영상은 유튜브로 연결만 한다. 담은 상품과 넣은 영상은 이 브라우저에만 둔다.
+const CLIPS = window.OY_CLIPS || [], KW = window.OY_KW || [];
+const jget = (k, d) => { try{ return JSON.parse(LS.get(k) || "") || d; }catch{ return d; } };
+const myClips = () => jget("hs_clips", []);
+const myList = () => jget("hs_list", []).filter(byId);
+const BM = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>`;
+const saveBtn = id => { const on = myList().includes(id); return `<button class="save${on?" on":""}" data-id="${id}" aria-label="${t(on?"list.remove":"list.add")}" aria-pressed="${on}">${BM}</button>`; };
+function setSaved(id, on){
+  const a = myList().filter(x=>x!==id); if(on) a.push(id);
+  LS.set("hs_list", JSON.stringify(a)); refreshListCard();
+}
+function toggleSave(b){
+  const id = b.dataset.id, on = !b.classList.contains("on");
+  setSaved(id, on); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", t(on?"list.remove":"list.add"));
+  if(on){ toast(t("list.saved")); TRACK.event("act","pick_save",{ pid:id }); }
+  return on;
+}
+function refreshListCard(){
+  const n = myList().length;
+  $("#listCard").hidden = !n; $("#listCardT").textContent = t("list.open",{n});
+}
+// 영상 제목의 그림 문자는 빼고 보여 준다
+const clean = s => esc(String(s).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "").replace(/\s{2,}/g, " ").trim());
+const mmss = s => Math.floor(s/60) + ":" + String(s%60).padStart(2,"0");
+const ytId = u => (String(u).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || [])[1] || "";
+// 가장 가까이에서 살 수 있는 곳: 이 매장에 있으면 이 매장, 없으면 재고가 있는 가장 가까운 매장
+function whereBest(p){
+  const n = p.stock[here] ?? 0;
+  if(n > 0) return { s:hereStore(), n, here:true };
+  const o = D.stores.filter(s=>s.id!==here && (p.stock[s.id] ?? 0) > 0).sort((a,b)=>a.walkMin-b.walkMin)[0];
+  return o ? { s:o, n:p.stock[o.id], here:false } : null;
+}
+function whereLine(p){
+  const w = whereBest(p); if(!w) return `<span class="st out">${t("stock.out")}</span>`;
+  const [l, c] = stockLabel(w.n);
+  return `<span class="st ${c}">${l}</span> · ${w.here ? zoneText(p.zone[here]) : w.s.name + " · " + t("walk.only",{min:w.s.walkMin})}`;
+}
+// 제목·설명에서 상품 찾기. 줄 앞에 시간 표시가 있으면 함께 가져온다
+function findItems(text){
+  const out = [];
+  for(const line of String(text).split("\n")){
+    const m = line.match(/^\s*\(?(?:(\d{1,2}):)?(\d{1,2}):(\d{2})/);
+    for(const [pid, re] of KW) if(re.test(line) && !out.some(x=>x.pid===pid)) out.push(m ? { pid, t:(+(m[1]||0))*3600 + (+m[2])*60 + (+m[3]) } : { pid });
+  }
+  return out;
+}
+async function addClip(url){
+  const id = ytId(url);
+  const known = id && (CLIPS.find(c=>c.id===id) || myClips().find(c=>c.id===id));
+  if(known) return route("clip", known);
+  let o = null;
+  if(id){
+    try{ const r = await fetch("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + id)); if(r.ok) o = await r.json(); }catch{}
+  }
+  if(!o || !o.title) return toast(t("picks.bad"), 3600);
+  let text = o.title;
+  // 설명란까지 읽으려면 유튜브 데이터 API 키가 필요하다(config.js 의 youtubeKey). 없으면 제목만 본다
+  const key = (window.HAUL_CONFIG || {}).youtubeKey;
+  if(key){
+    try{ const r = await fetch("https://www.googleapis.com/youtube/v3/videos?part=snippet&id=" + id + "&key=" + key); const j = await r.json(); text += "\n" + (j.items?.[0]?.snippet?.description || ""); }catch{}
+  }
+  const c = { id, mine:true, title:String(o.title).slice(0,200), ch:String(o.author_name || "").slice(0,80), items:findItems(text) };
+  LS.set("hs_clips", JSON.stringify([c, ...myClips()].slice(0,20)));
+  TRACK.event("act","clip_add",{ pid:id });
+  route("clip", c);
+}
+function renderPicks(){
+  const base = l => l.split("-")[0];
+  const rank = c => c.lang===state.lang ? 0 : base(c.lang)===base(state.lang) ? 1 : c.lang==="en" ? 2 : 3;
+  const row = c => `<button class="vrow" data-id="${c.id}"><img src="https://i.ytimg.com/vi/${c.id}/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span><b dir="auto">${clean(c.title)}</b><small dir="auto">${esc(c.ch)} · ${t("picks.count",{n:c.items.length})}</small></span></button>`;
+  const mine = myClips(), n = myList().length;
+  $("#s-picks").innerHTML = `
+    <form class="search" id="ytForm" style="margin-top:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>
+      <input id="yt" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t("picks.paste")}">
+      <button class="go" id="ytGo" aria-label="${t("cty.go")}" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+    ${n ? `<button class="ask" id="toList"><span>${t("list.open",{n})}</span></button>` : ""}
+    ${mine.length ? `<h3 class="hsec">${t("picks.h.mine")}</h3>${mine.map(row).join("")}` : ""}
+    <h3 class="hsec">${t("picks.h.creators")}</h3>${[...CLIPS].sort((a,b)=>rank(a)-rank(b)).map(row).join("")}`;
+  show("picks",{key:"title.picks"});
+  $("#yt").oninput = e=>{ $("#ytGo").hidden = !ytId(e.target.value); };
+  $("#ytForm").onsubmit = e=>{ e.preventDefault(); const v = $("#yt").value.trim(); if(!v) return; $("#yt").blur(); addClip(v); };
+  const tl = $("#toList"); if(tl) tl.onclick = ()=>route("list");
+  $("#s-picks").querySelectorAll(".vrow").forEach(b=>b.onclick = ()=>route("clip", CLIPS.find(c=>c.id===b.dataset.id) || myClips().find(c=>c.id===b.dataset.id)));
+}
+function renderClip(c){
+  state.clip = c;
+  const items = c.items.map(i=>({ ...i, p:byId(i.pid) })).filter(i=>i.p);
+  const rows = items.map(({p, t:sec})=>`<div class="prow"><button class="pmain" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><bdi>${p.brand} <b>${p.name}</b></bdi><small>${whereLine(p)}</small></span></button>${sec!=null ? `<a class="ts" href="https://youtu.be/${c.id}?t=${sec}" target="_blank" rel="noopener">${mmss(sec)}</a>` : ""}${saveBtn(p.id)}</div>`).join("");
+  const n = myList().length, allIn = items.length && items.every(i=>myList().includes(i.p.id));
+  $("#s-clip").innerHTML = `
+    <a class="vhead" id="clipYt" href="https://youtu.be/${c.id}" target="_blank" rel="noopener" aria-label="${t("clip.watch")}"><img src="https://i.ytimg.com/vi/${c.id}/mqdefault.jpg" alt="" referrerpolicy="no-referrer"><i></i></a>
+    <h2 class="vtitle" dir="auto">${clean(c.title)}</h2><div class="brand" dir="auto">${esc(c.ch)}</div>
+    <div style="margin-top:8px">${rows}</div>
+    ${c.mine ? `${items.length ? "" : `<p class="note">${t("picks.none")}</p>`}<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="clipQ" autocomplete="off" placeholder="${t("home.search")}"></label><div id="clipQres"></div>` : ""}
+    ${items.length ? `<div class="cta">${allIn ? "" : `<button class="${n ? "sec" : "pri"}" id="saveAll">${t("clip.saveall")}</button>`}${n ? `<button class="pri" id="clipList">${t("list.open",{n})}</button>` : ""}</div>` : ""}`;
+  show("clip",{key:"title.picks"});
+  $("#clipYt").onclick = ()=>TRACK.event("act","yt_click",{ pid:c.id });
+  $("#s-clip").querySelectorAll(".pmain").forEach(b=>b.onclick = ()=>route("prod", { p:byId(b.dataset.id), ctx:"find" }));
+  $("#s-clip").querySelectorAll(".save").forEach(b=>b.onclick = ()=>{ toggleSave(b); renderClip(c); });
+  const sa = $("#saveAll"); if(sa) sa.onclick = ()=>{ items.forEach(i=>setSaved(i.p.id, true)); TRACK.event("act","pick_saveall",{ pid:c.id }); toast(t("list.saved")); renderClip(c); };
+  const cl = $("#clipList"); if(cl) cl.onclick = ()=>route("list");
+  const q = $("#clipQ");
+  if(q){
+    q.oninput = ()=>{
+      const v = q.value.trim().toLowerCase();
+      const r = v ? D.products.filter(p=>(p.brand+" "+p.name).toLowerCase().includes(v) && !c.items.some(i=>i.pid===p.id)).slice(0,4) : [];
+      $("#clipQres").innerHTML = r.map(p=>`<button class="row" data-id="${p.id}" style="width:100%;text-align:start;padding:10px 0;border-bottom:1px solid var(--line)"><img class="thumb" src="${p.img}" alt=""><span style="flex:1;min-width:0">${p.brand} <b>${p.name}</b></span></button>`).join("");
+    };
+    $("#clipQres").onclick = e=>{
+      const b = e.target.closest("button"); if(!b) return;
+      c.items.push({ pid:b.dataset.id });
+      LS.set("hs_clips", JSON.stringify(myClips().map(x=>x.id===c.id ? c : x)));
+      setSaved(b.dataset.id, true); renderClip(c);
+    };
+  }
+}
+// 내 목록: 살 수 있는 매장별로 묶고, 이 매장 안에서는 층·구역 순으로 보여 준다
+function renderList(){
+  const ps = myList().map(byId), groups = new Map();
+  for(const p of ps){ const w = whereBest(p), k = w ? w.s.id : "-"; if(!groups.has(k)) groups.set(k, { w, ps:[] }); groups.get(k).ps.push(p); }
+  const order = [...groups.entries()].sort((a,b)=>(a[0]===here ? -1 : b[0]===here ? 1 : (a[1].w?.s.walkMin ?? 999) - (b[1].w?.s.walkMin ?? 999)));
+  const html = order.map(([k, g])=>{
+    const s = g.w?.s, list = k===here ? [...g.ps].sort((a,b)=>zoneText(a.zone[here]).localeCompare(zoneText(b.zone[here]))) : g.ps;
+    return `<div class="grp">${s ? `<div class="store">${k===here ? `<span class="dot"></span>` : ""}<div><b>${s.name}</b><small>${k===here ? t("here") : t("walk",{min:s.walkMin,crowd:s.crowd})}</small></div></div>` : ""}
+      ${list.map(p=>{ const n = s ? p.stock[s.id] : 0, [l, c] = stockLabel(n), z = s ? p.zone[s.id] : null;
+        return `<div class="prow"><button class="pmain" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><bdi>${p.brand} <b>${p.name}</b></bdi><small><span class="st ${c}">${l}</span>${z ? " · " + zoneText(z) : ""} · ${krw(p.price)}</small></span></button>${saveBtn(p.id)}</div>`; }).join("")}</div>`;
+  }).join("");
+  $("#s-list").innerHTML = ps.length ? html : `<p class="note" style="margin-top:0">${t("list.empty")}</p><button class="ask" id="listPicks"><span>${t("picks.card")}</span></button>`;
+  show("list",{key:"title.list"});
+  TRACK.event("act","list_open");
+  $("#s-list").querySelectorAll(".pmain").forEach(b=>b.onclick = ()=>route("prod", { p:byId(b.dataset.id), ctx:"find" }));
+  $("#s-list").querySelectorAll(".save").forEach(b=>b.onclick = ()=>{ setSaved(b.dataset.id, false); renderList(); });
+  const lp = $("#listPicks"); if(lp) lp.onclick = ()=>route("picks");
+}
 
 // ── 영수증 확인 ──
 function renderReceipt(){
