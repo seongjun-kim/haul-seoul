@@ -6,7 +6,7 @@ I18N.add("pt", {
 
   "home.here": "Você está aqui · {floors} · {crowd}% de lotação agora",
   "home.scan": "Escanear um produto",
-  "home.search": "Marca ou nome do produto, em inglês",
+  "home.search": "Marca ou nome do produto",
   "home.stores": "Loja menos cheia",
   "home.stores.sub": "Perto, com estoque",
   "home.pay": "Pagamento",
@@ -152,5 +152,28 @@ I18N.add("pt", {
   "list.add": "Salvar na minha lista",
   "list.remove": "Remover da minha lista",
   "list.saved": "Salvo na minha lista",
-  "pn.pad": "A caixa vem com 70 pads e 10 pads extras."
+  "pn.pad": "A caixa vem com 70 pads e 10 pads extras.",
+  // 상품 이름·용량·매장 이름. 브랜드와 상품의 고유 이름(Dokdo, DIVE-IN 등)은 포장에 적힌 대로 둔다
+  "p.A000001005354.brand": "Round Lab",
+  "p.A000001005354.name": "Tônico 1025 Dokdo",
+  "p.A000001005206.brand": "Round Lab",
+  "p.A000001005206.name": "Protetor solar hidratante Birch Juice FPS50+",
+  "p.A000000258291.brand": "Torriden",
+  "p.A000000258291.name": "Sérum DIVE-IN de ácido hialurônico de baixo peso molecular",
+  "p.A000001004193.brand": "CLIO",
+  "p.A000001004193.name": "Cushion Kill Cover Founwear 21C",
+  "p.A000001005254.brand": "Biodance",
+  "p.A000001005254.name": "Máscara Real Deep, kit 7+1",
+  "p.A000001005256.brand": "rom&nd",
+  "p.A000001005256.name": "Tint labial The Juicy Lasting",
+  "p.A000000223414.brand": "Mediheal",
+  "p.A000000223414.name": "Máscara Essential, kit 10+1",
+  "p.A000000177758.brand": "numbuzin",
+  "p.A000000177758.name": "Discos tônicos No.1 Centella Re-Leaf Green",
+  "size.masks": "{n} máscaras",
+  "size.pads": "{n} discos + {m}",
+  "s.mdt": "Myeongdong Town",
+  "s.mdc": "Central Myeongdong Town",
+  "s.mds": "Estação Myeongdong",
+  "s.hdt": "Hongdae Town"
 });

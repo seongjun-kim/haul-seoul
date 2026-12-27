@@ -6,7 +6,7 @@ I18N.add("vi", {
 
   "home.here": "Bạn đang ở đây · {floors} · mức đông hiện tại {crowd}%",
   "home.scan": "Quét mã vạch sản phẩm",
-  "home.search": "Thương hiệu, sản phẩm (tiếng Anh)",
+  "home.search": "Tìm thương hiệu, sản phẩm",
   "home.stores": "Cửa hàng vắng hơn",
   "home.stores.sub": "Gần đây, còn hàng",
   "home.pay": "Thanh toán",
@@ -152,5 +152,28 @@ I18N.add("vi", {
   "list.add": "Lưu vào danh sách của tôi",
   "list.remove": "Xóa khỏi danh sách của tôi",
   "list.saved": "Đã lưu vào danh sách của tôi",
-  "pn.pad": "Hộp gồm 70 miếng pad và thêm 10 miếng pad."
+  "pn.pad": "Hộp gồm 70 miếng pad và thêm 10 miếng pad.",
+  // 상품 이름·용량·매장 이름. 브랜드와 상품의 고유 이름(Dokdo, DIVE-IN 등)은 포장에 적힌 대로 둔다
+  "p.A000001005354.brand": "Round Lab",
+  "p.A000001005354.name": "Nước hoa hồng 1025 Dokdo",
+  "p.A000001005206.brand": "Round Lab",
+  "p.A000001005206.name": "Kem chống nắng dưỡng ẩm Birch Juice SPF50+",
+  "p.A000000258291.brand": "Torriden",
+  "p.A000000258291.name": "Serum DIVE-IN Hyaluronic Acid phân tử thấp",
+  "p.A000001004193.brand": "CLIO",
+  "p.A000001004193.name": "Phấn nước Kill Cover Founwear 21C",
+  "p.A000001005254.brand": "Biodance",
+  "p.A000001005254.name": "Mặt nạ Real Deep, bộ 7+1",
+  "p.A000001005256.brand": "rom&nd",
+  "p.A000001005256.name": "Son tint The Juicy Lasting",
+  "p.A000000223414.brand": "Mediheal",
+  "p.A000000223414.name": "Mặt nạ Essential, bộ 10+1",
+  "p.A000000177758.brand": "numbuzin",
+  "p.A000000177758.name": "Toner pad No.1 Centella Re-Leaf Green",
+  "size.masks": "{n} miếng",
+  "size.pads": "{n} miếng + {m}",
+  "s.mdt": "Myeongdong Town",
+  "s.mdc": "Central Myeongdong Town",
+  "s.mds": "Ga Myeongdong",
+  "s.hdt": "Hongdae Town"
 });

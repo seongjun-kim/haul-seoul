@@ -67,7 +67,7 @@ window.OY_DATA = {
     {
       id: "A000001005254", barcode: "8809937360018", q: "Biodance Real Deep Mask", img: "assets/products/biodance-deep-mask.jpg",
       brand: "Biodance", name: "Real Deep Mask 7+1 Set", nameKo: "리얼 딥 마스크 7+1매 기획",
-      size: "8 sheets", price: 29900, listPrice: 35000, sale: 15,
+      size: "8 sheets", sizeT: ["size.masks", { n: 8 }], price: 29900, listPrice: 35000, sale: 15,
       promo: { type: "7+1", note: "pn.biodance" },
       krOnly: false, flags: { fragrance: false, alcohol: false, essentialOil: false, vegan: false }, skin: ["all"],
       stock: { mdt: 14, mdc: 9, mds: 6, hdt: 10 },
@@ -85,7 +85,7 @@ window.OY_DATA = {
     {
       id: "A000000223414", barcode: "8809615059012", q: "Mediheal Essential Mask", img: "assets/products/mediheal-essential-mask.jpg",
       brand: "Mediheal", name: "Essential Mask 10+1 Set", nameKo: "에센셜 마스크팩 10+1매",
-      size: "11 sheets", price: 10000, listPrice: 20000, sale: 50,
+      size: "11 sheets", sizeT: ["size.masks", { n: 11 }], price: 10000, listPrice: 20000, sale: 50,
       promo: { type: "10+1", note: "pn.mediheal" },
       krOnly: false, flags: { fragrance: false, alcohol: false, essentialOil: false, vegan: false }, skin: ["all"],
       stock: { mdt: 20, mdc: 18, mds: 11, hdt: 16 },
@@ -94,7 +94,7 @@ window.OY_DATA = {
     {
       id: "A000000177758", barcode: "8809652581514", q: "numbuzin No.1 Centella Re-Leaf Green Toner Pad", img: "assets/products/numbuzin-no1-pad.jpg",
       brand: "numbuzin", name: "No.1 Centella Re-Leaf Green Toner Pad", nameKo: "1번 시카 갈아만든 초록패드 70매 기획 (+10매)",
-      size: "70 pads + 10", price: 18900, listPrice: 26000, sale: 27,
+      size: "70 pads + 10", sizeT: ["size.pads", { n: 70, m: 10 }], price: 18900, listPrice: 26000, sale: 27,
       promo: { type: "gift", note: "pn.pad" },
       krOnly: false,
       flags: { fragrance: false, alcohol: false, essentialOil: true, vegan: false },

@@ -34,7 +34,8 @@
   header .back,header .gear{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:14px}
   header .back{margin-inline-start:-10px}
   header .gear{margin-inline-end:-10px;color:var(--mute)}
-  header .back:active,header .gear:active{background:var(--press)}
+  header .langbtn{flex:none;height:44px;padding:0 8px;display:flex;align-items:center;gap:4px;border-radius:14px;color:var(--mute);font-size:13px;font-weight:700;letter-spacing:.02em}
+  header .back:active,header .gear:active,header .langbtn:active{background:var(--press)}
   [dir=rtl] header .back svg{transform:scaleX(-1)}
   header h1{font-size:17px;margin:0;flex:1;font-weight:700;display:flex;align-items:center;min-width:0}
   .wm{height:34px;width:55px;flex:none;display:block;direction:ltr;margin-inline-start:4px}
@@ -106,6 +107,13 @@
   .phead>div{flex:1;min-width:0}
   .brand{color:var(--mute);font-size:14px}
   .pname{font-size:22px;font-weight:800;margin:4px 0 0;line-height:1.4;letter-spacing:-.01em;text-wrap:balance}
+  html:lang(ja) .pname{word-break:auto-phrase}
+  /* 좁은 화면(320)에서는 버튼·안내 글자를 한 단계 줄여 세 줄로 꺾이거나 잘리지 않게 한다 */
+  @media (max-width:359px){
+    .cta button,.cta a{font-size:15px;padding:6px 8px}
+    .seg.c3 button{font-size:15px;padding:6px 4px}
+    input::placeholder{font-size:14px}
+  }
   .pko{color:var(--mute);font-size:13px;margin-top:4px}
   .price{margin-top:18px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
   .price .off{color:var(--red);font-weight:800;font-size:22px}
@@ -177,9 +185,19 @@
   /* 하단 시트 */
   .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
   .scrim.on{opacity:1;pointer-events:auto}
-  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:480px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;padding:12px 20px calc(var(--safe-b) + 20px);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;visibility:hidden}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:480px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;padding:12px 0 0;display:flex;flex-direction:column;overflow:hidden;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);bottom:var(--kb,0px);max-height:min(88dvh,calc(var(--vvh,100dvh) - 16px));visibility:hidden}
+  /* 내용(.sbody)만 스크롤하고 버튼 줄(.sfoot)은 늘 시트 아래에 온전히 보인다. 자판이 올라오면 시트가 그 위로 올라간다(--kb, --vvh) */
+  .sbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 8px}
+  .sbody:last-child{padding-bottom:calc(var(--safe-b) + 20px)}
+  .sfoot{flex:none;position:relative;padding:12px 20px calc(var(--safe-b) + 16px)}
+  .sfoot::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:16px;background:linear-gradient(to top,var(--card),rgba(255,255,255,0));pointer-events:none}
+  .sfoot .btn{margin-top:0}
+  #ordForm,#ordDone{display:contents}
+  .opts button{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start;font-size:17px;font-weight:500}
+  .opts button.on{color:var(--brand-ink);font-weight:700}
+  .opts button.on::after{content:"";flex:none;width:22px;height:22px;background:center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c81e60' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
   .sheet.on{transform:none;visibility:visible}
-  .sheet::before{content:"";display:block;width:40px;height:5px;margin:0 auto 20px;border-radius:3px;background:var(--handle)}
+  .sheet::before{content:"";display:block;width:40px;height:5px;flex:none;margin:0 auto 20px;border-radius:3px;background:var(--handle)}
   .sheet h2{font-size:20px;font-weight:700;margin:0 0 12px;line-height:1.45;text-wrap:balance}
   .sheet .note{padding:0;font-size:15px;color:var(--sub);margin-top:0}
   .btn{display:grid;place-items:center;width:100%;min-height:56px;margin-top:20px;padding:6px 12px;border-radius:16px;background:var(--brand);color:#fff;font-weight:700;font-size:17px;line-height:1.25;text-align:center;text-decoration:none}
@@ -239,6 +257,9 @@
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
     <h1 id="title"></h1>
+    <button class="langbtn" id="langBtn" data-ta="set.lang">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.500 3.9 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9s1.300-6.500 3.900-9z"/></svg><span id="langCode"></span>
+    </button>
     <button class="gear" id="gear" data-ta="a.settings">
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
     </button>
@@ -304,14 +325,14 @@
 <div class="scrim" id="scrim"></div>
 <!-- 첫 방문: 나라 확인 -->
 <div class="sheet" id="shCty" role="dialog" aria-modal="true">
-  <h2 id="ctyTitle"></h2>
-  <div class="sel"><select id="cty1"></select></div>
-  <button class="btn" id="ctyGo"></button>
-  <button class="lnk" id="ctySkip"></button>
+  <div class="sbody"><h2 id="ctyTitle"></h2>
+  <div class="sel"><select id="cty1"></select></div></div>
+  <div class="sfoot"><button class="btn" id="ctyGo"></button>
+  <button class="lnk" id="ctySkip"></button></div>
 </div>
 <!-- 구매 후 설문 -->
 <div class="sheet" id="shSv" role="dialog" aria-modal="true">
-  <h2 data-t="sv.title"></h2>
+  <div class="sbody"><h2 data-t="sv.title"></h2>
   <div class="q" data-t="sv.bought"></div>
   <div class="seg c2" id="svBought"><button data-v="yes" data-t="yes"></button><button data-v="no" data-t="no"></button></div>
   <div class="q" data-t="sv.helped"></div>
@@ -321,38 +342,42 @@
     <button data-v="promo" data-t="sv.w.promo"></button><button data-v="find" data-t="sv.w.find"></button><button data-v="stock" data-t="sv.w.stock"></button>
     <button data-v="staff" data-t="sv.w.staff"></button><button data-v="info" data-t="sv.w.info"></button>
   </div>
-  <textarea id="svText" data-tp="sv.comment" maxlength="500"></textarea>
-  <button class="btn" id="svSend" data-t="sv.send" disabled></button>
+  <textarea id="svText" data-tp="sv.comment" maxlength="500"></textarea></div>
+  <div class="sfoot"><button class="btn" id="svSend" data-t="sv.send" disabled></button></div>
 </div>
 <!-- 매장 픽업 · 숙소 배송 -->
 <div class="sheet" id="shOrd" role="dialog" aria-modal="true">
   <div id="ordForm">
-    <h2 data-t="ord.title"></h2>
+    <div class="sbody"><h2 data-t="ord.title"></h2>
     <div class="seg c2" id="ordHow"><button data-v="pickup" data-t="ord.pickup"></button><button data-v="delivery" data-t="ord.delivery"></button></div>
     <div class="sel" id="ordStoreW"><select id="ordStore"></select></div>
     <input class="inp" id="ordPlace" data-tp="ord.place" autocomplete="off" maxlength="80" hidden>
-    <input class="inp" id="ordName" data-tp="ord.name" autocomplete="off" maxlength="40">
-    <button class="btn" id="ordGo" data-t="ord.go" disabled></button>
+    <input class="inp" id="ordName" data-tp="ord.name" autocomplete="off" maxlength="40"></div>
+    <div class="sfoot"><button class="btn" id="ordGo" data-t="ord.go" disabled></button></div>
   </div>
   <div id="ordDone" hidden>
-    <h2 id="ordHead"></h2>
+    <div class="sbody"><h2 id="ordHead"></h2>
     <div class="codebox"><b id="ordCode"></b><small id="ordWho"></small></div>
     <p class="note" id="ordHowTo" style="margin-top:14px"></p>
-    <div class="kocard" id="ordKo" lang="ko" dir="ltr"></div>
-    <button class="btn" id="ordClose" data-t="done"></button>
+    <div class="kocard" id="ordKo" lang="ko" dir="ltr"></div></div>
+    <div class="sfoot"><button class="btn" id="ordClose" data-t="done"></button></div>
   </div>
 </div>
 <!-- 올리브영 페이지를 브라우저 번역으로 보기: 번역을 스스로 권하지 않는 브라우저에서 처음 한 번만 -->
 <div class="sheet" id="shTr" role="dialog" aria-modal="true">
-  <h2 data-t="tr.title"></h2>
-  <p class="note" id="trHow"></p>
-  <a class="btn" id="trGo" target="_blank" rel="noopener" data-t="tr.go"></a>
+  <div class="sbody"><h2 data-t="tr.title"></h2>
+  <p class="note" id="trHow"></p></div>
+  <div class="sfoot"><a class="btn" id="trGo" target="_blank" rel="noopener" data-t="tr.go"></a></div>
+</div>
+<!-- 언어 바꾸기: 머리줄의 지구본에서 바로 연다 -->
+<div class="sheet" id="shLang" role="dialog" aria-modal="true">
+  <div class="sbody"><h2 data-t="set.lang"></h2><div class="opts" id="langList"></div></div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>window.I18N = { packs: {}, add(l, o) { this.packs[l] = o; } };</script>
-<script src="lang/en.js"></script>
-<script src="data.js"></script>
+<script src="lang/en.js?v=3"></script>
+<script src="data.js?v=3"></script>
 <script src="clips.js?v=2"></script>
 <script src="config.js"></script>
 <script src="track.js"></script>
@@ -362,7 +387,7 @@ const $ = s => document.querySelector(s);
 const here = "mdt";
 const LS = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 
-// ── 언어: 기기 설정으로 정하고, 바꾸는 곳은 설정 안쪽에만 둔다 ──
+// ── 언어: 처음에는 기기 설정으로 정하고, 머리줄의 지구본에서 언제든 바꾼다(설정에도 같은 선택이 있다) ──
 const LANGS = [["en","English"],["ko","한국어"],["ja","日本語"],["zh-Hans","简体中文"],["zh-Hant","繁體中文"],["th","ไทย"],["vi","Tiếng Việt"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["es","Español"],["fr","Français"],["de","Deutsch"],["it","Italiano"],["pt","Português"],["ru","Русский"],["ar","العربية"],["mn","Монгол"]];
 function matchLang(tag){
   const l = (tag||"").toLowerCase();
@@ -417,11 +442,15 @@ const stockLabel = n => n===0 ? [t("stock.out"),"out"] : n<=3 ? [t("stock.left",
 const zoneText = z => z ? `${z[0]} · ${t("cat."+z[1])}${z[2] ? " "+z[2] : ""}` : "";
 const promoType = p => p.promo.type==="gift" ? t("ptype.gift") : p.promo.type==="refill" ? t("ptype.refill") : p.promo.type;
 const hereStore = () => D.stores.find(s=>s.id===here);
+// 상품·매장 이름과 용량도 화면 언어로 보여 준다(언어팩의 p.<상품>.brand / p.<상품>.name / s.<매장>)
+const pB = p => t("p."+p.id+".brand"), pN = p => t("p."+p.id+".name"), pSize = p => p.sizeT ? t(p.sizeT[0], p.sizeT[1]) : p.size;
+const sN = s => t("s."+s.id);
+const pHit = (p, v) => (p.brand+" "+p.name+" "+pB(p)+" "+pN(p)).toLowerCase().includes(v);
 
 function loadLang(l){
   return new Promise(res=>{
     if(I18N.packs[l]) return res();
-    const s = document.createElement("script"); s.src = "lang/"+l+".js"; s.onload = s.onerror = ()=>res(); document.head.appendChild(s);
+    const s = document.createElement("script"); s.src = "lang/"+l+".js?v=3"; s.onload = s.onerror = ()=>res(); document.head.appendChild(s);
   });
 }
 function applyStatic(){
@@ -431,7 +460,7 @@ function applyStatic(){
   document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder = t(el.dataset.tp));
   document.querySelectorAll("[data-ta]").forEach(el=>el.setAttribute("aria-label", t(el.dataset.ta)));
   const s = hereStore();
-  $("#storeName").textContent = s.name;
+  $("#storeName").textContent = sN(s);
   $("#storeSub").textContent = t("home.here", { floors: "1F–"+s.floors+"F", crowd: s.crowd });
   $("#camHint").textContent = t($("#cam").classList.contains("lock") ? "scan.found" : "scan.hint");
   if(!$("#camAllow").hidden) $("#camMsg").textContent = t("scan.blocked");
@@ -442,7 +471,8 @@ async function setLang(l, save){
   state.lang = l; if(save) LS.set("hs_lang", l);
   TRACK.ctx.lang = l;
   await loadLang(l);
-  $("#lang").value = l;
+  $("#lang").value = l; $("#langCode").textContent = langCode(l);
+  $("#q").value = ""; $("#qres").innerHTML = "";
   applyStatic();
   const top = state.stack[state.stack.length-1];
   if(["prod","staff","stores","code","picks","clip","list"].includes(top)) route(top);
@@ -492,6 +522,13 @@ $("#lang").innerHTML = LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).
 $("#cur").innerHTML = Object.keys(RATES).map(c=>`<option>${c}</option>`).join("");
 $("#cur").value = state.cur;
 $("#lang").onchange = e=>{ setLang(e.target.value, true); TRACK.event("act","lang_change"); };
+const langCode = l => l==="zh-Hans" ? "简" : l==="zh-Hant" ? "繁" : l.toUpperCase();
+$("#langBtn").onclick = ()=>{
+  $("#langList").innerHTML = LANGS.map(([c,n])=>`<button data-v="${c}" lang="${c}" class="${c===state.lang ? "on" : ""}" aria-pressed="${c===state.lang}"><bdi>${n}</bdi></button>`).join("");
+  openSheet("#shLang");
+  $("#langList .on")?.scrollIntoView({ block:"center" });
+};
+$("#langList").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; closeSheet(); setLang(b.dataset.v, true); TRACK.event("act","lang_change"); };
 $("#cur").onchange = e=>{ state.cur = e.target.value; LS.set("hs_cur", state.cur); };
 // 많이 오는 나라 열두 곳을 위에, 나머지는 이름순으로. 이름은 모두 그 나라 말이다
 function fillCountries(){
@@ -527,6 +564,12 @@ $("#cty1").onchange = ()=>{ $("#ctyGo").disabled = !$("#cty1").value; ctySheetLa
 // ── 하단 시트 ──
 function openSheet(id){ $("#scrim").classList.add("on"); $(id).classList.add("on"); $(".app").inert = true; }
 function closeSheet(){ $("#scrim").classList.remove("on"); document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("on")); $(".app").inert = false; }
+// 자판이 올라오면 보이는 영역이 줄어든다. 시트를 자판 위로 올리고 높이를 그 안에 맞춘다
+if(window.visualViewport){
+  const vv = visualViewport, upd = ()=>{ const st = document.documentElement.style; st.setProperty("--kb", Math.max(0, innerHeight - vv.height - vv.offsetTop) + "px"); st.setProperty("--vvh", vv.height + "px"); };
+  vv.addEventListener("resize", upd); vv.addEventListener("scroll", upd); upd();
+}
+document.addEventListener("focusin", e=>{ if(e.target.closest?.(".sbody")) setTimeout(()=>e.target.scrollIntoView({ block:"nearest" }), 350); });
 addEventListener("keydown", e=>{ if(e.key==="Escape" && $("#scrim").classList.contains("on")) $("#scrim").click(); });
 $("#scrim").onclick = ()=>{ if($("#shCty").classList.contains("on")) LS.set("hs_cc_skip","1"); closeSheet(); };
 $("#ctyGo").onclick = ()=>{ setCountry($("#cty1").value); closeSheet(); };
@@ -686,8 +729,8 @@ function renderCode(arg){
 // ── 검색 ──
 $("#q").oninput = e=>{
   const v=e.target.value.trim().toLowerCase();
-  const r = v? D.products.filter(p=>(p.brand+" "+p.name).toLowerCase().includes(v)).slice(0,4):[];
-  $("#qres").innerHTML = r.length ? `<div class="card rows">${r.map(p=>`<button class="qrow" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><bdi>${p.brand} <b>${p.name}</b></bdi></span><span class="st ${stockLabel(p.stock[here])[1]}">${stockLabel(p.stock[here])[0]}</span></button>`).join("")}</div>` : "";
+  const r = v? D.products.filter(p=>pHit(p, v)).slice(0,4):[];
+  $("#qres").innerHTML = r.length ? `<div class="card rows">${r.map(p=>`<button class="qrow" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><bdi>${pB(p)} <b>${pN(p)}</b></bdi></span><span class="st ${stockLabel(p.stock[here])[1]}">${stockLabel(p.stock[here])[0]}</span></button>`).join("")}</div>` : "";
 };
 $("#qres").onclick = e=>{ const b=e.target.closest("button"); if(!b) return; route("prod", {p:byId(b.dataset.id), ctx:"find"}); $("#q").value=""; $("#qres").innerHTML=""; };
 
@@ -698,7 +741,7 @@ function renderProduct(arg){
   const [sl, sc] = stockLabel(p.stock[here]);
   const near = D.stores.filter(s=>s.id!==here).map(s=>({s, n:p.stock[s.id]??0})).sort((a,b)=>b.n-a.n);
   const f = p.flags;
-  const nearRows = near.slice(0,3).map(({s,n})=>{const [l,c]=stockLabel(n);return `<div class="row"><span class="nm">${s.name}<small>${t("walk",{min:s.walkMin,crowd:s.crowd})}</small></span><span class="st ${c}">${l}</span></div>`}).join("");
+  const nearRows = near.slice(0,3).map(({s,n})=>{const [l,c]=stockLabel(n);return `<div class="row"><span class="nm">${sN(s)}<small>${t("walk",{min:s.walkMin,crowd:s.crowd})}</small></span><span class="st ${c}">${l}</span></div>`}).join("");
   // 손에 든 상품(hand): 이 매장 재고·위치는 묻지 않는다. 색상이 있으면 다른 호수 재고만.
   let shadeBlock = "", shadeOut = false;
   if(p.shades && ctx==="hand"){
@@ -707,7 +750,7 @@ function renderProduct(arg){
     const elsewhere = D.stores.filter(s=>s.id!==here && (p.shadeStock?.[s.id]?.[cur]??0)>0).sort((a,b)=>a.walkMin-b.walkMin)[0];
     shadeBlock = `<div class="stock"><div class="h">${t("shades.here")}</div><div class="sub st ${missing.includes(cur)?'out':'ok'}">${t(missing.includes(cur)?"shade.out":"shade.ok",{shade:cur})}</div>
       ${p.shades.map(x=>{const [l,c]=stockLabel(ss[x]??0);return `<div class="shade"><b class="${x===cur?'cur':''}">${x}${p.shadeNames?.[x]?" "+p.shadeNames[x]:""}</b><span class="st ${c}">${l}</span></div>`}).join("")}
-      ${missing.includes(cur)&&elsewhere?`<div class="near"><div class="row"><span class="nm">${t("shade.at",{shade:cur,store:elsewhere.name})}<small>${t("walk",{min:elsewhere.walkMin,crowd:elsewhere.crowd})}</small></span><span class="st ok">${t("stock.in")}</span></div></div>`:""}
+      ${missing.includes(cur)&&elsewhere?`<div class="near"><div class="row"><span class="nm">${t("shade.at",{shade:cur,store:sN(elsewhere)})}<small>${t("walk",{min:elsewhere.walkMin,crowd:elsewhere.crowd})}</small></span><span class="st ok">${t("stock.in")}</span></div></div>`:""}
     </div>`;
   }
   // 찾는 상품(find): 검색·빈 매대 라벨 → 이 매장 위치·재고, 없으면 옆 매장
@@ -721,9 +764,8 @@ function renderProduct(arg){
   $("#s-prod").innerHTML = `
     <div class="card">
       <div class="phead"><img src="${p.img}" alt=""><div>
-      <div class="brand">${p.brand} · ${p.size}</div>
-      <h2 class="pname">${p.name}</h2>
-      <div class="pko" lang="ko">${p.nameKo}</div></div>${saveBtn(p.id)}</div>
+      <div class="brand">${pB(p)} · ${pSize(p)}</div>
+      <h2 class="pname">${pN(p)}</h2></div>${saveBtn(p.id)}</div>
       <div class="price">${p.sale?`<span class="off">${p.sale}%</span>`:""}<b>${krw(p.price)}</b>${p.sale?`<s>${krw(p.listPrice)}</s>`:""}<small>≈ ${fx(p.price)}</small></div>
     </div>
     ${p.promo?`<div class="promo" id="promoBox"><span class="tag">${promoType(p)}</span><p>${t(p.promo.note)}</p></div>`:""}
@@ -736,7 +778,7 @@ function renderProduct(arg){
       ${p.inci?`<details><summary>${t("inci")}</summary><div class="inci">${p.inci}${p.inciMore?`, <span dir="auto">${t("inci.more",{n:p.inciMore})}</span>`:""}</div></details>`:""}
     </div>
     <div class="cta"><a class="sec" id="toGlobal" href="https://global.oliveyoung.com/display/search?query=${encodeURIComponent(p.q || p.brand+" "+p.name)}" target="_blank" rel="noopener">${t("cta.online")}</a><button class="pri" id="toStaff">${t("cta.staff")}</button></div>`;
-  show("prod", {text:p.brand});
+  show("prod", {text:pB(p)});
   $("#toStaff").onclick = ()=>route("staff", {p, ctx});
   $("#toGlobal").onclick = ()=>TRACK.event("act","online_click",{pid:p.id});
   $("#toPage").onclick = e=>openPage(e, p);
@@ -795,7 +837,7 @@ function renderStaff(st){
 }
 
 function renderStores(){
-  const rows = [...D.stores].sort((a,b)=>a.crowd-b.crowd).map(s=>`<div class="srow"><span class="nm"><b>${s.name}</b><small>${s.id===here?t("here"):t("walk.only",{min:s.walkMin})} · 1F${s.floors>1?"–"+s.floors+"F":""}</small></span><span class="st ${s.crowd>80?'out':s.crowd>60?'low':'ok'}">${t("busy",{crowd:s.crowd})}</span></div>`).join("");
+  const rows = [...D.stores].sort((a,b)=>a.crowd-b.crowd).map(s=>`<div class="srow"><span class="nm"><b>${sN(s)}</b><small>${s.id===here?t("here"):t("walk.only",{min:s.walkMin})} · 1F${s.floors>1?"–"+s.floors+"F":""}</small></span><span class="st ${s.crowd>80?'out':s.crowd>60?'low':'ok'}">${t("busy",{crowd:s.crowd})}</span></div>`).join("");
   $("#s-stores").innerHTML = `<div class="card rows">${rows}</div>`;
   show("stores",{key:"title.stores"});
 }
@@ -820,7 +862,7 @@ function openOrder(p){
     const has = s => shade ? (p.shadeStock?.[s.id]?.[shade] ?? 0) : (p.stock[s.id] ?? 0);
     let list = D.stores.filter(s=>s.id!==here && has(s) > 0).sort((a,b)=>a.walkMin-b.walkMin);
     if(!list.length) list = D.stores.filter(s=>s.id!==here);
-    $("#ordStore").innerHTML = list.map(s=>`<option value="${s.id}">${s.name} · ${t("walk.only",{min:s.walkMin})}</option>`).join("");
+    $("#ordStore").innerHTML = list.map(s=>`<option value="${s.id}">${sN(s)}</option>`).join("");
     $("#ordForm").hidden = false; $("#ordDone").hidden = true;
     ordSetHow(ord.how);
   }
@@ -829,7 +871,7 @@ function openOrder(p){
 function showOrderDone(){
   const d = ord.done, p = d.p, st = D.stores.find(s=>s.id===d.store);
   const shade = p.shades ? p.name.split(" ").pop() : null;
-  $("#ordHead").textContent = d.how==="pickup" ? t("ord.done.pickup",{store:st.name}) : t("ord.done.delivery",{place:d.place});
+  $("#ordHead").textContent = d.how==="pickup" ? t("ord.done.pickup",{store:sN(st)}) : t("ord.done.delivery",{place:d.place});
   $("#ordCode").textContent = d.code; $("#ordWho").textContent = d.name;
   $("#ordHowTo").textContent = t(d.how==="pickup" ? "ord.how.pickup" : "ord.how.delivery");
   $("#ordKo").innerHTML = `<b>외국인 통합 계정 주문 · ${d.how==="pickup" ? "매장 픽업" : "오늘드림"}</b><br>${esc(p.nameKo)}${shade && !p.nameKo.endsWith(shade) ? " · " + shade + "호" : ""}<br>${d.how==="pickup" ? "픽업 매장 " + st.nameKo : "배송지 " + esc(d.place)}<br>구매자 ${esc(d.name)} · 코드 ${d.code}`;
@@ -912,7 +954,7 @@ function whereBest(p){
 function whereLine(p){
   const w = whereBest(p); if(!w) return `<span class="st out">${t("stock.out")}</span>`;
   const [l, c] = stockLabel(w.n);
-  return `<span class="st ${c}">${l}</span> · ${w.here ? zoneText(p.zone[here]) : w.s.name + " · " + t("walk.only",{min:w.s.walkMin})}`;
+  return `<span class="st ${c}">${l}</span> · ${w.here ? zoneText(p.zone[here]) : sN(w.s) + " · " + t("walk.only",{min:w.s.walkMin})}`;
 }
 // 제목·설명에서 상품 찾기. 줄 앞에 시간 표시가 있으면 함께 가져온다
 function findItems(text){
@@ -967,7 +1009,7 @@ function renderPicks(){
 function renderClip(c){
   state.clip = c;
   const items = c.items.map(i=>({ ...i, p:byId(i.pid) })).filter(i=>i.p);
-  const rows = items.map(({p, t:sec})=>`<div class="prow"><button class="pmain" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><bdi>${p.brand} <b>${p.name}</b></bdi><small>${whereLine(p)}</small></span></button>${sec!=null ? `<a class="ts" href="https://youtu.be/${c.id}?t=${sec}" target="_blank" rel="noopener">${mmss(sec)}</a>` : ""}${saveBtn(p.id)}</div>`).join("");
+  const rows = items.map(({p, t:sec})=>`<div class="prow"><button class="pmain" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><bdi>${pB(p)} <b>${pN(p)}</b></bdi><small>${whereLine(p)}</small></span></button>${sec!=null ? `<a class="ts" href="https://youtu.be/${c.id}?t=${sec}" target="_blank" rel="noopener">${mmss(sec)}</a>` : ""}${saveBtn(p.id)}</div>`).join("");
   const n = myList().length, allIn = items.length && items.every(i=>myList().includes(i.p.id));
   $("#s-clip").innerHTML = `
     <a class="vhead" id="clipYt" href="https://youtu.be/${c.id}" target="_blank" rel="noopener" aria-label="${t("clip.watch")}"><img src="https://i.ytimg.com/vi/${c.id}/mqdefault.jpg" alt="" referrerpolicy="no-referrer"><i></i></a>
@@ -985,8 +1027,8 @@ function renderClip(c){
   if(q){
     q.oninput = ()=>{
       const v = q.value.trim().toLowerCase();
-      const r = v ? D.products.filter(p=>(p.brand+" "+p.name).toLowerCase().includes(v) && !c.items.some(i=>i.pid===p.id)).slice(0,4) : [];
-      $("#clipQres").innerHTML = r.length ? `<div class="card rows">${r.map(p=>`<button class="qrow" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><bdi>${p.brand} <b>${p.name}</b></bdi></span></button>`).join("")}</div>` : "";
+      const r = v ? D.products.filter(p=>pHit(p, v) && !c.items.some(i=>i.pid===p.id)).slice(0,4) : [];
+      $("#clipQres").innerHTML = r.length ? `<div class="card rows">${r.map(p=>`<button class="qrow" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><bdi>${pB(p)} <b>${pN(p)}</b></bdi></span></button>`).join("")}</div>` : "";
     };
     $("#clipQres").onclick = e=>{
       const b = e.target.closest("button"); if(!b) return;
@@ -1003,9 +1045,9 @@ function renderList(){
   const order = [...groups.entries()].sort((a,b)=>(a[0]===here ? -1 : b[0]===here ? 1 : (a[1].w?.s.walkMin ?? 999) - (b[1].w?.s.walkMin ?? 999)));
   const html = order.map(([k, g])=>{
     const s = g.w?.s, list = k===here ? [...g.ps].sort((a,b)=>zoneText(a.zone[here]).localeCompare(zoneText(b.zone[here]))) : g.ps;
-    return `<div class="grp">${s ? `<div class="ghead">${k===here ? `<span class="dot"></span>` : ""}<div><b>${s.name}</b><small>${k===here ? t("here") : t("walk",{min:s.walkMin,crowd:s.crowd})}</small></div></div>` : ""}
+    return `<div class="grp">${s ? `<div class="ghead">${k===here ? `<span class="dot"></span>` : ""}<div><b>${sN(s)}</b><small>${k===here ? t("here") : t("walk",{min:s.walkMin,crowd:s.crowd})}</small></div></div>` : ""}
       ${list.map(p=>{ const n = s ? p.stock[s.id] : 0, [l, c] = stockLabel(n), z = s ? p.zone[s.id] : null;
-        return `<div class="prow"><button class="pmain" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><bdi>${p.brand} <b>${p.name}</b></bdi><small><span class="st ${c}">${l}</span>${z ? " · " + zoneText(z) : ""} · ${krw(p.price)}</small></span></button>${saveBtn(p.id)}</div>`; }).join("")}</div>`;
+        return `<div class="prow"><button class="pmain" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><bdi>${pB(p)} <b>${pN(p)}</b></bdi><small><span class="st ${c}">${l}</span>${z ? " · " + zoneText(z) : ""} · ${krw(p.price)}</small></span></button>${saveBtn(p.id)}</div>`; }).join("")}</div>`;
   }).join("");
   $("#s-list").innerHTML = ps.length ? html : `<p class="note">${t("list.empty")}</p><button class="ask" id="listPicks"><span>${t("picks.card")}</span></button>`;
   show("list",{key:"title.list"});

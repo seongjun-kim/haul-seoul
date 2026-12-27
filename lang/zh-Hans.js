@@ -6,7 +6,7 @@ I18N.add("zh-Hans", {
 
   "home.here": "当前门店 · {floors} · 拥挤度{crowd}%",
   "home.scan": "扫描商品条码",
-  "home.search": "输入英文品牌名或商品名",
+  "home.search": "搜索品牌或商品名",
   "home.stores": "人少的门店",
   "home.stores.sub": "附近有货的门店",
   "home.pay": "支付方式",
@@ -152,5 +152,28 @@ I18N.add("zh-Hans", {
   "list.add": "加入我的清单",
   "list.remove": "从我的清单移除",
   "list.saved": "已加入我的清单",
-  "pn.pad": "盒内含 70 片棉片，另附 10 片。"
+  "pn.pad": "盒内含 70 片棉片，另附 10 片。",
+  // 상품 이름·용량·매장 이름. 브랜드와 상품의 고유 이름(Dokdo, DIVE-IN 등)은 포장에 적힌 대로 둔다
+  "p.A000001005354.brand": "Round Lab",
+  "p.A000001005354.name": "1025 独岛爽肤水",
+  "p.A000001005206.brand": "Round Lab",
+  "p.A000001005206.name": "白桦树水分防晒霜 SPF50+",
+  "p.A000000258291.brand": "Torriden",
+  "p.A000000258291.name": "DIVE-IN 低分子透明质酸精华",
+  "p.A000001004193.brand": "CLIO",
+  "p.A000001004193.name": "Kill Cover Founwear 气垫 21C",
+  "p.A000001005254.brand": "Biodance",
+  "p.A000001005254.name": "Real Deep 面膜 7+1片装",
+  "p.A000001005256.brand": "rom&nd",
+  "p.A000001005256.name": "Juicy Lasting 果汁唇釉",
+  "p.A000000223414.brand": "Mediheal",
+  "p.A000000223414.name": "Essential 精华面膜 10+1片装",
+  "p.A000000177758.brand": "numbuzin",
+  "p.A000000177758.name": "1号 积雪草绿色爽肤棉片",
+  "size.masks": "{n}片",
+  "size.pads": "{n}片 + {m}片",
+  "s.mdt": "明洞 Town 店",
+  "s.mdc": "明洞中央 Town 店",
+  "s.mds": "明洞站店",
+  "s.hdt": "弘大 Town 店"
 });

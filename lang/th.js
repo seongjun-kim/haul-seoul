@@ -6,7 +6,7 @@ I18N.add("th", {
 
   "home.here": "คุณอยู่ที่นี่ · {floors} · ตอนนี้คนหนาแน่น {crowd}%",
   "home.scan": "สแกนบาร์โค้ดสินค้า",
-  "home.search": "ค้นหาแบรนด์หรือชื่อสินค้า (ภาษาอังกฤษ)",
+  "home.search": "ค้นหาแบรนด์หรือชื่อสินค้า",
   "home.stores": "สาขาที่คนน้อยกว่า",
   "home.stores.sub": "สาขาใกล้เคียงที่มีสินค้า",
   "home.pay": "การชำระเงิน",
@@ -152,5 +152,28 @@ I18N.add("th", {
   "list.add": "บันทึกลงรายการของฉัน",
   "list.remove": "ลบออกจากรายการของฉัน",
   "list.saved": "บันทึกลงรายการของฉันแล้ว",
-  "pn.pad": "ในกล่องมีแพด 70 แผ่น และแพดเพิ่มอีก 10 แผ่น"
+  "pn.pad": "ในกล่องมีแพด 70 แผ่น และแพดเพิ่มอีก 10 แผ่น",
+  // 상품 이름·용량·매장 이름. 브랜드와 상품의 고유 이름(Dokdo, DIVE-IN 등)은 포장에 적힌 대로 둔다
+  "p.A000001005354.brand": "Round Lab",
+  "p.A000001005354.name": "โทนเนอร์ 1025 Dokdo",
+  "p.A000001005206.brand": "Round Lab",
+  "p.A000001005206.name": "ครีมกันแดด Birch Juice Moisturizing SPF50+",
+  "p.A000000258291.brand": "Torriden",
+  "p.A000000258291.name": "เซรั่ม DIVE-IN Low Molecular Hyaluronic Acid",
+  "p.A000001004193.brand": "CLIO",
+  "p.A000001004193.name": "คุชชั่น Kill Cover Founwear 21C",
+  "p.A000001005254.brand": "Biodance",
+  "p.A000001005254.name": "มาสก์ Real Deep เซ็ต 7+1 แผ่น",
+  "p.A000001005256.brand": "rom&nd",
+  "p.A000001005256.name": "ลิปทินต์ The Juicy Lasting",
+  "p.A000000223414.brand": "Mediheal",
+  "p.A000000223414.name": "มาสก์ Essential เซ็ต 10+1 แผ่น",
+  "p.A000000177758.brand": "numbuzin",
+  "p.A000000177758.name": "โทนเนอร์แพด No.1 Centella Re-Leaf Green",
+  "size.masks": "{n} แผ่น",
+  "size.pads": "{n} แผ่น + {m}",
+  "s.mdt": "เมียงดงทาวน์",
+  "s.mdc": "เซ็นทรัลเมียงดงทาวน์",
+  "s.mds": "สถานีเมียงดง",
+  "s.hdt": "ฮงแดทาวน์"
 });

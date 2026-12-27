@@ -10,7 +10,7 @@ I18N.add("en", {
   // 홈
   "home.here": "You're here · {floors} · {crowd}% busy now",   // 지금 있는 매장. {floors}는 "1F–3F" 같은 표기
   "home.scan": "Scan a product",                    // 큰 버튼. 바코드를 찍는다
-  "home.search": "Brand or product name in English",// 검색창 안내. 영어 이름으로만 찾을 수 있다
+  "home.search": "Brand or product name",// 검색창 안내. 영어 이름으로만 찾을 수 있다
   "home.stores": "Less busy store",                 // 버튼. 덜 붐비는 가까운 매장
   "home.stores.sub": "Nearby, with stock",
   "home.pay": "Payment",                            // 행 제목. 옆에 카드·간편결제 이름이 나온다
@@ -166,5 +166,28 @@ I18N.add("en", {
   "list.add": "Save to my list",
   "list.remove": "Remove from my list",
   "list.saved": "Saved to my list",
-  "pn.pad": "The box includes 70 pads and 10 extra pads."
+  "pn.pad": "The box includes 70 pads and 10 extra pads.",
+  // 상품 이름·용량·매장 이름. 브랜드와 상품의 고유 이름(Dokdo, DIVE-IN 등)은 포장에 적힌 대로 둔다
+  "p.A000001005354.brand": "Round Lab",
+  "p.A000001005354.name": "1025 Dokdo Toner",
+  "p.A000001005206.brand": "Round Lab",
+  "p.A000001005206.name": "Birch Juice Moisturizing Sunscreen SPF50+",
+  "p.A000000258291.brand": "Torriden",
+  "p.A000000258291.name": "DIVE-IN Low Molecular Hyaluronic Acid Serum",
+  "p.A000001004193.brand": "CLIO",
+  "p.A000001004193.name": "Kill Cover Founwear Cushion 21C",
+  "p.A000001005254.brand": "Biodance",
+  "p.A000001005254.name": "Real Deep Mask 7+1 Set",
+  "p.A000001005256.brand": "rom&nd",
+  "p.A000001005256.name": "The Juicy Lasting Tint",
+  "p.A000000223414.brand": "Mediheal",
+  "p.A000000223414.name": "Essential Mask 10+1 Set",
+  "p.A000000177758.brand": "numbuzin",
+  "p.A000000177758.name": "No.1 Centella Re-Leaf Green Toner Pad",
+  "size.masks": "{n} sheets",
+  "size.pads": "{n} pads + {m}",
+  "s.mdt": "Myeongdong Town",
+  "s.mdc": "Central Myeongdong Town",
+  "s.mds": "Myeongdong Station",
+  "s.hdt": "Hongdae Town"
 });

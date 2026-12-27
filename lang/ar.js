@@ -6,7 +6,7 @@ I18N.add("ar", {
 
   "home.here": "أنت هنا · {floors} · الازدحام الآن {crowd}%",
   "home.scan": "مسح باركود المنتج",
-  "home.search": "اسم الماركة أو المنتج بالإنجليزية",
+  "home.search": "العلامة التجارية أو اسم المنتج",
   "home.stores": "متجر أقل ازدحامًا",
   "home.stores.sub": "قريب، والمنتج متوفر فيه",
   "home.pay": "الدفع",
@@ -152,5 +152,28 @@ I18N.add("ar", {
   "list.add": "حفظ في قائمتي",
   "list.remove": "إزالة من قائمتي",
   "list.saved": "تم الحفظ في قائمتي",
-  "pn.pad": "تحتوي العلبة على 70 قطعة و10 قطع إضافية."
+  "pn.pad": "تحتوي العلبة على 70 قطعة و10 قطع إضافية.",
+  // 상품 이름·용량·매장 이름. 브랜드와 상품의 고유 이름(Dokdo, DIVE-IN 등)은 포장에 적힌 대로 둔다
+  "p.A000001005354.brand": "Round Lab",
+  "p.A000001005354.name": "تونر 1025 Dokdo",
+  "p.A000001005206.brand": "Round Lab",
+  "p.A000001005206.name": "واقي شمس مرطب Birch Juice SPF50+",
+  "p.A000000258291.brand": "Torriden",
+  "p.A000000258291.name": "سيروم DIVE-IN بحمض الهيالورونيك منخفض الوزن الجزيئي",
+  "p.A000001004193.brand": "CLIO",
+  "p.A000001004193.name": "كوشن Kill Cover Founwear 21C",
+  "p.A000001005254.brand": "Biodance",
+  "p.A000001005254.name": "قناع Real Deep، طقم 7+1",
+  "p.A000001005256.brand": "rom&nd",
+  "p.A000001005256.name": "تنت الشفاه The Juicy Lasting",
+  "p.A000000223414.brand": "Mediheal",
+  "p.A000000223414.name": "قناع Essential، طقم 10+1",
+  "p.A000000177758.brand": "numbuzin",
+  "p.A000000177758.name": "وسادات تونر No.1 Centella Re-Leaf Green",
+  "size.masks": "{n} أقنعة",
+  "size.pads": "{n} وسادة + {m}",
+  "s.mdt": "ميونغ دونغ تاون",
+  "s.mdc": "سنترال ميونغ دونغ تاون",
+  "s.mds": "محطة ميونغ دونغ",
+  "s.hdt": "هونغداي تاون"
 });
