@@ -933,11 +933,6 @@ async function addClip(url){
   }
   if(!o || !o.title) return toast(t("picks.bad"), 3600);
   let text = o.title;
-  // 설명란까지 읽으려면 유튜브 데이터 API 키가 필요하다(config.js 의 youtubeKey). 없으면 제목만 본다
-  const key = (window.HAUL_CONFIG || {}).youtubeKey;
-  if(key){
-    try{ const r = await fetch("https://www.googleapis.com/youtube/v3/videos?part=snippet&id=" + id + "&key=" + key); const j = await r.json(); text += "\n" + (j.items?.[0]?.snippet?.description || ""); }catch{}
-  }
   const c = { id, mine:true, title:String(o.title).slice(0,200), ch:String(o.author_name || "").slice(0,80), items:findItems(text) };
   LS.set("hs_clips", JSON.stringify([c, ...myClips()].slice(0,20)));
   TRACK.event("act","clip_add",{ pid:id });

@@ -30,7 +30,7 @@
     }
     if (b.type === "firestore") {
       const fields = Object.fromEntries(Object.entries(row).map(([k, v]) => [k, fsValue(v)]));
-      return fetch(`https://firestore.googleapis.com/v1/projects/${b.projectId}/databases/(default)/documents/${table}?key=${b.apiKey}`,
+      return fetch(`https://firestore.googleapis.com/v1/projects/${b.projectId}/databases/(default)/documents/${table}`,
         { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields }), keepalive: true })
         .then(r => r.ok).catch(() => false);
     }

@@ -1,11 +1,13 @@
 // 나라별 "Olive Young" 유튜브 검색 결과를 모아 feeds/<나라>.json 으로 쓴다.
 // 검색 조건과 상품 낱말은 clips.js(OY_FEEDS, OY_KW)에 있고, 화면도 같은 파일을 쓴다.
-// 키는 config.js 의 브라우저 키를 그대로 쓴다(이 사이트 주소와 유튜브 데이터 API 로 제한돼 있어 Referer 를 붙여 보낸다).
+// 키는 환경 변수 YOUTUBE_KEY 로만 받는다. 깃헙에서는 저장소 시크릿, 로컬에서는 저장소 밖 ../.env 파일. 저장소에는 키를 두지 않는다.
 // 할당량: 검색 1회 100, 영상 정보 1회 1. 한 번 돌 때 (나라 수 × 101).
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const win = {}; for (const f of ["config.js", "clips.js"]) new Function("window", fs.readFileSync(path.join(root, f), "utf8"))(win);
-const KEY = process.env.YOUTUBE_KEY || win.HAUL_CONFIG.youtubeKey, SITE = "https://seongjun-kim.github.io/haul-seoul/";
+const win = {}; new Function("window", fs.readFileSync(path.join(root, "clips.js"), "utf8"))(win);
+const envFile = path.join(root, "..", ".env");
+const KEY = process.env.YOUTUBE_KEY || (fs.existsSync(envFile) ? (/^YOUTUBE_KEY=(.+)$/m.exec(fs.readFileSync(envFile, "utf8")) || [])[1] : "") || "";
+if (!KEY) { console.log("YOUTUBE_KEY 가 없어 건너뜀: 이전 목록을 그대로 둔다"); process.exit(0); }
 const FEEDS = win.OY_FEEDS, KW = win.OY_KW;
 const args = process.argv.slice(2), only = (args.find(a => a.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean);
 const cacheDir = (args.find(a => a.startsWith("--cache=")) || "").slice(8);   // 개발용: 받은 응답을 두고 다시 쓴다
@@ -14,7 +16,7 @@ const DAYS = 180, KEEP = 12, OY = /olive\s*young|올리브\s*영|올영|オリ�
 async function api(name, kind, params) {
   const file = cacheDir && path.join(cacheDir, name + "." + kind + ".json");
   if (file && fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, "utf8"));
-  const r = await fetch("https://www.googleapis.com/youtube/v3/" + kind + "?" + new URLSearchParams({ ...params, key: KEY }), { headers: { Referer: SITE } });
+  const r = await fetch("https://www.googleapis.com/youtube/v3/" + kind + "?" + new URLSearchParams({ ...params, key: KEY }), {});
   const j = await r.json(); if (!r.ok) throw new Error(kind + " " + r.status + " " + (j.error?.message || "").slice(0, 160));
   if (file) fs.writeFileSync(file, JSON.stringify(j));
   return j;

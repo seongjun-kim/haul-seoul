@@ -26,6 +26,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: node .github/scripts/collect-feeds.mjs ${ONLY:+--only=$ONLY}
         env:
+          YOUTUBE_KEY: ${{ secrets.YOUTUBE_KEY }}
           ONLY: ${{ github.event_name == 'push' && 'JP,US' || inputs.only }}
       - name: 바뀐 목록만 올린다
         run: |
