@@ -3,5 +3,7 @@
 // Supabase:   { type: "supabase", url: "https://xxxx.supabase.co", anonKey: "..." }
 // 두 값 모두 브라우저에 공개되는 값이다. 쓰기만 허용하는 규칙은 backend/ 폴더에 있다.
 window.HAUL_CONFIG = {
+  // 유튜브 데이터 API 키. 이 사이트 주소와 유튜브 데이터 API 에만 쓰이도록 제한돼 있다(브라우저 키라 공개돼도 된다)
+  youtubeKey: "AIzaSyBYtpst0DdHLPpHdbQAT3xzHjjNVHJr5RU",
   backend: { type: "firestore", projectId: "haul-seoul-2tqiy", apiKey: "AIzaSyDTmEuhK3JTfOvmE9ClwyGhSYEo8J7-Aqc" }
 };

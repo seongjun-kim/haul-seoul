@@ -20,3 +20,15 @@ window.OY_KW = [
   ["A000000223414", /(mediheal|메디힐|メディヒール).{0,40}(essential mask|에센셜 ?마스크|エッセンシャルマスク|精華面膜|精华面膜)/i],
   ["A000000177758", /(numbuzin|넘버즈인|ナンバーズイン).{0,40}(no\.? ?1|1번|1番|1號|1号).{0,40}(pad|패드|パッド|棉片)/i]
 ];
+
+// 나라별 유튜브 검색 조건: [나라, 언어, 검색어]. .github/scripts/collect-feeds.mjs 가 8시간마다 이 조건으로 찾아 feeds/<나라>.json 을 새로 쓴다.
+// 목록에 없는 나라는 화면 언어가 같은 첫 줄을 쓴다(영어는 US, 스페인어는 ES 순).
+window.OY_FEEDS = [
+  ["JP", "ja", "オリーブヤング 購入品"], ["CN", "zh-Hans", "韩国 Olive Young 必买"], ["TW", "zh-Hant", "Olive Young 必買"], ["HK", "zh-Hant", "Olive Young 必買"],
+  ["US", "en", "Olive Young haul"], ["TH", "th", "Olive Young เกาหลี"], ["VN", "vi", "mua sắm Olive Young Hàn Quốc"], ["PH", "en", "Olive Young haul"],
+  ["ID", "id", "belanja skincare di Olive Young Korea"], ["MY", "ms", "beli skincare di Olive Young Korea"], ["SG", "en", "Olive Young haul"], ["RU", "ru", "корейская косметика Olive Young"],
+  ["MN", "mn", "Солонгос гоо сайхан Olive Young"], ["AU", "en", "Olive Young haul"], ["CA", "en", "Olive Young haul"], ["GB", "en", "Olive Young haul"],
+  ["IN", "en", "Olive Young haul"], ["DE", "de", "koreanische Kosmetik Olive Young"], ["FR", "fr", "cosmétiques coréens Olive Young"], ["IT", "it", "cosmetici coreani Olive Young"],
+  ["ES", "es", "compras en Olive Young Corea"], ["MX", "es", "compras en Olive Young Corea"], ["BR", "pt", "compras na Olive Young Coreia"], ["SA", "ar", "مشترياتي من كوريا Olive Young"],
+  ["AE", "ar", "مشترياتي من كوريا Olive Young"], ["KR", "ko", "올리브영 추천템"]
+];
