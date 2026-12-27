@@ -11,8 +11,6 @@ I18N.add("en", {
   "home.here": "You're here · {floors} · {crowd}% busy now",   // 지금 있는 매장. {floors}는 "1F–3F" 같은 표기
   "home.scan": "Scan a product",                    // 큰 버튼. 바코드를 찍는다
   "home.search": "Brand or product name in English",// 검색창 안내. 영어 이름으로만 찾을 수 있다
-  "home.receipt": "Check my receipt",               // 버튼
-  "home.receipt.sub": "Was the sale price applied?",
   "home.stores": "Less busy store",                 // 버튼. 덜 붐비는 가까운 매장
   "home.stores.sub": "Nearby, with stock",
   "home.pay": "Payment",                            // 행 제목. 옆에 카드·간편결제 이름이 나온다
@@ -88,15 +86,6 @@ I18N.add("en", {
   "staff.ask.stock": "check stock of this product",
   "staff.ask.near": "point you to a nearby store that sells it",
 
-  // 영수증 확인
-  "title.receipt": "Receipt check",
-  "rc.photo": "Take a photo of your receipt",
-  "rc.ok.set": "1+1 set price",                     // 1+1 세트 가격으로 맞게 계산됨
-  "rc.ok.sale": "Sale price applied",
-  "rc.warn": "Sale price missing",                  // 할인가가 빠지고 정가로 계산됨
-  "rc.total": "Total",
-  "rc.note": "{product} is on sale for {sale}, but you were charged {charged}. Show this screen at the register.",
-
   // 매장 목록
   "title.stores": "Nearby stores",
 
@@ -122,13 +111,12 @@ I18N.add("en", {
   "sv.h.lot": "A lot",
   "sv.h.little": "A little",
   "sv.h.no": "Not really",
-  "sv.what": "What helped?",                        // 아래 여섯 항목 중 여러 개 선택
+  "sv.what": "What helped?",                        // 아래 다섯 항목 중 여러 개 선택
   "sv.w.promo": "Understanding sales and 1+1 sets",
   "sv.w.find": "Finding a product in the store",
   "sv.w.stock": "Seeing stock at nearby stores",
   "sv.w.staff": "Showing my question to staff",
   "sv.w.info": "Ingredients and product details",
-  "sv.w.receipt": "Checking my receipt",
   "sv.comment": "Anything we should fix? (optional)",
   "sv.send": "Send",
   "sv.thanks": "Thank you. Your answer was sent.",
@@ -143,7 +131,11 @@ I18N.add("en", {
   "code.search": "Search on Olive Young",
   "code.again": "Scan again",
   "code.barcode": "Barcode {code}",
-  "prod.page": "Olive Young product page (Korean)",
+  "prod.page": "Reviews and details on Olive Young",
+  "tr.title": "Translate the page in your browser",
+  "tr.safari": "In Safari, tap the page menu in the address bar, then Translate.",
+  "tr.other": "Open your browser menu, then tap Translate.",
+  "tr.go": "Open Olive Young",
   "ord.card": "Not on the shelf?",
   "ord.card.sub": "Pick it up at another store or get it delivered today",
   "ord.title": "How would you like to get it?",
