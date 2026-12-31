@@ -11,85 +11,118 @@
 <style>
   /* 구조와 무채색·글자 단계·줄 여백은 토스 디자인 시스템(TDS Mobile) 문서 값:
      grey100 바탕 / grey900·700·600·400 글자 / 제목 22·시트 머리글 20·본문 16·보조 13 / 목록 줄 위아래 12, 좌우 20.
-     할인율 빨강·작은 납작 태그는 올리브영 모바일 화면의 값, 강조색은 HAUL SEOUL 분홍 */
+     강조색은 HAUL SEOUL 분홍. 재고 색(초록·앰버·빨강)은 흰 바탕에서 4.5:1 이상인 값이고, 빨강은 품절에만 쓴다.
+     굵기는 화면마다 800 하나(가격·주문 코드·합계), 제목·상태 700, 줄 제목과 재고 600. 묶음 안은 8, 묶음 사이는 24 */
   :root{
-    --bg:#f2f4f6; --card:#ffffff; --fg:#191f28; --sub:#4e5968; --mute:#6b7684; --weak:#b0b8c1; --line:#f2f4f6; --soft:#f2f4f6; --press:#e5e8eb; --handle:#d1d6db;
+    --bg:#f2f4f6; --card:#ffffff; --fg:#191f28; --sub:#4e5968; --mute:#6b7684; --weak:#b0b8c1; --icon:#8b95a1; --line:#f2f4f6; --soft:#f2f4f6; --press:#e5e8eb; --handle:#d1d6db;
     --brand:#ff3e88; --brand-soft:#fff0f6; --brand-ink:#c81e60;
-    --red:#ff5753; --amber:#e8890c; --green:#0a9d58;
+    --red:#d92b2b; --amber:#b45f00; --green:#087f48;
     --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
   html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,"Noto Sans",sans-serif;-webkit-font-smoothing:antialiased}
-  body{min-height:100dvh;overflow-wrap:anywhere}
+  body{min-height:100dvh;overflow-wrap:anywhere;text-wrap:pretty}
+  h1,h2,h3,button,.btn,summary,label,.ask,.item{text-wrap:balance}
   html:lang(ko) body{word-break:keep-all}
   html:lang(ja) body{line-break:strict}
+  html.jp body{word-break:keep-all}
   button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
   h2,h3,p{margin:0}
-  p,li{text-wrap:pretty}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
   @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
   .app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
-  header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(var(--safe-t) + 6px) 16px 6px;display:flex;align-items:center;gap:4px;min-height:calc(var(--safe-t) + 56px)}
+  /* 머리줄: 높이는 늘 56. 제목은 두 줄까지, 톱니는 홈에만, 내용이 밑으로 지나가면 아래에 실선이 생긴다 */
+  header{position:sticky;top:0;z-index:5;background:var(--bg);padding:var(--safe-t) 16px 0;display:flex;align-items:center;gap:4px;height:calc(var(--safe-t) + 56px)}
+  header.sc{box-shadow:0 1px 0 var(--press)}
   header .back,header .gear{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:14px}
   header .back{margin-inline-start:-10px}
   header .gear{margin-inline-end:-10px;color:var(--mute)}
   header .langbtn{flex:none;height:44px;padding:0 8px;display:flex;align-items:center;gap:4px;border-radius:14px;color:var(--mute);font-size:13px;font-weight:700;letter-spacing:.02em}
   header .back:active,header .gear:active,header .langbtn:active{background:var(--press)}
   [dir=rtl] header .back svg{transform:scaleX(-1)}
-  header h1{font-size:17px;margin:0;flex:1;font-weight:700;display:flex;align-items:center;min-width:0}
+  header h1{margin:0;flex:1;min-width:0;font-size:16px;line-height:1.2;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  header h1.home{display:flex;align-items:center;overflow:visible}
   .wm{height:34px;width:55px;flex:none;display:block;direction:ltr;margin-inline-start:4px}
   .wm text{font:800 20px "Avenir Next Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;fill:var(--brand)}
   main{flex:1;padding:6px 16px calc(var(--safe-b) + 28px)}
   .screen{display:none}.screen.on{display:block}
   .screen>:first-child{margin-top:0}
 
+  /* 누름 반응: 버튼은 살짝 줄고, 목록 줄은 눌린 바탕이 깔린다 */
+  .scanbtn,.btn,.cta button,.cta a,.seg button,.ask,.ordst,.vcard,.save,header button{transition:transform .12s ease-out}
+  .scanbtn:active,.btn:active,.cta button:active,.cta a:active,.seg button:active,.ask:active,.ordst:active,.vcard:active{transform:scale(.97)}
+  .save:active,header button:active{transform:scale(.92)}
+  .hrow:active{background:var(--press);box-shadow:-8px 0 0 var(--press),8px 0 0 var(--press);border-radius:12px}
+  .item:active,.qrow:active,.vrow:active,.opts button:active,.chk button:active,a.srow:active,a.ghead:active,.near a:active,summary:active{background:var(--soft);box-shadow:-12px 0 0 var(--soft),12px 0 0 var(--soft);border-radius:12px}
+  .pmain:active{background:var(--soft);box-shadow:-12px 0 0 var(--soft);border-radius:12px}
+
   /* 카드와 줄 */
   .card{margin-top:12px;padding:20px;border-radius:22px;background:var(--card)}
   .rows{padding:4px 20px}
   .row{display:flex;align-items:center;gap:12px;min-height:44px}
   .item{width:100%;min-height:64px;padding:12px 0;display:flex;align-items:center;gap:14px;text-align:start;line-height:1.3;color:inherit;text-decoration:none}
-  .item .ic{flex:none;width:40px;height:40px;border-radius:13px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
-  .item .ic svg{width:22px;height:22px}
   .item>span{flex:1;min-width:0}
   .item b{display:block;font-weight:600}
   .item small,.ask small{display:block;color:var(--mute);font-weight:400;font-size:13px;margin-top:2px}
-  .item small svg{width:13px;height:13px;vertical-align:-1.5px;color:var(--red);margin-inline-end:3px}
+  .item small svg{width:13px;height:13px;vertical-align:-1.5px;color:var(--fg);margin-inline-end:3px}
+  .item .k{display:block;margin-bottom:2px;color:var(--mute);font-size:13px;font-weight:400}
+  .item .val{flex:none;font-size:17px;text-align:end}
+  .item .stack{flex:none;display:flex}
+  .item .stack img{width:32px;height:32px;border-radius:10px;object-fit:cover;background:var(--soft);box-shadow:0 0 0 2px var(--card)}
+  .item .stack img+img{margin-inline-start:-10px}
   .ask{margin-top:12px;width:100%;min-height:64px;padding:10px 20px;border-radius:22px;background:var(--card);display:flex;align-items:center;gap:12px;text-align:start;font-weight:600;line-height:1.3;color:inherit;text-decoration:none}
   .ask span{flex:1;min-width:0}
-  .ask::after,.item::after{content:"";flex:none;width:8px;height:8px;margin-inline-end:3px;border-inline-end:2px solid var(--weak);border-top:2px solid var(--weak);transform:rotate(45deg)}
-  [dir=rtl] .ask::after,[dir=rtl] .item::after{transform:rotate(-45deg)}
-  .ask:active,.item:active{opacity:.6}
-  .kv{display:flex;align-items:baseline;gap:12px;padding:14px 0;font-size:14px}
-  .kv .k{color:var(--mute);flex:none;min-width:92px;max-width:46%;overflow-wrap:break-word;hyphens:auto}
-  .kv>:last-child{flex:1;min-width:0;text-align:end}
-  .kv a{display:inline-block;margin:-12px 0;padding:12px 0;color:var(--fg);text-decoration:underline;text-decoration-color:var(--weak);text-underline-offset:3px}
+  .ask::after,.item::after,.hrow::after,.ordst::after,a.srow::after,a.ghead::after,.near a::after{content:"";flex:none;width:8px;height:8px;margin-inline-end:3px;border-inline-end:2px solid var(--weak);border-top:2px solid var(--weak);transform:rotate(45deg)}
+  [dir=rtl] :is(.ask,.item,.hrow,.ordst,a.srow,a.ghead,.near a)::after{transform:rotate(-45deg)}
+  .kv{padding:14px 0}
+  .kv .k{display:block;color:var(--mute);font-size:13px}
+  .kv .v{display:block;margin-top:2px;font-size:15px;font-weight:500;line-height:1.45}
   .note{margin-top:14px;padding:0 4px;font-size:13px;line-height:1.5;color:var(--mute)}
   .thumb{width:48px;height:48px;flex:none;border-radius:12px;object-fit:cover;background:var(--soft)}
+  .st{font-weight:600;font-variant-numeric:tabular-nums}
   .st.ok{color:var(--green)} .st.low{color:var(--amber)} .st.out{color:var(--red)}
+  /* 가운뎃점으로 잇는 줄: 점은 조각 앞에 그리고 줄 첫머리의 점은 잘라 내, 줄이 바뀌어도 점으로 시작하거나 끝나지 않는다 */
+  .dots{display:flex;flex-wrap:wrap;margin-inline-start:-.9em;clip-path:inset(-4px 0 -4px .9em)}
+  [dir=rtl] .dots{clip-path:inset(-4px .9em -4px 0)}
+  .dots>*{position:relative;min-width:0;padding-left:.9em}
+  .dots>*::before{content:"·";position:absolute;left:0;width:.9em;text-align:center;color:var(--mute);font-weight:400}
+  [dir=rtl] .dots>*{padding-left:0;padding-right:.9em}   /* 조각 안의 글 방향(1F, M-4 는 왼쪽에서 오른쪽)과 상관없이 줄의 방향을 따른다 */
+  [dir=rtl] .dots>*::before{left:auto;right:0}
 
   /* 홈 */
   .where{display:flex;gap:12px;align-items:flex-start;padding:2px 4px 0}
   .where b{font-size:17px;font-weight:700}
   .where small{display:block;margin-top:1px;color:var(--mute);font-size:14px}
+  .nw{white-space:nowrap}
   .dot{width:10px;height:10px;flex:none;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(255,62,136,.16)}
   .where .dot{margin-top:8px}
-  .scanbtn{margin-top:16px;width:100%;padding:30px 20px 24px;border-radius:26px;background:var(--fg);color:#fff;display:flex;flex-direction:column;align-items:center;gap:16px;font-size:20px;font-weight:800;line-height:1.25;text-align:center}
+  .ordst{margin-top:14px;width:100%;min-height:60px;padding:10px 20px;border-radius:18px;background:var(--brand-soft);display:flex;align-items:center;gap:12px;text-align:start;line-height:1.3}
+  .ordst>span{flex:1;min-width:0}
+  .ordst b{display:block;font-weight:700;color:var(--brand-ink);font-variant-numeric:tabular-nums}
+  .ordst small{display:block;margin-top:2px;color:var(--sub);font-size:13px}
+  .ordst::after{border-color:var(--brand-ink);opacity:.5}
+  .scanbtn{margin-top:16px;width:100%;padding:30px 20px 24px;border-radius:26px;background:var(--fg);color:#fff;display:flex;flex-direction:column;align-items:center;gap:16px;font-size:20px;font-weight:700;line-height:1.25;text-align:center}
   .scanbtn svg{width:96px;height:66px}
-  .scanbtn:active{transform:scale(.985)}
   .search{margin-top:12px;display:flex;align-items:center;gap:10px;height:54px;padding:0 16px;border-radius:18px;background:var(--card);color:var(--mute)}
   .search input{flex:1;min-width:0;border:0;outline:0;font:inherit;background:none;color:var(--fg)}
-  .search input::placeholder{color:var(--weak);font-size:15px}
+  .search input::placeholder{color:var(--mute);font-size:15px}
   .search .go{flex:none;width:44px;height:44px;margin-inline-end:-10px;display:grid;place-items:center;color:var(--brand)}
   [dir=rtl] .search .go svg{transform:scaleX(-1)}
   .qrow{width:100%;min-height:64px;padding:8px 0;display:flex;align-items:center;gap:12px;text-align:start;line-height:1.3}
-  .qrow>span:first-of-type{flex:1;min-width:0}
-  .qrow .st{flex:none;max-width:36%;font-size:13px;font-weight:700;text-align:end}
+  .qrow>span{flex:1;min-width:0}
+  .qrow .st{display:block}
+  .hrow{margin-top:20px;width:100%;min-height:48px;padding:0 4px;display:flex;align-items:center;gap:12px;text-align:start;font-size:18px;font-weight:700;line-height:1.3}
+  .hrow b{flex:1;min-width:0;font-weight:inherit}
 
   /* 스캔 */
   .cam{position:relative;width:100%;height:min(58dvh,460px);border-radius:26px;background:#141417;overflow:hidden;display:grid;place-items:center;color:#c9cbd1;font-size:15px;text-align:center}
   .cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .cam .msg{position:relative;padding:0 36px;line-height:1.45}
+  .cam .msg{position:relative;padding:0 16px;line-height:1.45}
+  .cam .btn{position:relative;width:auto;max-width:100%;margin-top:0;padding-inline:24px}
+  /* 카메라를 못 켰을 때: 상자를 줄이고 켜기 버튼을 안에 둬 번호 입력이 첫 화면에 올라온다 */
+  .cam:has(.btn:not([hidden])){height:auto;padding:30px 20px;display:flex;flex-direction:column;align-items:center;gap:18px}
   .cam .hint{position:absolute;left:0;right:0;bottom:0;padding:32px 20px 18px;text-align:center;color:#fff;font-size:15px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.7))}
   .cam .frame{position:absolute;inset:31% 10%;border:3px solid #fff;border-radius:20px;transition:border-color .15s,box-shadow .15s;
     -webkit-mask:linear-gradient(#000 0 0) 0 0/34px 34px no-repeat,linear-gradient(#000 0 0) 100% 0/34px 34px no-repeat,linear-gradient(#000 0 0) 0 100%/34px 34px no-repeat,linear-gradient(#000 0 0) 100% 100%/34px 34px no-repeat;
@@ -97,51 +130,68 @@
   #cam.live .msg{display:none}
   #cam:not(.live) .frame,#cam:not(.live) .hint{display:none}
   #cam.lock .frame{border-color:#1fd67a;-webkit-mask:none;mask:none;box-shadow:0 0 0 4px rgba(31,214,122,.28),0 0 0 100vmax rgba(0,0,0,.34)}
-  .miss{padding:40px 20px;border-radius:22px;background:var(--card);text-align:center}
-  .miss .num{font:600 18px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--mute);direction:ltr}
-  .miss h2{font-size:22px;margin:12px 0 0;text-wrap:balance;line-height:1.3}
+  /* 빈 상태: 남은 높이의 가운데에 둔다 */
+  .empty{min-height:calc(100dvh - var(--safe-t) - var(--safe-b) - 168px);padding:0 12px;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center}
+  .empty .num{font:600 15px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--mute);direction:ltr}
+  .empty h2{font-size:24px;font-weight:700;line-height:1.3}
+  .empty p{font-size:17px;font-weight:600;line-height:1.45;text-wrap:balance}
+  .empty .btn{width:auto;max-width:100%;margin-top:10px;padding-inline:24px}
 
   /* 상품 */
-  .phead{display:flex;gap:14px;align-items:flex-start}
-  .phead img{width:92px;height:92px;flex:none;border-radius:18px;object-fit:cover;background:var(--soft)}
+  .phead{display:flex;gap:12px;align-items:center}
+  .phead img{width:56px;height:56px;flex:none;border-radius:14px;object-fit:cover;background:var(--soft)}
   .phead>div{flex:1;min-width:0}
   .brand{color:var(--mute);font-size:14px}
-  .pname{font-size:22px;font-weight:800;margin:4px 0 0;line-height:1.4;letter-spacing:-.01em;text-wrap:balance}
-  html:lang(ja) .pname{word-break:auto-phrase}
-  /* 좁은 화면(320)에서는 버튼·안내 글자를 한 단계 줄여 세 줄로 꺾이거나 잘리지 않게 한다 */
-  @media (max-width:359px){
-    .cta button,.cta a{font-size:15px;padding:6px 8px}
-    .seg.c3 button{font-size:15px;padding:6px 4px}
-    input::placeholder{font-size:14px}
-  }
+  .pname{margin:14px 0 0;font-size:22px;font-weight:700;line-height:1.3;letter-spacing:-.02em;text-wrap:balance}
   .pko{color:var(--mute);font-size:13px;margin-top:4px}
-  .price{margin-top:18px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .price .off{color:var(--red);font-weight:800;font-size:22px}
-  .price b{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-  .price s{color:var(--weak);font-size:15px}
+  .price{margin-top:12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+  .price .off{font-weight:700;font-size:20px}
+  .price b{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+  .price s{color:var(--mute);font-size:15px}
   .price small{flex-basis:100%;margin-top:2px;color:var(--mute);font-size:14px}
-  .promo{margin-top:12px;display:flex;gap:12px;align-items:flex-start;padding:16px 20px;border-radius:22px;background:var(--brand-soft)}
-  .promo .tag{flex:none;margin-top:1px;background:var(--brand);color:#fff;font-weight:800;font-size:13px;line-height:1.4;border-radius:7px;padding:3px 9px}
-  .promo p{font-size:15px;font-weight:500;line-height:1.45}
+  .promo{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .promo .tag{background:var(--brand-soft);color:var(--brand-ink);font-weight:700;font-size:13px;line-height:1.4;border-radius:7px;padding:3px 9px}
+  .promo p{font-size:15px;line-height:1.45;color:var(--sub)}
+  .promo:first-child{margin-top:0;padding-top:0;border-top:0}
   .stock{margin-top:12px;padding:20px;border-radius:22px;background:var(--card)}
-  .stock .h{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--sub)}
-  .stock .h .st{margin-inline-start:auto;font-weight:800;text-align:end}
-  .stock .sub{font-weight:800;font-size:20px;margin:6px 0 8px}
-  .zone{margin-top:8px;font-size:22px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+  .stock .h{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-weight:600;font-size:15px;color:var(--sub)}
+  .stock .h .st{margin-inline-start:auto;text-align:end}
+  .stock .sub{font-weight:700;font-size:18px;margin:6px 0 8px}
+  .zone{margin-top:8px;font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+  .zsub{margin-top:6px;color:var(--mute);font-size:13px}
   .near{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
-  .near .row{padding:8px 0;font-size:15px}
-  .near .row .nm{flex:1;min-width:0;font-weight:600}
-  .near .row .nm small{display:block;color:var(--mute);font-size:13px;font-weight:400}
-  .near .row .st{font-weight:700;font-size:14px;text-align:end}
+  .near .row{padding:8px 0;font-size:15px;color:inherit;text-decoration:none}
+  .near .row .nm{flex:1;min-width:0;font-weight:600;line-height:1.3}
+  .near .row .nm>*{display:block}
+  .near .row .nm small{margin-top:1px;color:var(--mute);font-size:13px;font-weight:400}
+  .near .row .st{margin-top:2px;font-size:14px}
+  /* 이 매장에 없을 때의 큰 줄: 재고가 있는 가장 가까운 매장 */
+  .near .row.top .nm{font-size:20px;font-weight:700;letter-spacing:-.01em}
+  .near .row.top .st{font-size:15px;letter-spacing:0}
+  .near .row.top .nm small{font-size:14px;letter-spacing:0}
   .shade{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:15px}
   .shade b{font-weight:600}
   .shade b.cur{background:var(--fg);color:#fff;border-radius:8px;padding:2px 9px}
   .kr{margin-top:12px;padding:16px 20px;border-radius:22px;background:var(--card);font-size:14px;line-height:1.5;color:var(--sub)}
   .kr b{display:block;margin-bottom:4px;font-size:15px;color:var(--fg)}
-  .flags{margin-top:12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;margin-inline:-16px;padding-inline:16px;-webkit-mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 28px),transparent)}
+  .blk{margin-top:24px}
+  .blk>*{margin-top:8px}
+  .blk>:first-child{margin-top:0}
+/* 가로로 넘기는 줄: 더 볼 것이 있는 쪽 끝만 옅어지고 옅은 화살표가 보인다. 끝까지 넘기면 사라진다(hintScroll). 화살표 자리(20px)는 완전히 비우고 그 뒤부터 옅어진다 */
+  .hs{position:relative;margin:12px -16px 0}
+  .blk>.hs{margin-top:10px}
+  .hs::before,.hs::after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-top:2px solid var(--mute);border-right:2px solid var(--mute);opacity:0;transition:opacity .2s;pointer-events:none}
+  .hs::before{left:8px;transform:rotate(-135deg)}.hs::after{right:8px;transform:rotate(45deg)}
+  .hs.l::before,.hs.r::after{opacity:.55}
+  .flags{--ml:0px;--mr:0px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding-inline:16px;
+    -webkit-mask-image:linear-gradient(to right,transparent calc(var(--ml) * .5),#000 calc(var(--ml) * 1.2),#000 calc(100% - var(--mr) * 1.2),transparent calc(100% - var(--mr) * .5));
+    mask-image:linear-gradient(to right,transparent calc(var(--ml) * .5),#000 calc(var(--ml) * 1.2),#000 calc(100% - var(--mr) * 1.2),transparent calc(100% - var(--mr) * .5))}
   .flags::-webkit-scrollbar{display:none}
-  .flags span{flex:none;height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:18px;background:var(--card);font-size:14px;font-weight:500;white-space:nowrap}
-  .flags span.no{color:var(--mute)}
+  /* 성분 표시: 주의할 것(들어 있음)은 앰버 점과 진한 글자로 앞에, 없는 것은 체크와 옅은 글자로 뒤에. 누르는 것이 아니라 알약 모양을 쓰지 않는다 */
+  .flags>span{flex:none;height:34px;display:inline-flex;align-items:center;gap:6px;padding:0 12px 0 9px;border-radius:10px;background:var(--card);color:var(--sub);font-size:14px;font-weight:500;white-space:nowrap}
+  .flags>span::before{content:"";flex:none;width:14px;height:14px;background:center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234e5968' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+  .flags>span.warn{color:var(--fg);font-weight:600}
+  .flags>span.warn::before{width:6px;height:6px;margin:0 4px;border-radius:50%;background:var(--amber)}
   summary{min-height:56px;display:flex;align-items:center;font-weight:600;cursor:pointer;list-style:none}
   summary::-webkit-details-marker{display:none}
   summary::after{content:"";margin-inline-start:auto;margin-inline-end:4px;width:8px;height:8px;border-right:2px solid var(--weak);border-bottom:2px solid var(--weak);transform:translateY(-2px) rotate(45deg);transition:.2s}
@@ -153,23 +203,36 @@
   .cta button,.cta a{flex:1;min-height:56px;padding:6px 12px;border-radius:16px;font-weight:700;display:grid;place-items:center;text-align:center;text-decoration:none;color:inherit;line-height:1.25}
   .cta .pri{background:var(--brand);color:#fff}
   .cta .sec{background:var(--press)}
-  .cta .pri:active,.btn:active{filter:brightness(.93)}
 
-  /* 직원에게 보여 주기 */
-  .staff{min-height:calc(100dvh - var(--safe-t) - var(--safe-b) - 96px);padding:28px 22px;border-radius:26px;background:var(--card);display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
-  .staff .big{font-size:26px;font-weight:800;line-height:1.3;word-break:keep-all}
-  .staff .mid{font-size:20px;line-height:1.45;color:var(--sub);word-break:keep-all}
-  .staff .code{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--mute);direction:ltr}
-  .staff .img{width:150px;height:150px;border-radius:24px;background:var(--soft);margin:0 auto;overflow:hidden}
+  /* 직원에게 보여 주기: 위는 직원이 읽는 한국어(상품·부탁·찍을 수 있는 바코드), 아래는 손님 언어 풀이 */
+  .staff{min-height:calc(100dvh - var(--safe-t) - var(--safe-b) - 96px);padding:24px 22px;border-radius:26px;background:var(--card);display:flex;flex-direction:column;align-items:flex-start;gap:16px;text-align:start}
+  .staff .img{width:96px;height:96px;flex:none;border-radius:20px;background:var(--soft);overflow:hidden}
   .staff .img img{width:100%;height:100%;object-fit:cover}
-  .staff .means{margin-top:6px;padding:14px 16px;border-radius:16px;background:var(--soft);font-size:14px;color:var(--sub);text-align:start}
+  .staff .big{font-size:22px;font-weight:700;line-height:1.35;letter-spacing:-.01em;word-break:keep-all}
+  .staff .big .shd{display:inline-block;margin-inline-start:4px;padding:0 10px;border-radius:10px;background:var(--fg);color:#fff;font-size:26px;font-weight:800;line-height:1.3;letter-spacing:0;vertical-align:-2px;white-space:nowrap}
+  .staff .mid{font-size:20px;font-weight:600;line-height:1.4;word-break:keep-all}
+  .staff .mid ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .staff .mid li{display:flex;gap:10px;align-items:flex-start}
+  .staff .mid li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;background:center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c81e60' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+  .staff .mid p{margin-top:8px;color:var(--sub);font-size:17px;font-weight:400}
+  .staff .mid p:first-child{margin-top:0;color:var(--fg);font-size:20px;font-weight:600}
+  .staff .bc{padding:10px 10px 6px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--press)}
+  .staff .ean{display:block;width:226px;height:60px}
+  .staff .code{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--mute);direction:ltr}
+  .staff .bc .code{margin-top:4px;color:var(--fg);font-size:14px;letter-spacing:.06em;text-align:center}
+  .staff .means{align-self:stretch;margin-top:auto;padding:14px 16px;border-radius:16px;background:var(--soft);font-size:14px;color:var(--sub)}
   .staff .means ul{margin:6px 0 0;padding-inline-start:20px}
 
-  /* 가까운 매장 */
-  .srow{display:flex;align-items:center;gap:12px;min-height:68px;padding:10px 0}
-  .srow .nm{flex:1;min-width:0}
-  .srow .nm small{display:block;margin-top:2px;color:var(--mute);font-size:13px}
-  .srow .st{flex:none;max-width:44%;font-weight:800;font-size:15px;text-align:end}
+  /* 가까운 매장: 붐빔은 숫자와 막대로, 다른 매장 줄은 지도 앱으로 이어진다 */
+  .srow{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 0;color:inherit;text-decoration:none}
+  .srow .nm{flex:1;min-width:0;line-height:1.3}
+  .srow .nm b{display:block;font-weight:600}
+  .sm{margin-top:2px;color:var(--mute);font-size:13px}
+  div.srow::after{content:"";flex:none;width:11px}
+  .srow .bz{flex:none;width:60px;text-align:end}
+  .srow .bz b{display:block;font-size:20px;font-weight:700;line-height:1.2}
+  .srow .bz i{display:block;height:4px;margin-top:6px;border-radius:2px;background:var(--press);overflow:hidden}
+  .srow .bz i::after{content:"";display:block;width:var(--w);height:100%;border-radius:2px;background:currentColor}
 
   /* 설정 · 입력 */
   .field>span{display:block;margin:10px 2px 0;color:var(--mute);font-size:13px;font-weight:600}
@@ -184,10 +247,10 @@
   .toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 96px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:rgba(25,31,40,.94);color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;opacity:0;transition:.25s;pointer-events:none;z-index:30;text-align:center}
   .toast.on{opacity:1}
 
-  /* 하단 시트 */
+  /* 하단 시트: 닫힐 때도 아래로 내려간 뒤에 사라진다. 손잡이를 잡고 끌어내려 닫을 수 있다 */
   .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
   .scrim.on{opacity:1;pointer-events:auto}
-  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:480px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;padding:12px 0 0;display:flex;flex-direction:column;overflow:hidden;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);bottom:var(--kb,0px);max-height:min(88dvh,calc(var(--vvh,100dvh) - 16px));visibility:hidden}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:480px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;padding:12px 0 0;display:flex;flex-direction:column;overflow:hidden;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;bottom:var(--kb,0px);max-height:min(88dvh,calc(var(--vvh,100dvh) - 16px));visibility:hidden}
   /* 내용(.sbody)만 스크롤하고 버튼 줄(.sfoot)은 늘 시트 아래에 온전히 보인다. 자판이 올라오면 시트가 그 위로 올라간다(--kb, --vvh) */
   .sbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 8px}
   .sbody:last-child{padding-bottom:calc(var(--safe-b) + 20px)}
@@ -203,7 +266,7 @@
   .opts button{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start;font-size:17px;font-weight:500}
   .opts button.on{color:var(--brand-ink);font-weight:700}
   .opts button.on::after{content:"";flex:none;width:22px;height:22px;background:center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c81e60' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
-  .sheet.on{transform:none;visibility:visible}
+  .sheet.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
   .sheet::before{content:"";display:block;width:40px;height:5px;flex:none;margin:0 auto 20px;border-radius:3px;background:var(--handle)}
   .sheet h2{font-size:20px;font-weight:700;margin:0 0 12px;line-height:1.45;text-wrap:balance}
   .sheet .note{padding:0;font-size:15px;color:var(--sub);margin-top:0}
@@ -226,11 +289,17 @@
 
   /* 영상 속 추천템 · 내 목록 */
   .hsec{font-size:18px;font-weight:700;margin:26px 4px 0}
+  .th{display:block;position:relative;flex:none;overflow:hidden;aspect-ratio:16/9;background:var(--press)}
+  .th img{display:block;width:100%;height:100%;object-fit:cover}
+  .th .cnt{position:absolute;inset-inline-end:6px;bottom:6px;max-width:calc(100% - 12px);padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:700;font-style:normal;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .vrow{width:100%;display:flex;gap:14px;align-items:center;text-align:start;padding:10px 0}
-  .vrow img{width:120px;aspect-ratio:16/9;flex:none;border-radius:12px;object-fit:cover;background:var(--soft)}
-  .vrow span{flex:1;min-width:0}
+  .vrow .th{width:120px;border-radius:12px}
+  .vrow>span{flex:1;min-width:0}
   .vrow b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:600;line-height:1.3}
-  .vrow small,.prow small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+  .vrow small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+  .vrow .meta{display:flex;white-space:nowrap}
+  .vrow .meta bdi{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.vrow .meta .ch{flex-shrink:100}
+  .vrow .meta bdi+bdi::before{content:"·";margin:0 5px}
   .vrow.sk>i{flex:none;width:120px;aspect-ratio:16/9;border-radius:12px;background:var(--soft)}
   .vrow.sk span i{display:block;height:14px;margin:8px 0;border-radius:7px;background:var(--soft)}
   .vrow.sk span i:last-child{width:50%}
@@ -239,22 +308,76 @@
   .vhead{position:relative;display:block;border-radius:22px;overflow:hidden;background:#141417}
   .vhead img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
   .vhead i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(0,0,0,.62) 54% 50%/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M7 4.5v15l13-7.5z'/%3E%3C/svg%3E")}
-  .vtitle{font-size:20px;font-weight:800;margin:16px 4px 2px;line-height:1.3;letter-spacing:-.01em}
+  .vtitle{font-size:20px;font-weight:700;margin:16px 4px 2px;line-height:1.3;letter-spacing:-.01em}
   .vtitle+.brand{margin:0 4px}
-  .prow{display:flex;align-items:center;gap:2px}
-  .prow .pmain{flex:1;min-width:0;display:flex;gap:12px;align-items:center;text-align:start;padding:10px 0;min-height:68px}
+  /* 홈의 영상 줄: 실제 썸네일 카드를 옆으로 넘긴다. 다음 카드가 걸쳐 보인다 */
+  .rail{gap:12px;scroll-snap-type:x proximity;scroll-padding-inline:16px}
+  .vcard{flex:none;width:200px;text-align:start;scroll-snap-align:start}
+  .vcard .th{border-radius:14px}
+  .vcard .vtitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:8px 2px 0;font-size:14px;font-weight:600;letter-spacing:0}
+  .vcard .brand{display:block;margin:2px 2px 0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vcard.sk b{display:block;height:14px;margin:10px 2px 0;border-radius:7px;background:var(--press)}
+  .vcard.sk small{display:block;width:50%;height:12px;margin:8px 2px 0;border-radius:6px;background:var(--press)}
+  /* 상품 줄: 브랜드 / 이름(세 줄까지) / 재고·위치, 오른쪽에 가격과 책갈피 */
+  .prow{display:flex;align-items:center;gap:8px}
+  .prow .pmain{flex:1;min-width:0;display:flex;gap:12px;align-items:center;text-align:start;padding:12px 0;min-height:72px}
   .prow .pmain>span{flex:1;min-width:0;line-height:1.3}
-  .prow small .st{font-weight:700}
+  .pb{display:block;color:var(--mute);font-size:13px}
+  .pn{text-wrap:balance;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px;font-size:15px;font-weight:600}
+  .pw{margin-top:3px;color:var(--mute);font-size:13px}
+  .pi{display:none;color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+  .pside{flex:none;display:flex;flex-direction:column;align-items:flex-end;margin-inline-end:-10px}
+  .pp{padding-inline-end:10px;font-size:15px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
+  .pside .acts{display:flex;align-items:center}
+  .prow .pmain,.prow .pp{transition:opacity .15s}
+  .prow.off .pmain,.prow.off .pp{opacity:.4}
   .prow .ts{flex:none;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 6px;font:600 13px ui-monospace,Menlo,monospace;color:var(--mute);text-decoration:underline;text-decoration-color:var(--weak);text-underline-offset:3px;direction:ltr}
-  .save{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--weak);border-radius:14px}
+  .save{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--icon);border-radius:14px}
   .save.on{color:var(--brand)}
   .save.on svg{fill:currentColor}
-  .prow .save{margin-inline-end:-10px}
-  .phead .save{margin:-8px 0 0;margin-inline-end:-10px}
+  .phead .save{margin-inline-end:-10px}
   .grp{margin-top:12px;padding:6px 20px;border-radius:22px;background:var(--card)}
-  .ghead{display:flex;gap:12px;align-items:center;padding:14px 0 6px}
+  .ghead{display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 0 4px;color:inherit;text-decoration:none;line-height:1.3}
+  .ghead>div{flex:1;min-width:0}
   .ghead b{font-weight:700}
   .ghead small{display:block;color:var(--mute);font-size:13px}
+  /* 내 목록 합계: 하단에 붙는다(알림은 그 위 96px에 뜬다) */
+  .screen:has(>.sumbar){padding-bottom:84px}
+  .sumbar{position:fixed;left:0;right:0;bottom:0;z-index:2;max-width:480px;margin:0 auto;padding:14px 24px calc(var(--safe-b) + 14px);border-radius:22px 22px 0 0;background:var(--card);box-shadow:0 -1px 0 var(--press),0 -10px 24px -14px rgba(25,31,40,.18);display:flex;align-items:center;gap:12px}
+  .sumbar .n{flex:1;min-width:0;color:var(--sub);font-size:15px;line-height:1.3}
+  .sumbar .v{flex:none;text-align:end;font-variant-numeric:tabular-nums}
+  .sumbar .v b{display:block;font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
+  .sumbar .v small{display:block;color:var(--mute);font-size:13px}
+
+  /* 좁은 화면(320)에서는 글자를 한 단계 줄여 세 줄로 꺾이거나 잘리지 않게 한다 */
+  @media (max-width:359px){
+    .cta button,.cta a{font-size:15px;padding:6px 8px}
+    .seg.c3 button{font-size:15px;padding:6px 4px}
+    input::placeholder{font-size:14px}
+    .vrow{gap:12px}.vrow .th,.vrow.sk>i{width:100px}
+    .th .cnt{font-size:11px}
+    .where b{font-size:16px}
+    .pname{font-size:20px}
+    .price b{font-size:26px}
+    .staff{padding:22px 20px}
+    .staff .img{width:72px;height:72px;border-radius:16px}
+    .staff .big .shd{font-size:24px}
+    .pn{font-size:14px}
+    .pside .acts{flex-direction:column}   /* 시간 표시와 책갈피를 위아래로 쌓아 이름 칸을 지킨다 */
+    .srow{gap:10px}.srow .nm b{font-size:15px}.srow .bz{width:50px}.srow .bz b{font-size:18px}
+    .pi{display:block}.pside .pp{display:none}   /* 가격을 셋째 줄 앞으로 옮겨 이름 칸을 넓힌다 */
+  }
+  /* 화면 전환: 사람이 눌러 넘어갈 때 새 화면이 진행 방향에서 24px 밀려 들어온다(뒤로는 반대, 오른쪽에서 왼쪽으로 쓰는 언어는 좌우 반대).
+     옛 화면은 바로 치우고 투명도는 건드리지 않는다. 머리줄은 움직이지 않는다 */
+  html[data-nav] main{view-transition-name:screen}
+  ::view-transition-group(*){animation:none}
+  ::view-transition-old(*){display:none}
+  ::view-transition-new(*){animation:none;mix-blend-mode:normal}
+  ::view-transition-new(screen){animation:vt-fwd .22s cubic-bezier(.2,.8,.2,1) both}
+  html[data-nav=back]::view-transition-new(screen),html[dir=rtl]::view-transition-new(screen){animation-name:vt-back}
+  html[dir=rtl][data-nav=back]::view-transition-new(screen){animation-name:vt-fwd}
+  @keyframes vt-fwd{from{transform:translateX(24px)}}
+  @keyframes vt-back{from{transform:translateX(-24px)}}
 </style>
 </head>
 <body>
@@ -275,33 +398,34 @@
   <main>
     <!-- HOME -->
     <section class="screen on" id="s-home">
-      <div class="where"><span class="dot"></span><div><b>Olive Young · <span id="storeName"></span></b><small id="storeSub"></small></div></div>
+      <div class="where"><span class="dot"></span><div><b>Olive Young · <bdi class="nw" id="storeName"></bdi></b><small id="storeSub"></small></div></div>
+      <button class="ordst" id="ordCard" hidden><span><b id="ordCardT"></b><small id="ordCardS"></small></span></button>
       <button class="scanbtn" id="goScan">
         <svg aria-hidden="true" viewBox="0 0 96 66" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11a7 7 0 0 1 7-7h12M73 4h12a7 7 0 0 1 7 7v10M92 45v10a7 7 0 0 1-7 7H73M23 62H11a7 7 0 0 1-7-7V45" stroke="#fff" stroke-width="4"/><path d="M27 22v22M35 22v22M41 22v22M51 22v22M57 22v22M69 22v22" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><path d="M15 33h66" stroke="#FF3E88" stroke-width="4"/></svg>
         <span data-t="home.scan"></span>
       </button>
-      <label class="search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" data-tp="home.search" autocomplete="off"></label>
+      <label class="search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" data-tp="home.search" autocomplete="off" enterkeyhint="search"></label>
       <div id="qres"></div>
+      <!-- 영상 속 추천템: 줄 제목을 누르면 전체 목록, 카드를 누르면 그 영상의 상품 -->
+      <button class="hrow" id="goPicks"><b data-t="picks.card"></b></button>
+      <div class="hs" id="railHs"><div class="flags rail" id="rail"></div></div>
       <div class="card rows">
-        <button class="item" id="goPicks"><i class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.6v12.8a.7.7 0 0 0 1.060.6l10.200-6.400a.7.7 0 0 0 0-1.200L9.560 5a.7.7 0 0 0-1.060.6z"/></svg></i><span><b data-t="picks.card"></b></span></button>
-        <button class="item" id="listCard" hidden><i class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 3.5h11v17l-5.500-4.200-5.500 4.200z"/></svg></i><span><b id="listCardT"></b></span></button>
-        <button class="item" id="goStores"><i class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9"/><path d="M3 9.500L5 4h14l2 5.500a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M10 20v-5h4v5"/></svg></i><span><b data-t="home.stores"></b><small data-t="home.stores.sub"></small></span></button>
-        <button class="item" id="ordCard" hidden><i class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg></i><span><b id="ordCardT"></b></span></button>
-        <button class="item" id="svCard" hidden><i class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.800 7L4 20l1-4.200A8 8 0 1 1 20 12z"/></svg></i><span><b data-t="sv.card"></b><small data-t="sv.card.sub"></small></span></button>
+        <button class="item" id="listCard" hidden><span><b id="listCardT"></b></span><i class="stack" id="listThumbs"></i></button>
+        <button class="item" id="goStores"><span><b data-t="home.stores"></b><small data-t="home.stores.sub"></small></span><span class="val st" id="storesVal"></span></button>
       </div>
       <div class="card rows">
-        <div class="kv"><span class="k" data-t="home.pay"></span><span id="pay"></span></div>
-        <div class="kv"><span class="k" data-t="home.tax"></span><span><a href="#" id="taxref" data-t="home.tax.link"></a></span></div>
+        <div class="kv"><span class="k" data-t="home.pay"></span><span class="v" id="pay"></span></div>
+        <button class="item" id="taxref"><span><span class="k" data-t="home.tax"></span><b data-t="home.tax.link"></b></span></button>
       </div>
+      <button class="ask" id="svCard" hidden><span><span data-t="sv.card"></span><small data-t="sv.card.sub"></small></span></button>
     </section>
 
     <!-- SCAN -->
     <section class="screen" id="s-scan">
-      <div class="cam" id="cam"><video id="camV" playsinline muted></video><div class="msg" id="camMsg"></div><div class="frame"></div><div class="hint" id="camHint"></div></div>
-      <button class="btn" id="camAllow" data-t="scan.allow" hidden></button>
+      <div class="cam" id="cam"><video id="camV" playsinline muted></video><div class="msg" id="camMsg"></div><button class="btn" id="camAllow" data-t="scan.allow" hidden></button><div class="frame"></div><div class="hint" id="camHint"></div></div>
       <form class="search" id="eanForm">
         <svg aria-hidden="true" width="20" height="18" viewBox="0 0 24 20" fill="currentColor"><path d="M1 1h2v18H1zM5 1h1v18H5zM8 1h3v18H8zM13 1h1v18h-1zM16 1h2v18h-2zM20 1h1v18h-1zM22 1h1v18h-1z"/></svg>
-        <input id="ean" inputmode="numeric" pattern="[0-9]*" maxlength="14" autocomplete="off" data-tp="scan.type">
+        <input id="ean" inputmode="numeric" pattern="[0-9]*" maxlength="14" autocomplete="off" enterkeyhint="go" data-tp="scan.type">
         <button class="go" id="eanGo" data-ta="cty.go" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
     </section>
@@ -322,6 +446,7 @@
         <div class="field" id="setCty" hidden><span data-t="set.country"></span><div class="sel"><select id="cty"></select></div></div>
       </div>
       <button class="ask" id="setSv" hidden><span data-t="set.feedback"></span></button>
+      <button class="ask" id="setTr" hidden><span data-t="tr.title"></span></button>
       <p class="note" data-t="set.about"></p>
       <p class="note" id="setPriv" hidden data-t="set.privacy"></p>
       <p class="note links" lang="en" dir="ltr"><a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></p>
@@ -375,7 +500,12 @@
   <div class="sbody"><h2 data-t="tr.title"></h2>
   <img class="trgif" id="trGif" alt="" width="480" height="320" hidden>
   <ol class="steps" id="trSteps"></ol></div>
-  <div class="sfoot"><a class="btn" id="trGo" target="_blank" rel="noopener" data-t="tr.go"></a></div>
+  <div class="sfoot"><a class="btn" id="trGo" target="_blank" rel="noopener" data-t="tr.go"></a><button class="btn" id="trOk" data-t="done" hidden></button></div>
+</div>
+<!-- 세금 환급 안내 -->
+<div class="sheet" id="shTax" role="dialog" aria-modal="true">
+  <div class="sbody"><h2 data-t="home.tax"></h2><p class="note" data-t="tax.toast"></p></div>
+  <div class="sfoot"><button class="btn" id="taxOk" data-t="done"></button></div>
 </div>
 <!-- 언어 바꾸기: 머리줄의 지구본에서 바로 연다 -->
 <div class="sheet" id="shLang" role="dialog" aria-modal="true">
@@ -384,9 +514,9 @@
 <div class="toast" id="toast"></div>
 
 <script>window.I18N = { packs: {}, add(l, o) { this.packs[l] = o; } };</script>
-<script src="lang/en.js?v=4"></script>
-<script src="data.js?v=4"></script>
-<script src="clips.js?v=2"></script>
+<script src="lang/en.js?v=6"></script>
+<script src="data.js?v=6"></script>
+<script src="clips.js?v=3"></script>
 <script src="config.js"></script>
 <script src="track.js"></script>
 <script>
@@ -442,12 +572,37 @@ const state = { lang: detectLang(), cur: LS.get("hs_cur") || "", cc: LS.get("hs_
 if(!state.cur || !RATES[state.cur]) state.cur = curOf(state.cc || guessRegion());
 // 오른쪽에서 왼쪽으로 쓰는 언어에서는 금액·상품명 같은 값이 뒤집히지 않게 방향을 격리한다
 const iso = s => state.lang==="ar" ? "\u2066" + s + "\u2069" : s;
-const t = (k, v={}) => (I18N.packs[state.lang]?.[k] ?? I18N.packs.en[k] ?? k).replace(/₩[\d,]+/g, iso).replace(/\{(\w+)\}/g, (m, x) => x in v ? iso(v[x]) : m);
+// 일본어는 낱말 사이에 빈칸이 없어 브라우저가 아무 글자에서나 줄을 바꾼다("スキャ/ン"). 어절(조사까지 한 덩어리) 사이에만 보이지 않는 끊김 자리를 넣고,
+// 그 밖의 자리에서는 줄이 바뀌지 않게 한다(html.jp → word-break:keep-all). 어절은 브라우저의 낱말 분석(Intl.Segmenter)으로 가른다: 히라가나·문장부호 뒤에 한자·가타카나·영문·숫자가 시작되는 자리.
+const JA = (()=>{
+  let sg; try{ sg = new Intl.Segmenter("ja", { granularity:"word" }); }catch{ return null; }
+  const head = /^[\p{sc=Han}\p{sc=Katakana}A-Za-z0-9「『（(【]/u, tail = /[\p{sc=Hiragana}、。！？!?）)」』】・:：]$/u, kata = /^\p{sc=Katakana}/u, solid = /[\p{sc=Han}A-Za-z0-9+]$/u, hira = /^\p{sc=Hiragana}{2,}/u;
+  let keep;   // 끊으면 안 되는 말: 브랜드 이름과 굳은 합성어
+  const glue = out => { keep ??= [...new Set(Object.entries(I18N.packs.ja || {}).filter(([k]) => /^p\..*\.brand$/.test(k)).map(([, v]) => v)), "日焼け止め", "その場", "その他", "お店"]
+      .filter(w => w.length > 1).map(w => [new RegExp([...w].join("\u200b?"), "g"), w]);
+    for(const [re, w] of keep) out = out.replace(re, w); return out.replace(/([おご])\u200b(?=\p{sc=Han})/gu, "$1"); };
+  return s => { if(!/[\p{sc=Hiragana}\p{sc=Katakana}]/u.test(s)) return s;
+    let out = "", prev = "";
+    for(const { segment:w } of sg.segment(s.replace(/\u200b/g, ""))){
+      if(prev && ((head.test(w) && tail.test(prev))                          // 조사·문장부호 뒤에서 새 낱말이 시작
+        || (kata.test(w) && solid.test(prev) && prev.length > 1)             // 한자·영문·숫자 뒤에 가타카나 낱말이 시작: 低分子|ヒアルロン酸 (가타카나끼리 붙은 말은 분석이 부정확해 가르지 않는다. 상품 이름은 언어팩에 빈칸을 넣어 둔다)
+        || (hira.test(w) && /^[はがをも]$/.test(prev)))) out += "\u200b";    // 히라가나로만 이어지는 문장: お買い物は|いかがでしたか
+      out += w; if(w.trim()) prev = w; }
+    return glue(out); };
+})();
+const ph = s => state.lang==="ja" && JA ? JA(s) : s;
+const t = (k, v={}) => ph((I18N.packs[state.lang]?.[k] ?? I18N.packs.en[k] ?? k).replace(/₩[\d,]+/g, iso).replace(/\{(\w+)\}/g, (m, x) => x in v ? iso(v[x]) : m));
 const num = n => n.toLocaleString("en-US");   // 매장 가격표와 같은 숫자 표기로 통일
 const krw = n => "₩" + num(n);
 const fx = n => { const v = n * RATES[state.cur]; return state.cur + " " + (v >= 100 ? num(Math.round(v)) : v.toFixed(2)); };
 const stockLabel = n => n===0 ? [t("stock.out"),"out"] : n<=3 ? [t("stock.left",{n}),"low"] : n<=8 ? [t("stock.few"),"ok"] : [t("stock.many"),"ok"];
 const zoneText = z => z ? `${z[0]} · ${t("cat."+z[1])}${z[2] ? " "+z[2] : ""}` : "";
+// 화면에 놓는 구역 표기: 층 / 구역 이름과 번호(줄이 바뀌어도 이름의 끝 낱말과 번호는 붙어 다닌다). 조각마다 방향을 격리해 아랍어에서 순서가 섞이지 않는다. .dots 안에 넣는다
+const zoneHtml = z => z ? `<bdi>${z[0]}</bdi><bdi>${t("cat."+z[1])}${z[2] ? `\u00a0<span>${z[2]}</span>` : ""}</bdi>` : "";
+const stockShort = n => n===0 ? [t("stock.out"),"out"] : n<=3 ? [t("stock.left",{n}),"low"] : [t("stock.in"),"ok"];
+const crowdCls = c => c>80 ? "out" : c>60 ? "low" : "ok";
+// 다른 매장은 지도 앱으로 이어 준다(영어 매장 이름으로 검색)
+const mapUrl = s => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Olive Young " + s.name);
 const promoType = p => p.promo.type==="gift" ? t("ptype.gift") : p.promo.type==="refill" ? t("ptype.refill") : p.promo.type;
 const hereStore = () => D.stores.find(s=>s.id===here);
 // 상품·매장 이름과 용량도 화면 언어로 보여 준다(언어팩의 p.<상품>.brand / p.<상품>.name / s.<매장>)
@@ -458,21 +613,23 @@ const pHit = (p, v) => (p.brand+" "+p.name+" "+pB(p)+" "+pN(p)).toLowerCase().in
 function loadLang(l){
   return new Promise(res=>{
     if(I18N.packs[l]) return res();
-    const s = document.createElement("script"); s.src = "lang/"+l+".js?v=4"; s.onload = s.onerror = ()=>res(); document.head.appendChild(s);
+    const s = document.createElement("script"); s.src = "lang/"+l+".js?v=6"; s.onload = s.onerror = ()=>res(); document.head.appendChild(s);
   });
 }
 function applyStatic(){
   document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang==="ar" ? "rtl" : "ltr";
+  document.documentElement.classList.toggle("jp", state.lang==="ja" && !!JA);
   document.querySelectorAll("[data-t]").forEach(el=>el.textContent = t(el.dataset.t));
   document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder = t(el.dataset.tp));
   document.querySelectorAll("[data-ta]").forEach(el=>el.setAttribute("aria-label", t(el.dataset.ta)));
+  $("#setTr").hidden = state.lang==="ko";
   const s = hereStore();
   $("#storeName").textContent = sN(s);
   $("#storeSub").textContent = t("home.here", { floors: "1F–"+s.floors+"F", crowd: s.crowd });
   $("#camHint").textContent = t($("#cam").classList.contains("lock") ? "scan.found" : "scan.hint");
   if(!$("#camAllow").hidden) $("#camMsg").textContent = t("scan.blocked");
-  fillCountries(); setTitle(); refreshOrdCard(); refreshListCard();
+  fillCountries(); setTitle(); refreshOrdCard(); refreshListCard(); refreshStoresCard(); renderRail();
   if(ord.done && !$("#ordDone").hidden) showOrderDone();
 }
 async function setLang(l, save){
@@ -490,22 +647,75 @@ async function setLang(l, save){
 const WM = `<svg class="wm" viewBox="0 0 55 34" role="img" aria-label="HAUL SEOUL"><text x="0" y="15" textLength="55" lengthAdjust="spacingAndGlyphs">HAUL</text><text x="0" y="33" textLength="55" lengthAdjust="spacingAndGlyphs">SEOUL</text></svg>`;
 function setTitle(){
   const el = $("#title");
+  el.classList.toggle("home", state.titleKey==="home");
   if(state.titleKey==="home") el.innerHTML = WM;
   else el.textContent = state.titleKey ? t(state.titleKey) : state.titleText;
 }
+// ── 브라우저의 뒤로 가기 ──
+// 안드로이드의 뒤로 버튼과 아이폰의 화면 쓸기가 사이트를 나가지 않고, 앱 안에서 한 단계(열린 시트 → 이전 화면)씩 되돌아가게 한다.
+// 화면이나 시트를 열 때마다 기록을 하나 쌓고, 뒤로 가면 방금 떠난 기록이 무엇이었는지 보고 되돌린다. 홈에 오면 쌓인 기록을 걷어 다음 뒤로 가기가 사이트를 나가게 한다.
+const H = { cur:null, pop:false, skip:false,
+  push(hs){ if(H.pop) return; try{ const st = { hs, n:(H.cur ? H.cur.n : 0) + 1 }; history.pushState(st, ""); H.cur = st; }catch{} },
+  unwind(){ if(!H.cur) return; const n = H.cur.n; H.cur = null; H.skip = true; try{ history.go(-n); }catch{ H.skip = false; } }
+};
+try{ history.replaceState(null, ""); }catch{}
+const topId = () => state.stack[state.stack.length-1];
+// 사람이 눌러서 넘어가는 전환만 움직인다(NAV.user). 누름·제출은 그 일이 끝날 때까지, 뒤로 가기와 스캔 성공은 그 자리에서 켠다
+const NAV = { user:false, back:false, seq:0 };
+for(const ev of ["click","submit"]) addEventListener(ev, e=>{ if(e.isTrusted){ NAV.user = true; setTimeout(()=>{ NAV.user = false; }, 0); } }, true);
+const go = (id, arg) => { NAV.user = true; route(id, arg); NAV.user = false; };
+function backScreen(){ state.stack.pop(); const prev = state.stack.pop() || "home"; NAV.back = true; route(prev); NAV.back = false; }
+addEventListener("popstate", e=>{
+  const left = H.cur, atHome = ()=>topId()==="home";
+  H.cur = e.state && e.state.hs ? e.state : null;
+  if(H.skip){ H.skip = false; return; }
+  if(left && H.cur && H.cur.n > left.n){ H.skip = true; history.back(); return; }             // 앞으로 가기는 쓰지 않는다
+  if($("#scrim").classList.contains("on")){ if($("#shCty").classList.contains("on")) LS.set("hs_cc_skip","1"); closeSheet(); return; }   // 열린 시트 닫기
+  if(left && left.hs==="sheet"){ if(H.cur || atHome()) return history.back(); }                // 이미 닫힌 시트의 기록: 한 단계 더 간다
+  if(atHome()) return H.unwind();
+  H.pop = true; NAV.user = !e.hasUAVisualTransition; backScreen(); NAV.user = false; H.pop = false;   // 브라우저가 이미 쓸어 넘기는 움직임을 보여 줬으면(아이폰) 겹쳐 움직이지 않는다
+  if(atHome()) H.unwind();
+});
+// 기록·쌓임은 그 자리에서 바꾸고, 보이는 것(화면 교체·제목·스크롤)만 apply 로 묶는다.
+// 사람이 눌러 넘어갈 때는 apply 를 View Transitions 로 감싸 새 화면이 진행 방향에서 밀려 들어오게 한다. 지원하지 않는 브라우저, 움직임 줄이기 설정, 코드로 부른 전환은 바로 바뀐다.
 function show(id, title, back=true){
-  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));
-  $("#s-"+id).classList.add("on");
+  const from = topId();
   if(title.key){ state.titleKey = title.key; } else { state.titleKey = null; state.titleText = title.text; }
-  setTitle();
-  $("#back").hidden = !back;
   if(id!=="scan") stopScan();
-  if(state.stack[state.stack.length-1]!==id){ state.stack.push(id); if(id==="prod") LS.set("hs_seen", String((+LS.get("hs_seen") || 0) + 1)); TRACK.event("screen", id, { pid: id==="prod" ? state.prod.p.id : id==="code" ? state.code.code : id==="staff" ? (state.staff.p?.id || state.staff.code) : id==="clip" ? state.clip.id : "" }); }
-  window.scrollTo(0,0);
+  if(from!==id){ state.stack.push(id); if(id==="home"){ if(!H.pop) H.unwind(); } else H.push("screen"); if(id==="prod") LS.set("hs_seen", String((+LS.get("hs_seen") || 0) + 1)); TRACK.event("screen", id, { pid: id==="prod" ? state.prod.p.id : id==="code" ? state.code.code : id==="staff" ? (state.staff.p?.id || state.staff.code) : id==="clip" ? state.clip.id : "" }); }
+  wake(id==="staff");
+  const seq = ++NAV.seq, root = document.documentElement;
+  const apply = ()=>{
+    if(seq!==NAV.seq) return;   // 그 사이 다른 화면으로 넘어갔다
+    document.querySelectorAll(".screen").forEach(el=>el.classList.toggle("on", el.id==="s-"+id));
+    setTitle();
+    $("#back").hidden = !back; $("#gear").hidden = id!=="home";
+    window.scrollTo(0,0); $("header").classList.remove("sc");
+    document.querySelectorAll("#s-"+id+" .hs").forEach(b=>b._upd?.());
+  };
+  const move = NAV.user && from!==id && document.startViewTransition && document.visibilityState==="visible" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!move) return apply();
+  root.dataset.nav = NAV.back || H.pop || id==="home" ? "back" : "fwd";
+  let vt; try{ vt = document.startViewTransition(apply); }catch{ delete root.dataset.nav; return apply(); }
+  vt.ready.catch(()=>{});
+  vt.finished.catch(()=>{}).then(()=>{ if(seq===NAV.seq) delete root.dataset.nav; });
 }
-$("#back").onclick = ()=>{ state.stack.pop(); const prev = state.stack.pop() || "home"; route(prev); };
+addEventListener("scroll", ()=>$("header").classList.toggle("sc", scrollY > 4), { passive:true });
+// 직원에게 보여 주는 동안에는 화면이 꺼지지 않게 한다
+let wl = null;
+async function wake(on){
+  try{
+    if(!on){ if(wl){ const w = wl; wl = null; await w.release(); } return; }
+    if(wl || !navigator.wakeLock || document.visibilityState!=="visible") return;
+    const w = await navigator.wakeLock.request("screen");
+    if(topId()!=="staff" || wl){ w.release(); return; }
+    wl = w; w.addEventListener("release", ()=>{ if(wl===w) wl = null; });
+  }catch{}
+}
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible" && topId()==="staff") wake(true); });
+$("#back").onclick = ()=>{ if(H.cur) history.back(); else backScreen(); };
 function route(id, arg){
-  if(id==="home"){ show("home",{key:"home"},false); refreshSurveyCard(); refreshListCard(); }
+  if(id==="home"){ show("home",{key:"home"},false); refreshSurveyCard(); refreshListCard(); renderRail(); }
   else if(id==="scan"){ show("scan",{key:"title.scan"}); startScan(); }
   else if(id==="prod") renderProduct(arg||state.prod);
   else if(id==="code") renderCode(arg||state.code);
@@ -521,8 +731,13 @@ $("#goScan").onclick = ()=>route("scan");
 $("#goStores").onclick = ()=>route("stores");
 $("#goPicks").onclick = ()=>route("picks");
 $("#listCard").onclick = ()=>route("list");
-$("#pay").textContent = D.links.payment;
-$("#taxref").onclick = e=>{ e.preventDefault(); toast(t("tax.toast"), 5200); };
+$("#pay").textContent = D.links.payment.replace("WeChat Pay", "WeChat\u00a0Pay");
+$("#taxref").onclick = ()=>openSheet("#shTax");
+$("#taxOk").onclick = ()=>closeSheet();
+function refreshStoresCard(){   // 덜 붐비는 매장 줄에 지금 가장 한산한 옆 매장의 값을 바로 보여 준다
+  const s = D.stores.filter(x=>x.id!==here).sort((a,b)=>a.crowd-b.crowd)[0], el = $("#storesVal");
+  el.textContent = s.crowd + "%"; el.setAttribute("aria-label", t("busy",{crowd:s.crowd})); el.className = "val st " + crowdCls(s.crowd);
+}
 function toast(msg, ms=2600){ const el=$("#toast"); el.textContent=msg; el.classList.add("on"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"),ms); }
 
 // ── 설정 ──
@@ -565,12 +780,22 @@ function setCountry(cc){
   $("#cty").value = cc; $("#cty1").value = cc;
   TRACK.event("country", cc);
   if(followsCountry() && cc!=="ZZ" && ccUiLang(cc)!==state.lang) setLang(ccUiLang(cc), false);
+  else renderRail();
 }
 $("#cty").onchange = e=>setCountry(e.target.value);
 $("#cty1").onchange = ()=>{ $("#ctyGo").disabled = !$("#cty1").value; ctySheetLang(); };
 
 // ── 하단 시트 ──
-function openSheet(id){ $("#scrim").classList.add("on"); $(id).classList.add("on"); $(".app").inert = true; }
+function hintScroll(box){
+  const el = box.firstElementChild, upd = ()=>{
+    const max = el.scrollWidth - el.clientWidth, x = Math.abs(el.scrollLeft), rtl = getComputedStyle(el).direction==="rtl";
+    const s = x > 2, e = x < max - 2, l = rtl ? e : s, r = rtl ? s : e;
+    box.classList.toggle("l", l); box.classList.toggle("r", r); el.style.setProperty("--ml", l ? "40px" : "0px"); el.style.setProperty("--mr", r ? "40px" : "0px");
+  };
+  box._upd = upd;   // 화면이 보인 뒤에 다시 잰다(show)
+  el.addEventListener("scroll", upd, { passive:true }); upd(); requestAnimationFrame(upd);
+}
+function openSheet(id){ if(!$("#scrim").classList.contains("on")) H.push("sheet"); $("#scrim").classList.add("on"); $(id).classList.add("on"); $(".app").inert = true; }
 function closeSheet(){ $("#scrim").classList.remove("on"); document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("on")); $(".app").inert = false; }
 // 자판이 올라오면 보이는 영역이 줄어든다. 시트를 자판 위로 올리고 높이를 그 안에 맞춘다
 if(window.visualViewport){
@@ -580,6 +805,28 @@ if(window.visualViewport){
 document.addEventListener("focusin", e=>{ if(e.target.closest?.(".sbody")) setTimeout(()=>e.target.scrollIntoView({ block:"nearest" }), 350); });
 addEventListener("keydown", e=>{ if(e.key==="Escape" && $("#scrim").classList.contains("on")) $("#scrim").click(); });
 $("#scrim").onclick = ()=>{ if($("#shCty").classList.contains("on")) LS.set("hs_cc_skip","1"); closeSheet(); };
+// 시트는 아래로 끌어내려 닫을 수 있다. 내용이 맨 위에 있을 때만 끌리고, 80px 넘게 내리거나 빠르게 쓸어내리면 바깥을 누른 것과 같은 길로 닫힌다
+document.querySelectorAll(".sheet").forEach(sh=>{
+  let y0 = 0, dy = 0, t0 = 0, on = false;
+  sh.addEventListener("touchstart", e=>{
+    on = false; if(e.touches.length!==1 || e.target.closest("input,textarea,select")) return;
+    const body = e.target.closest(".sbody"); if(body && body.scrollTop > 0) return;
+    y0 = e.touches[0].clientY; dy = 0; t0 = e.timeStamp; on = true;
+  }, { passive:true });
+  sh.addEventListener("touchmove", e=>{
+    if(!on) return; dy = e.touches[0].clientY - y0;
+    if(!sh.style.transform && dy < 6){ if(dy < -6) on = false; return; }   // 위로 민 것은 내용 넘기기
+    if(e.cancelable) e.preventDefault();
+    sh.style.transition = "none"; sh.style.transform = `translateY(${Math.max(0, dy)}px)`;
+  }, { passive:false });
+  const up = e=>{
+    if(!on) return; on = false; if(!sh.style.transform) return;
+    const fast = dy > 24 && dy / Math.max(1, e.timeStamp - t0) > .5;
+    sh.style.transition = ""; sh.style.transform = "";
+    if(dy > 80 || fast) $("#scrim").onclick();
+  };
+  sh.addEventListener("touchend", up); sh.addEventListener("touchcancel", up);
+});
 $("#ctyGo").onclick = ()=>{ setCountry($("#cty1").value); closeSheet(); };
 $("#ctySkip").onclick = ()=>{ LS.set("hs_cc_skip","1"); closeSheet(); };
 
@@ -692,7 +939,7 @@ async function onCode(code, fromCam){
     TRACK.event("act","scan_hit",{ pid:p.id });
     if(fromCam) await wait(650);
     // 이 매장 재고가 0이면 빈 매대의 가격표를 찍은 것으로 보고 위치·옆 매장 재고를 먼저 보여 준다
-    return route("prod", { p, ctx:(p.stock[here]??0)===0 ? "find" : "hand" });
+    return go("prod", { p, ctx:(p.stock[here]??0)===0 ? "find" : "hand" });
   }
   // 등록되지 않은 상품: 공개 화장품 데이터베이스(Open Beauty Facts)에서 기본 정보를 찾는다
   let o = null;
@@ -704,7 +951,7 @@ async function onCode(code, fromCam){
     if(j.status===1 && j.product && (j.product.product_name_en || j.product.product_name)) o = j.product;
   }catch{}
   TRACK.event("act", o ? "scan_open" : "scan_miss", { pid:code });
-  route("code", { code, o });
+  go("code", { code, o });
 }
 $("#camAllow").onclick = ()=>startScan();
 $("#ean").oninput = e=>{ e.target.value = e.target.value.replace(/\D/g,""); $("#eanGo").hidden = e.target.value.length < 8; };
@@ -719,16 +966,15 @@ function renderCode(arg){
   const img = o && /^https:\/\/images\.openbeautyfacts\.org\//.test(o.image_front_small_url || "") ? o.image_front_small_url : "";
   const q = encodeURIComponent((brand && !name.toLowerCase().includes(brand.toLowerCase()) ? brand + " " : "") + name);
   $("#s-code").innerHTML = o ? `
-    <div class="card"><div class="phead">${img ? `<img src="${esc(img)}" alt="" referrerpolicy="no-referrer">` : ""}<div>
-    <div class="brand">${esc(brand)}${o.quantity ? " · " + esc(o.quantity) : ""}</div>
-    <h2 class="pname">${esc(name)}</h2>
-    <div class="pko" dir="ltr">${t("code.barcode",{code})}</div></div></div></div>
+    <div class="card"><div class="phead">${img ? `<img src="${esc(img)}" alt="" referrerpolicy="no-referrer">` : ""}<div class="brand dots">${[brand, o.quantity].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join("")}</div></div>
+    <h2 class="pname"><bdi>${esc(name)}</bdi></h2>
+    <div class="pko" dir="ltr">${t("code.barcode",{code})}</div></div>
     <p class="note">${t("code.open")}</p>
     ${inci ? `<div class="card rows"><details><summary>${t("inci")}</summary><div class="inci">${esc(inci)}</div></details></div>` : ""}
     <div class="cta"><a class="sec" id="toSearch" href="https://global.oliveyoung.com/display/search?query=${q}" target="_blank" rel="noopener">${t("code.search")}</a><button class="pri" id="codeStaff">${t("cta.staff")}</button></div>`
-  : `<div class="miss"><div class="num">${code}</div><h2>${t("code.none")}</h2></div>
+  : `<div class="miss empty"><div class="num">${code}</div><h2>${t("code.none")}</h2></div>
     <div class="cta"><button class="sec" id="codeAgain">${t("code.again")}</button><button class="pri" id="codeStaff">${t("cta.staff")}</button></div>`;
-  show("code", brand ? { text: brand } : { key: "title.scan" });
+  show("code", { text:"" });
   $("#codeStaff").onclick = ()=>route("staff", { code, name, img });
   const again = $("#codeAgain"); if(again) again.onclick = ()=>{ state.stack = state.stack.filter(x=>x!=="code" && x!=="scan"); route("scan"); };
   const ts = $("#toSearch"); if(ts) ts.onclick = ()=>TRACK.event("act","search_click",{ pid:code });
@@ -738,9 +984,9 @@ function renderCode(arg){
 $("#q").oninput = e=>{
   const v=e.target.value.trim().toLowerCase();
   const r = v? D.products.filter(p=>pHit(p, v)).slice(0,4):[];
-  $("#qres").innerHTML = r.length ? `<div class="card rows">${r.map(p=>`<button class="qrow" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><bdi>${pB(p)} <b>${pN(p)}</b></bdi></span><span class="st ${stockLabel(p.stock[here])[1]}">${stockLabel(p.stock[here])[0]}</span></button>`).join("")}</div>` : "";
+  $("#qres").innerHTML = r.length ? `<div class="card rows">${r.map(p=>`<button class="qrow" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><span class="pb"><bdi>${pB(p)}</bdi></span><b class="pn"><bdi>${pN(p)}</bdi></b><span class="pw st ${stockLabel(p.stock[here])[1]}">${stockLabel(p.stock[here])[0]}</span></span></button>`).join("")}</div>` : v.length >= 2 ? `<a class="ask" href="https://global.oliveyoung.com/display/search?query=${encodeURIComponent(e.target.value.trim())}" target="_blank" rel="noopener"><span>${t("code.search")}<small dir="auto">${esc(e.target.value.trim())}</small></span></a>` : "";
 };
-$("#qres").onclick = e=>{ const b=e.target.closest("button"); if(!b) return; route("prod", {p:byId(b.dataset.id), ctx:"find"}); $("#q").value=""; $("#qres").innerHTML=""; };
+$("#qres").onclick = e=>{ const b=e.target.closest("button"); if(!b){ if(e.target.closest("a")) TRACK.event("act","search_oy"); return; } route("prod", {p:byId(b.dataset.id), ctx:"find"}); $("#q").value=""; $("#qres").innerHTML=""; };
 
 // ── 상품 ──
 function renderProduct(arg){
@@ -749,7 +995,9 @@ function renderProduct(arg){
   const [sl, sc] = stockLabel(p.stock[here]);
   const near = D.stores.filter(s=>s.id!==here).map(s=>({s, n:p.stock[s.id]??0})).sort((a,b)=>b.n-a.n);
   const f = p.flags;
-  const nearRows = near.slice(0,3).map(({s,n})=>{const [l,c]=stockLabel(n);return `<div class="row"><span class="nm">${sN(s)}<small>${t("walk",{min:s.walkMin,crowd:s.crowd})}</small></span><span class="st ${c}">${l}</span></div>`}).join("");
+  const hereN = p.stock[here] ?? 0, z = p.zone[here];
+  const inNear = near.filter(x=>x.n>0).sort((a,b)=>a.s.walkMin-b.s.walkMin).slice(0,3);   // 재고가 있는 옆 매장, 가까운 순
+  const nearRow = ({s,n}, top) => { const [l,c] = stockLabel(n); return `<a class="row${top ? " top" : ""}" href="${mapUrl(s)}" target="_blank" rel="noopener"><span class="nm"><bdi>${sN(s)}</bdi><span class="st ${c}">${l}</span><small>${t("walk",{min:s.walkMin,crowd:s.crowd})}</small></span></a>`; };
   // 손에 든 상품(hand): 이 매장 재고·위치는 묻지 않는다. 색상이 있으면 다른 호수 재고만.
   let shadeBlock = "", shadeOut = false;
   if(p.shades && ctx==="hand"){
@@ -758,35 +1006,44 @@ function renderProduct(arg){
     const elsewhere = D.stores.filter(s=>s.id!==here && (p.shadeStock?.[s.id]?.[cur]??0)>0).sort((a,b)=>a.walkMin-b.walkMin)[0];
     shadeBlock = `<div class="stock"><div class="h">${t("shades.here")}</div><div class="sub st ${missing.includes(cur)?'out':'ok'}">${t(missing.includes(cur)?"shade.out":"shade.ok",{shade:cur})}</div>
       ${p.shades.map(x=>{const [l,c]=stockLabel(ss[x]??0);return `<div class="shade"><b class="${x===cur?'cur':''}">${x}${p.shadeNames?.[x]?" "+p.shadeNames[x]:""}</b><span class="st ${c}">${l}</span></div>`}).join("")}
-      ${missing.includes(cur)&&elsewhere?`<div class="near"><div class="row"><span class="nm">${t("shade.at",{shade:cur,store:sN(elsewhere)})}<small>${t("walk",{min:elsewhere.walkMin,crowd:elsewhere.crowd})}</small></span><span class="st ok">${t("stock.in")}</span></div></div>`:""}
+      ${missing.includes(cur)&&elsewhere?`<div class="near"><a class="row" href="${mapUrl(elsewhere)}" target="_blank" rel="noopener"><span class="nm">${t("shade.at",{shade:cur,store:sN(elsewhere)})}<span class="st ok">${t("stock.in")}</span><small>${t("walk",{min:elsewhere.walkMin,crowd:elsewhere.crowd})}</small></span></a></div>`:""}
     </div>`;
   }
-  // 찾는 상품(find): 검색·빈 매대 라벨 → 이 매장 위치·재고, 없으면 옆 매장
+  // 찾는 상품(find): 검색·빈 매대 라벨 → 이 매장 위치·재고.
+  // 이 매장에 없으면 없는 매대 위치는 작게 내리고, 재고가 있는 가장 가까운 매장을 큰 줄로 올린다(매장 줄은 지도로 이어진다)
+  const zoneEl = cls => `<div class="${cls}${z ? " dots" : ""}">${z ? zoneHtml(z) : t("find.none")}</div>`;
   const findBlock = ctx==="find" ? `<div class="stock">
       <div class="h"><span class="dot"></span>${t("find.title")}<span class="st ${sc}">${sl}</span></div>
-      <div class="zone">${p.zone[here] ? zoneText(p.zone[here]) : t("find.none")}</div>
-      ${(p.stock[here]??0)<=3?`<div class="near">${nearRows}</div>`:""}
+      ${hereN===0 && inNear.length ? `${zoneEl("zsub")}<div class="near">${inNear.map((x,i)=>nearRow(x, i===0)).join("")}</div>`
+        : `${zoneEl("zone")}${hereN<=3 && inNear.length ? `<div class="near">${inNear.map(x=>nearRow(x)).join("")}</div>` : ""}`}
     </div>` : "";
-  const flag = (on, k) => `<span class="${on?'':'no'}">${t(on ? "flag."+k : "flag."+k+".no")}</span>`;
+  // 성분 표시: 들어 있는 것(주의)을 앞에, 없는 것과 좋은 점을 뒤에
+  const fl = [["fragrance",f.fragrance],["alcohol",f.alcohol],["oil",f.essentialOil]];
+  const chips = [...fl.filter(x=>x[1]).map(x=>`<span class="warn">${t("flag."+x[0])}</span>`), ...fl.filter(x=>!x[1]).map(x=>`<span>${t("flag."+x[0]+".no")}</span>`),
+    f.vegan ? `<span>${t("flag.vegan")}</span>` : "", p.skin.includes("all") ? `<span>${t("flag.allskin")}</span>` : ""].join("");
   const STAR = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.500l-5.900 3.100 1.200-6.500-4.800-4.600 6.600-.9z"/></svg>`;
+  // 구성 안내: 손에 든 상품은 가격 바로 아래에, 찾는 상품은 위치·재고를 먼저 보여 주고 그 아래에 둔다
+  const promo = p.promo ? `<div class="promo" id="promoBox"><span class="tag">${promoType(p)}</span><p>${t(p.promo.note)}</p></div>` : "";
+  const sec = a => { a = a.filter(Boolean); return a.length ? `<div class="blk">${a.join("")}</div>` : ""; };   // 묶음 안은 8, 묶음 사이는 24
   $("#s-prod").innerHTML = `
     <div class="card">
-      <div class="phead"><img src="${p.img}" alt=""><div>
-      <div class="brand">${pB(p)} · ${pSize(p)}</div>
-      <h2 class="pname">${pN(p)}</h2></div>${saveBtn(p.id)}</div>
+      <div class="phead"><img src="${p.img}" alt=""><div class="brand dots"><bdi>${pB(p)}</bdi><bdi>${pSize(p)}</bdi></div>${saveBtn(p.id)}</div>
+      <h2 class="pname"><bdi>${pN(p)}</bdi></h2>
       <div class="price">${p.sale?`<span class="off">${p.sale}%</span>`:""}<b>${krw(p.price)}</b>${p.sale?`<s>${krw(p.listPrice)}</s>`:""}<small>≈ ${fx(p.price)}</small></div>
+      ${ctx==="find" ? "" : promo}
     </div>
-    ${p.promo?`<div class="promo" id="promoBox"><span class="tag">${promoType(p)}</span><p>${t(p.promo.note)}</p></div>`:""}
-    ${findBlock}${shadeBlock}
-    ${ORD && ((p.stock[here]??0)<=3 || shadeOut) ? `<button class="ask" id="ordOpen"><span>${t("ord.card")}<small>${t("ord.card.sub")}</small></span></button>` : ""}
-    ${p.krOnly?`<div class="kr"><b>${t("kr.title")}</b>${t(p.krOnlyNote)}</div>`:""}
-    <div class="flags">${flag(f.fragrance,"fragrance")}${flag(f.alcohol,"alcohol")}${flag(f.essentialOil,"oil")}${f.vegan?`<span>${t("flag.vegan")}</span>`:""}${p.skin.includes("all")?`<span>${t("flag.allskin")}</span>`:""}</div>
-    <div class="card rows">
+    ${sec([findBlock, ctx==="find" && promo ? `<div class="card">${promo}</div>` : "", shadeBlock,
+      ORD && (hereN<=3 || shadeOut) ? `<button class="ask" id="ordOpen"><span>${t("ord.card")}<small>${t("ord.card.sub")}</small></span></button>` : ""])}
+    ${sec([p.krOnly?`<div class="kr"><b>${t("kr.title")}</b>${t(p.krOnlyNote)}</div>`:"",
+      `<div class="hs"><div class="flags">${chips}</div></div>`,
+      `<div class="card rows">
       <a class="item" id="toPage" href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=${p.id}" target="_blank" rel="noopener"><span><b>${t("prod.page")}</b>${p.rating?`<small>${STAR}${p.rating} · ${t("rating",{n:num(p.reviewCount)})}</small>`:""}</span></a>
       ${p.inci?`<details><summary>${t("inci")}</summary><div class="inci">${p.inci}${p.inciMore?`, <span dir="auto">${t("inci.more",{n:p.inciMore})}</span>`:""}</div></details>`:""}
-    </div>
+    </div>`])}
     <div class="cta"><a class="sec" id="toGlobal" href="https://global.oliveyoung.com/display/search?query=${encodeURIComponent(p.q || p.brand+" "+p.name)}" target="_blank" rel="noopener">${t("cta.online")}</a><button class="pri" id="toStaff">${t("cta.staff")}</button></div>`;
-  show("prod", {text:pB(p)});
+  show("prod", {text:""});   // 브랜드는 카드 첫 줄에 있어 머리줄 제목은 비운다
+
+  document.querySelectorAll("#s-prod .hs").forEach(hintScroll);
   $("#toStaff").onclick = ()=>route("staff", {p, ctx});
   $("#toGlobal").onclick = ()=>TRACK.event("act","online_click",{pid:p.id});
   $("#toPage").onclick = e=>openPage(e, p);
@@ -818,12 +1075,29 @@ function showTr(kind, href){
   $("#trSteps").classList.toggle("one", steps.length===1);
   const g = $("#trGif"), has = trKind!=="other" && !["ar","ko"].includes(state.lang);   // 아랍어는 화면이 좌우로 뒤집혀 그림과 달라질 수 있어 글로만 안내
   g.hidden = !has; if(has){ g.onerror = ()=>{ g.hidden = true; }; g.src = "guide/tr-"+trKind+"-"+state.lang+".gif"; }
-  $("#trGo").href = href;
+  $("#trGo").hidden = !href; $("#trOk").hidden = !!href; if(href) $("#trGo").href = href;
   openSheet("#shTr");
 }
 $("#trGo").onclick = ()=>{ LS.set("hs_tr","1"); closeSheet(); };
+$("#trOk").onclick = closeSheet;
+$("#setTr").onclick = ()=>showTr(trKind, "");
 
 // ── 직원에게 보여 주기: 큰 글씨는 한국어, 아래에 그 뜻을 손님 언어로 ──
+// EAN-13 을 막대로 그린다. 직원이 단말기로 바로 찍을 수 있게 모듈 하나를 2px 로 맞춘다(폭 226 = (95 + 여백 18) × 2). 검증 숫자가 맞지 않으면 막대 없이 숫자만 보여 준다
+function ean13(code){
+  if(!/^\d{13}$/.test(code)) return "";
+  let sum = 0; for(let i = 0; i < 12; i++) sum += +code[i] * (i % 2 ? 3 : 1);
+  if((10 - sum % 10) % 10 !== +code[12]) return "";
+  const L = ["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"],
+    G = ["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"],
+    R = L.map(x=>x.replace(/./g, c=>c==="0" ? "1" : "0")),
+    par = ["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"][+code[0]];
+  let bits = "101"; for(let i = 1; i <= 6; i++) bits += (par[i-1]==="L" ? L : G)[+code[i]];
+  bits += "01010"; for(let i = 7; i <= 12; i++) bits += R[+code[i]]; bits += "101";
+  let d = "", x = 11; for(const m of bits.match(/1+|0+/g)){ if(m[0]==="1") d += `M${x} 0h${m.length}v30h-${m.length}z`; x += m.length; }
+  return `<svg class="ean" viewBox="0 0 113 30" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="EAN ${code}"><path d="${d}" fill="#000"/></svg>`;
+}
+const eanBox = code => `<div class="bc">${ean13(code)}<div class="code">${/^\d{13}$/.test(code) ? code[0] + " " + code.slice(1,7) + " " + code.slice(7) : code}</div></div>`;
 function renderStaff(st){
   state.staff = st;
   if(st.code){
@@ -831,8 +1105,8 @@ function renderStaff(st){
     <div class="staff">
       ${st.img ? `<div class="img"><img src="${esc(st.img)}" alt="" referrerpolicy="no-referrer"></div>` : ""}
       <div class="big" dir="ltr">${st.name ? esc(st.name) : "바코드 " + st.code}</div>
-      <div class="mid" lang="ko" dir="ltr">이 상품에 대해 여쭤볼 게 있습니다.</div>
-      <div class="code">EAN ${st.code}</div>
+      <div class="mid" lang="ko" dir="ltr"><p>이 상품에 대해 여쭤볼 게 있습니다.</p></div>
+      ${eanBox(st.code)}
       ${state.lang==="ko" ? "" : `<div class="means">${t("staff.means")}<ul><li>${t("staff.ask.general")}</li></ul></div>`}
     </div>`;
     return show("staff",{key:"title.staff"});
@@ -840,29 +1114,37 @@ function renderStaff(st){
   const p = st.p, ctx = st.ctx;
   const shade = p.shades ? p.name.split(" ").pop() : null;
   const ss = p.shadeStock?.[here] || {};
-  const ko = [], me = [];
+  // 부탁은 확인할 것만 한 줄씩(체크 목록), 끝에 "부탁드립니다." 한 번. 물어볼 것이 정해지지 않았으면 문장 하나로 둔다
+  const ask = [], me = []; let say = "", info = "";
   if(ctx==="hand"){
-    if(shade && (ss[shade]??0)===0){ ko.push(`${shade}호 매장 재고(창고 포함) 확인 부탁드립니다.`); me.push(t("staff.ask.shade",{shade})); }
-    if(p.promo){ ko.push(`${p.promo.type==="gift"?"증정 기획":p.promo.type==="refill"?"리필 기획":p.promo.type} 행사 적용 여부 확인 부탁드립니다.`); me.push(t("staff.ask.promo",{promo:promoType(p)})); }
-    if(!ko.length){ ko.push("이 상품에 대해 여쭤볼 게 있습니다."); me.push(t("staff.ask.general")); }
+    if(shade && (ss[shade]??0)===0){ ask.push(`창고 포함 ${shade}호 재고 확인`); me.push(t("staff.ask.shade",{shade})); }
+    if(p.promo){ ask.push(`${p.promo.type==="gift"?"증정 기획":p.promo.type==="refill"?"리필 기획":p.promo.type} 행사 적용 확인`); me.push(t("staff.ask.promo",{promo:promoType(p)})); }
+    if(!ask.length){ say = "이 상품에 대해 여쭤볼 게 있습니다."; me.push(t("staff.ask.general")); }
   } else if(p.zone[here]){
-    const z = p.zone[here]; ko.push("재고 확인 부탁드립니다.", `진열: ${z[0]} ${({skincare:"스킨케어",suncare:"선케어",serum:"세럼",makeup:"메이크업",mask:"마스크팩",lip:"립"})[z[1]]} ${z[2]}`); me.push(t("staff.ask.stock"));
-  } else { ko.push("이 매장 미취급 · 가까운 매장 안내 부탁드립니다."); me.push(t("staff.ask.near")); }
+    const z = p.zone[here]; ask.push("재고 확인"); info = `진열 ${z[0]} ${({skincare:"스킨케어",suncare:"선케어",serum:"세럼",makeup:"메이크업",mask:"마스크팩",lip:"립"})[z[1]]} ${z[2]}`; me.push(t("staff.ask.stock"));
+  } else { ask.push("가까운 매장 안내"); info = "이 매장 미취급"; me.push(t("staff.ask.near")); }
+  const cut = shade && p.nameKo.endsWith(" " + shade) ? p.nameKo.slice(0, -shade.length - 1) : p.nameKo;   // 호수는 이름 끝에서 떼어 큰 칩으로 따로 보여 준다
   $("#s-staff").innerHTML = `
     <div class="staff">
       <div class="img"><img src="${p.img}" alt=""></div>
-      <div class="big" lang="ko" dir="ltr">${p.nameKo}${shade && !p.nameKo.endsWith(shade)?` · ${shade}호`:""}</div>
-      <div class="mid" lang="ko" dir="ltr">${ko.join("<br>")}</div>
-      <div class="code">${p.brand} · ${p.id} · EAN ${p.barcode}</div>
+      <div class="big" lang="ko" dir="ltr">${cut}${shade ? ` <span class="shd">${shade}호</span>` : ""}</div>
+      <div class="mid" lang="ko" dir="ltr">${say ? `<p>${say}</p>` : `<ul>${ask.map(x=>`<li>${x}</li>`).join("")}</ul><p>부탁드립니다.</p>`}${info ? `<p>${info}</p>` : ""}</div>
+      ${eanBox(p.barcode)}
+      <div class="code">${p.brand} · ${p.id}</div>
       ${state.lang==="ko"?"":`<div class="means">${t("staff.means")}<ul>${me.map(x=>`<li>${x}</li>`).join("")}</ul></div>`}
     </div>`;
   show("staff",{key:"title.staff"});
 }
 
+// 지금 있는 매장을 맨 위에 따로 두고, 다른 매장은 덜 붐비는 순으로. 붐빔은 숫자와 막대, 줄을 누르면 지도
 function renderStores(){
-  const rows = [...D.stores].sort((a,b)=>a.crowd-b.crowd).map(s=>`<div class="srow"><span class="nm"><b>${sN(s)}</b><small>${s.id===here?t("here"):t("walk.only",{min:s.walkMin})} · 1F${s.floors>1?"–"+s.floors+"F":""}</small></span><span class="st ${s.crowd>80?'out':s.crowd>60?'low':'ok'}">${t("busy",{crowd:s.crowd})}</span></div>`).join("");
-  $("#s-stores").innerHTML = `<div class="card rows">${rows}</div>`;
-  show("stores",{key:"title.stores"});
+  const floors = s => "1F" + (s.floors>1 ? "–"+s.floors+"F" : "");
+  const bz = s => `<span class="bz st ${crowdCls(s.crowd)}" role="img" aria-label="${t("busy",{crowd:s.crowd})}"><b>${s.crowd}%</b><i style="--w:${s.crowd}%"></i></span>`;
+  const nm = (s, first) => `<span class="nm"><b><bdi>${sN(s)}</bdi></b><span class="sm dots"><span>${first}</span><bdi>${floors(s)}</bdi></span></span>`;
+  const h = hereStore();
+  const rows = D.stores.filter(s=>s.id!==here).sort((a,b)=>a.crowd-b.crowd).map(s=>`<a class="srow" href="${mapUrl(s)}" target="_blank" rel="noopener">${nm(s, t("walk.only",{min:s.walkMin}))}${bz(s)}</a>`).join("");
+  $("#s-stores").innerHTML = `<div class="card rows"><div class="srow"><span class="dot"></span>${nm(h, t("here"))}${bz(h)}</div></div><div class="card rows">${rows}</div>`;
+  show("stores",{key:"home.stores"});
 }
 
 // ── 매장 픽업 · 숙소 배송 ──
@@ -902,7 +1184,7 @@ function showOrderDone(){
 }
 function refreshOrdCard(){
   $("#ordCard").hidden = !ord.done;
-  if(ord.done) $("#ordCardT").textContent = t("ord.mine",{code:ord.done.code});
+  if(ord.done){ $("#ordCardT").textContent = t("ord.mine",{code:ord.done.code}); $("#ordCardS").innerHTML = `<bdi>${pB(ord.done.p)}</bdi> <bdi>${pN(ord.done.p)}</bdi>`; }
 }
 $("#ordHow").onclick = e=>{ const b = e.target.closest("button"); if(b) ordSetHow(b.dataset.v); };
 $("#ordName").oninput = $("#ordPlace").oninput = ordCheck;
@@ -953,18 +1235,20 @@ function setSaved(id, on){
   const a = myList().filter(x=>x!==id); if(on) a.push(id);
   LS.set("hs_list", JSON.stringify(a)); refreshListCard();
 }
+function markSave(b, on){ b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", t(on?"list.remove":"list.add")); }
 function toggleSave(b){
   const id = b.dataset.id, on = !b.classList.contains("on");
-  setSaved(id, on); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", t(on?"list.remove":"list.add"));
+  setSaved(id, on); markSave(b, on);
   if(on){ toast(t("list.saved")); TRACK.event("act","pick_save",{ pid:id }); }
   return on;
 }
-function refreshListCard(){
-  const n = myList().length;
+function refreshListCard(){   // 내 목록 줄: 개수와 최근에 담은 상품 그림 석 장
+  const ids = myList(), n = ids.length;
   $("#listCard").hidden = !n; $("#listCardT").textContent = t("list.open",{n});
+  $("#listThumbs").innerHTML = ids.slice(-3).reverse().map(id=>`<img src="${byId(id).img}" alt="">`).join("");
 }
 // 영상 제목의 그림 문자는 빼고 보여 준다
-const clean = s => esc(String(s).replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D]/gu, "").replace(/\s{2,}/g, " ").trim());
+const clean = s => esc(ph(String(s).replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D]/gu, "").replace(/\s{2,}/g, " ").trim()));
 const mmss = s => Math.floor(s/60) + ":" + String(s%60).padStart(2,"0");
 const ytId = u => (String(u).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || [])[1] || "";
 // 가장 가까이에서 살 수 있는 곳: 이 매장에 있으면 이 매장, 없으면 재고가 있는 가장 가까운 매장
@@ -974,11 +1258,33 @@ function whereBest(p){
   const o = D.stores.filter(s=>s.id!==here && (p.stock[s.id] ?? 0) > 0).sort((a,b)=>a.walkMin-b.walkMin)[0];
   return o ? { s:o, n:p.stock[o.id], here:false } : null;
 }
-function whereLine(p){
+function whereBits(p){   // .dots 안에 넣는 조각들
   const w = whereBest(p); if(!w) return `<span class="st out">${t("stock.out")}</span>`;
-  const [l, c] = stockLabel(w.n);
-  return `<span class="st ${c}">${l}</span> · ${w.here ? zoneText(p.zone[here]) : sN(w.s) + " · " + t("walk.only",{min:w.s.walkMin})}`;
+  const [l, c] = stockShort(w.n);
+  return `<span class="st ${c}">${l}</span>` + (w.here ? zoneHtml(p.zone[here]) : `<bdi>${sN(w.s)}</bdi><span>${t("walk.only",{min:w.s.walkMin})}</span>`);
 }
+// 상품 줄: 브랜드 / 이름(세 줄까지) / 재고·위치, 오른쪽 열에 가격과 책갈피(영상의 시간 표시가 있으면 책갈피 옆). 좁은 화면(320)에서는 가격이 셋째 줄 앞으로 간다
+const prow = (p, where, ts="") => `<div class="prow"><button class="pmain" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><span class="pb"><bdi>${pB(p)}</bdi></span><b class="pn"><bdi>${pN(p)}</bdi></b><span class="pw dots"><b class="pi">${krw(p.price)}</b>${where}</span></span></button><span class="pside"><b class="pp">${krw(p.price)}</b><span class="acts">${ts}${saveBtn(p.id)}</span></span></div>`;
+const clipRank = c => { const base = l => String(l || "").split("-")[0]; return c.lang===state.lang ? 0 : base(c.lang)===base(state.lang) ? 1 : c.lang==="en" ? 2 : 3; };
+const pickClip = id => feedClips.get(id) || CLIPS.find(c=>c.id===id) || myClips().find(c=>c.id===id);
+const clipCount = c => c.items.filter(i=>byId(i.pid)).length;
+// 썸네일: 상품이 정리된 영상은 그림 위에 개수를 얹는다
+const vthumb = (c, size="mq") => { const n = clipCount(c); return `<i class="th"><img src="https://i.ytimg.com/vi/${c.id}/${size}default.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">${n ? `<em class="cnt">${t("picks.count",{n})}</em>` : ""}</i>`; };
+// 홈의 영상 줄: 손님 나라의 목록에서 상품이 정리된 영상을 앞에 여덟 개. 언어나 나라가 바뀔 때만 다시 그린다(넘겨 둔 위치를 지킨다)
+function renderRail(){
+  const box = $("#rail"), k = state.lang + "|" + feedKey();
+  if(box.dataset.k===k) return; box.dataset.k = k;
+  if(!box.querySelector("[data-id]")) box.innerHTML = `<div class="vcard sk"><i class="th"></i><b></b><small></small></div>`.repeat(3);
+  feedVideos().then(list=>{
+    if(box.dataset.k!==k) return;
+    if(!list.length) list = [...CLIPS].sort((a,b)=>clipRank(a)-clipRank(b));
+    list = [...list].sort((a,b)=>(clipCount(b) > 0) - (clipCount(a) > 0)).slice(0,8);
+    box.innerHTML = list.map(c=>`<button class="vcard" data-id="${c.id}">${vthumb(c, "hq")}<b class="vtitle"><bdi>${clean(c.title)}</bdi></b><small class="brand"><bdi>${clean(c.ch)}</bdi></small></button>`).join("");   // 글 방향은 내용대로(bdi), 정렬은 화면 방향대로
+    box.scrollLeft = 0; $("#railHs")._upd?.();
+  });
+}
+$("#rail").onclick = e=>{ const b = e.target.closest(".vcard[data-id]"); if(b) route("clip", pickClip(b.dataset.id)); };
+hintScroll($("#railHs"));
 // 제목·설명에서 상품 찾기. 줄 앞에 시간 표시가 있으면 함께 가져온다
 function findItems(text){
   const out = [];
@@ -991,7 +1297,7 @@ function findItems(text){
 async function addClip(url){
   const id = ytId(url);
   const known = id && (feedClips.get(id) || CLIPS.find(c=>c.id===id) || myClips().find(c=>c.id===id));
-  if(known) return route("clip", known);
+  if(known) return go("clip", known);
   let o = null;
   if(id){
     try{ const r = await fetch("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + id)); if(r.ok) o = await r.json(); }catch{}
@@ -1001,18 +1307,15 @@ async function addClip(url){
   const c = { id, mine:true, title:String(o.title).slice(0,200), ch:String(o.author_name || "").slice(0,80), items:findItems(text) };
   LS.set("hs_clips", JSON.stringify([c, ...myClips()].slice(0,20)));
   TRACK.event("act","clip_add",{ pid:id });
-  route("clip", c);
+  go("clip", c);
 }
 function renderPicks(){
-  const base = l => l.split("-")[0];
-  const rank = c => c.lang===state.lang ? 0 : base(c.lang)===base(state.lang) ? 1 : c.lang==="en" ? 2 : 3;
-  const row = c => `<button class="vrow" data-id="${c.id}"><img src="https://i.ytimg.com/vi/${c.id}/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span><b dir="auto">${clean(c.title)}</b><small><bdi>${clean(c.ch)}</bdi>${c.at ? ` · <bdi>${ago(c.at)}</bdi>` : ""}${c.items.length ? ` · <bdi>${t("picks.count",{n:c.items.length})}</bdi>` : ""}</small></span></button>`;
-  const pick = id => feedClips.get(id) || CLIPS.find(c=>c.id===id) || myClips().find(c=>c.id===id);
-  const bind = el => el.querySelectorAll(".vrow").forEach(b=>b.onclick = ()=>route("clip", pick(b.dataset.id)));
+  const row = c => `<button class="vrow" data-id="${c.id}">${vthumb(c)}<span><b dir="auto">${clean(c.title)}</b><small class="meta"><bdi class="ch">${clean(c.ch)}</bdi>${c.at ? `<bdi>${ago(c.at)}</bdi>` : ""}</small></span></button>`;
+  const bind = el => el.querySelectorAll(".vrow").forEach(b=>b.onclick = ()=>route("clip", pickClip(b.dataset.id)));
   const mine = myClips(), n = myList().length;
   $("#s-picks").innerHTML = `
     <form class="search" id="ytForm"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>
-      <input id="yt" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t("picks.paste")}">
+      <input id="yt" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="${t("picks.paste")}">
       <button class="go" id="ytGo" aria-label="${t("cty.go")}" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
     ${n ? `<button class="ask" id="toList"><span>${t("list.open",{n})}</span></button>` : ""}
     ${mine.length ? `<h3 class="hsec">${t("picks.h.mine")}</h3><div class="card rows">${mine.map(row).join("")}</div>` : ""}
@@ -1025,33 +1328,39 @@ function renderPicks(){
   const box = $("#feedBox");
   feedVideos().then(list=>{
     if(!box.isConnected) return;
-    if(!list.length) list = [...CLIPS].sort((a,b)=>rank(a)-rank(b));   // 목록을 못 받았을 때만 미리 넣어 둔 영상을 보여 준다
+    if(!list.length) list = [...CLIPS].sort((a,b)=>clipRank(a)-clipRank(b));   // 목록을 못 받았을 때만 미리 넣어 둔 영상을 보여 준다
     box.innerHTML = list.map(row).join(""); box.removeAttribute("aria-busy"); bind(box);
   });
 }
 function renderClip(c){
   state.clip = c;
   const items = c.items.map(i=>({ ...i, p:byId(i.pid) })).filter(i=>i.p);
-  const rows = items.map(({p, t:sec})=>`<div class="prow"><button class="pmain" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><bdi>${pB(p)} <b>${pN(p)}</b></bdi><small>${whereLine(p)}</small></span></button>${sec!=null ? `<a class="ts" href="https://youtu.be/${c.id}?t=${sec}" target="_blank" rel="noopener">${mmss(sec)}</a>` : ""}${saveBtn(p.id)}</div>`).join("");
-  const n = myList().length, allIn = items.length && items.every(i=>myList().includes(i.p.id));
+  const rows = items.map(({p, t:sec})=>prow(p, whereBits(p), sec!=null ? `<a class="ts" href="https://youtu.be/${c.id}?t=${sec}" target="_blank" rel="noopener">${mmss(sec)}</a>` : "")).join("");
   $("#s-clip").innerHTML = `
-    <a class="vhead" id="clipYt" href="https://youtu.be/${c.id}" target="_blank" rel="noopener" aria-label="${t("clip.watch")}"><img src="https://i.ytimg.com/vi/${c.id}/mqdefault.jpg" alt="" referrerpolicy="no-referrer"><i></i></a>
+    <a class="vhead" id="clipYt" href="https://youtu.be/${c.id}" target="_blank" rel="noopener" aria-label="${t("clip.watch")}"><img src="https://i.ytimg.com/vi/${c.id}/hqdefault.jpg" alt="" referrerpolicy="no-referrer"><i></i></a>
     <h2 class="vtitle" dir="auto">${clean(c.title)}</h2><div class="brand" dir="auto">${clean(c.ch)}</div>
     ${rows ? `<div class="card rows">${rows}</div>` : ""}
-    ${c.mine || !items.length ? `${items.length ? "" : `<p class="note">${t("picks.none")}</p>`}<label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="clipQ" autocomplete="off" placeholder="${t("home.search")}"></label><div id="clipQres"></div>` : ""}
-    ${items.length ? `<div class="cta">${allIn ? "" : `<button class="${n ? "sec" : "pri"}" id="saveAll">${t("clip.saveall")}</button>`}${n ? `<button class="pri" id="clipList">${t("list.open",{n})}</button>` : ""}</div>` : ""}`;
+    ${c.mine || !items.length ? `${items.length ? "" : `<p class="note">${t("picks.none")}</p>`}<label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="clipQ" autocomplete="off" enterkeyhint="search" placeholder="${t("home.search")}"></label><div id="clipQres"></div>` : ""}
+    ${items.length ? `<div class="cta"></div>` : ""}`;
+  // 책갈피를 눌러도 화면을 다시 그리지 않는다: 그 버튼과 하단 버튼만 바꿔 보던 자리가 그대로다
+  const cta = ()=>{
+    const el = $("#s-clip .cta"); if(!el) return;
+    const n = myList().length, allIn = items.every(i=>myList().includes(i.p.id));
+    el.innerHTML = `${allIn ? "" : `<button class="${n ? "sec" : "pri"}" id="saveAll">${t("clip.saveall")}</button>`}${n ? `<button class="pri" id="clipList">${t("list.open",{n})}</button>` : ""}`;
+    const sa = $("#saveAll"); if(sa) sa.onclick = ()=>{ items.forEach(i=>setSaved(i.p.id, true)); $("#s-clip").querySelectorAll(".save").forEach(b=>markSave(b, true)); TRACK.event("act","pick_saveall",{ pid:c.id }); toast(t("list.saved")); cta(); };
+    const cl = $("#clipList"); if(cl) cl.onclick = ()=>route("list");
+  };
+  cta();
   show("clip",{key:"title.picks"});
   $("#clipYt").onclick = ()=>TRACK.event("act","yt_click",{ pid:c.id });
   $("#s-clip").querySelectorAll(".pmain").forEach(b=>b.onclick = ()=>route("prod", { p:byId(b.dataset.id), ctx:"find" }));
-  $("#s-clip").querySelectorAll(".save").forEach(b=>b.onclick = ()=>{ toggleSave(b); renderClip(c); });
-  const sa = $("#saveAll"); if(sa) sa.onclick = ()=>{ items.forEach(i=>setSaved(i.p.id, true)); TRACK.event("act","pick_saveall",{ pid:c.id }); toast(t("list.saved")); renderClip(c); };
-  const cl = $("#clipList"); if(cl) cl.onclick = ()=>route("list");
+  $("#s-clip").querySelectorAll(".save").forEach(b=>b.onclick = ()=>{ toggleSave(b); cta(); });
   const q = $("#clipQ");
   if(q){
     q.oninput = ()=>{
       const v = q.value.trim().toLowerCase();
       const r = v ? D.products.filter(p=>pHit(p, v) && !c.items.some(i=>i.pid===p.id)).slice(0,4) : [];
-      $("#clipQres").innerHTML = r.length ? `<div class="card rows">${r.map(p=>`<button class="qrow" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><bdi>${pB(p)} <b>${pN(p)}</b></bdi></span></button>`).join("")}</div>` : "";
+      $("#clipQres").innerHTML = r.length ? `<div class="card rows">${r.map(p=>`<button class="qrow" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><span class="pb"><bdi>${pB(p)}</bdi></span><b class="pn"><bdi>${pN(p)}</bdi></b></span></button>`).join("")}</div>` : "";
     };
     $("#clipQres").onclick = e=>{
       const b = e.target.closest("button"); if(!b) return;
@@ -1068,15 +1377,21 @@ function renderList(){
   const order = [...groups.entries()].sort((a,b)=>(a[0]===here ? -1 : b[0]===here ? 1 : (a[1].w?.s.walkMin ?? 999) - (b[1].w?.s.walkMin ?? 999)));
   const html = order.map(([k, g])=>{
     const s = g.w?.s, list = k===here ? [...g.ps].sort((a,b)=>zoneText(a.zone[here]).localeCompare(zoneText(b.zone[here]))) : g.ps;
-    return `<div class="grp">${s ? `<div class="ghead">${k===here ? `<span class="dot"></span>` : ""}<div><b>${sN(s)}</b><small>${k===here ? t("here") : t("walk",{min:s.walkMin,crowd:s.crowd})}</small></div></div>` : ""}
-      ${list.map(p=>{ const n = s ? p.stock[s.id] : 0, [l, c] = stockLabel(n), z = s ? p.zone[s.id] : null;
-        return `<div class="prow"><button class="pmain" data-id="${p.id}"><img class="thumb" src="${p.img}" alt=""><span><bdi>${pB(p)} <b>${pN(p)}</b></bdi><small><span class="st ${c}">${l}</span>${z ? " · " + zoneText(z) : ""} · ${krw(p.price)}</small></span></button>${saveBtn(p.id)}</div>`; }).join("")}</div>`;
+    const head = s ? (k===here ? `<div class="ghead"><span class="dot"></span><div><b><bdi>${sN(s)}</bdi></b><small>${t("here")}</small></div></div>`
+      : `<a class="ghead" href="${mapUrl(s)}" target="_blank" rel="noopener"><div><b><bdi>${sN(s)}</bdi></b><small>${t("walk",{min:s.walkMin,crowd:s.crowd})}</small></div></a>`) : "";
+    return `<div class="grp">${head}
+      ${list.map(p=>{ const [l, c] = stockShort(s ? p.stock[s.id] : 0); return prow(p, `<span class="st ${c}">${l}</span>${s ? zoneHtml(p.zone[s.id]) : ""}`); }).join("")}</div>`;
   }).join("");
-  $("#s-list").innerHTML = ps.length ? html : `<p class="note">${t("list.empty")}</p><button class="ask" id="listPicks"><span>${t("picks.card")}</span></button>`;
+  $("#s-list").innerHTML = ps.length ? html + `<div class="sumbar"><span class="n" id="sumN"></span><span class="v"><b id="sumV"></b><small id="sumF"></small></span></div>`
+    : `<div class="empty"><p>${t("list.empty")}</p><button class="btn" id="listPicks">${t("picks.card")}</button></div>`;
+  // 합계는 지금 담겨 있는 것만 센다
+  const sum = ()=>{ if(!$("#sumN")) return; const a = myList().map(byId), tot = a.reduce((x, p)=>x + p.price, 0); $("#sumN").textContent = t("picks.count",{n:a.length}); $("#sumV").textContent = krw(tot); $("#sumF").textContent = "≈ " + fx(tot); };
+  sum();
   show("list",{key:"title.list"});
   TRACK.event("act","list_open");
   $("#s-list").querySelectorAll(".pmain").forEach(b=>b.onclick = ()=>route("prod", { p:byId(b.dataset.id), ctx:"find" }));
-  $("#s-list").querySelectorAll(".save").forEach(b=>b.onclick = ()=>{ setSaved(b.dataset.id, false); renderList(); });
+  // 책갈피를 끄면 줄은 흐려진 채 남아 다시 눌러 되돌릴 수 있다(화면을 나갔다 오면 빠진다)
+  $("#s-list").querySelectorAll(".save").forEach(b=>b.onclick = ()=>{ const on = toggleSave(b); b.closest(".prow").classList.toggle("off", !on); sum(); });
   const lp = $("#listPicks"); if(lp) lp.onclick = ()=>route("picks");
 }
 

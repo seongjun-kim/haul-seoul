@@ -17,12 +17,12 @@ I18N.add("en", {
   "home.tax": "Tax refund",                         // 행 제목
   "home.tax.link": "Instant refund at the register",
   "tax.toast": "Instant tax refund at the register for receipts from ₩15,000 to under ₩1,000,000. Bring your passport.",
-  "sv.card": "How was your shopping?",              // 홈의 설문 진입 카드
+  "sv.card": "How did your shopping go?",             // 홈의 설문 진입 카드
   "sv.card.sub": "3 quick questions",
 
   // 스캔
   "title.scan": "Scan",
-  "scan.hint": "Point at the product barcode or the shelf label",
+  "scan.hint": "Point your camera at the product barcode or shelf label",
   "scan.found": "Barcode found",
 
   // 재고 표기
@@ -31,8 +31,8 @@ I18N.add("en", {
   "stock.few": "In stock · 8 or fewer",
   "stock.many": "In stock · 9+",
   "stock.in": "In stock",
-  "walk": "{min} min walk · {crowd}% busy",         // 다른 매장까지 걸어서 걸리는 시간과 붐빔
-  "walk.only": "{min} min walk",
+  "walk": "{min} min walk · {crowd}% busy",         // 다른 매장까지 걸어서 걸리는 시간과 붐빔
+  "walk.only": "{min} min walk",
   "busy": "{crowd}% busy",
   "here": "You're here",
 
@@ -48,7 +48,7 @@ I18N.add("en", {
   "flag.fragrance.no": "Fragrance-free",
   "flag.alcohol": "Contains alcohol",
   "flag.alcohol.no": "Alcohol-free",
-  "flag.oil": "Contains essential oil",
+  "flag.oil": "Contains essential oils",
   "flag.oil.no": "No essential oils",
   "flag.vegan": "Vegan",
   "flag.allskin": "All skin types",
@@ -61,12 +61,12 @@ I18N.add("en", {
   // 상품 구성 안내 (상자 겉면이 한국어라 관광객이 구성을 오해하는 부분)
   "ptype.gift": "Gift set",
   "ptype.refill": "Refill set",
-  "pn.toner": "The box includes a 200ml toner and a 20ml drop serum.",
-  "pn.sun": "This box already holds two 50ml tubes and a 30ml tone-up sun serum. You don't need to pick up a second box.", // 1+1이라 두 개를 집어야 한다고 오해하는 것을 막는다
-  "pn.serum": "The box holds a 50ml serum and a 50ml refill.",
+  "pn.toner": "The box contains a 200ml toner and a 20ml drop serum.",
+  "pn.sun": "This box already contains two 50ml tubes and a 30ml tone-up sun serum. You don't need to pick up a second box.", // 1+1이라 두 개를 집어야 한다고 오해하는 것을 막는다
+  "pn.serum": "The box contains a 50ml serum and a 50ml refill.",
   "pn.cushion": "Comes with a refill and a highlighter.",
-  "pn.biodance": "The box holds eight sheets. Choose one of five types.",
-  "pn.mediheal": "The box holds eleven sheets. Choose from seven types.",
+  "pn.biodance": "The box contains 8 sheets. Choose one of 5 types.",
+  "pn.mediheal": "The box contains 11 sheets. Choose from 7 types.",
   "kr.sun": "UV filters: Uvinul A Plus, Uvinul T 150, Tinosorb M, Iscotrizinol. These filters are not approved for sunscreens sold in the US.", // 필터 이름은 그대로 둔다
 
   // 진열 구역
@@ -79,7 +79,7 @@ I18N.add("en", {
 
   // 직원에게 보여 주기 (큰 글씨는 한국어로 나오고, 아래에 그 뜻을 손님 언어로 적는다)
   "title.staff": "Show this to staff",
-  "staff.means": "The Korean text asks the staff to:",
+  "staff.means": "The Korean text asks staff to:",
   "staff.ask.shade": "check stock of shade {shade}, including the stockroom",
   "staff.ask.promo": "confirm that the {promo} offer applies",
   "staff.ask.general": "answer a question about this product",
@@ -105,8 +105,8 @@ I18N.add("en", {
   "cty.other": "Other",                             // 나라 목록의 '기타'
 
   // 구매 후 설문
-  "sv.title": "How was your shopping?",
-  "sv.bought": "Did you buy something today?",
+  "sv.title": "How did your shopping go?",
+  "sv.bought": "Did you buy anything today?",
   "sv.helped": "Did this app help?",
   "sv.h.lot": "A lot",
   "sv.h.little": "A little",
@@ -117,7 +117,7 @@ I18N.add("en", {
   "sv.w.stock": "Seeing stock at nearby stores",
   "sv.w.staff": "Showing my question to staff",
   "sv.w.info": "Ingredients and product details",
-  "sv.comment": "Anything we should fix? (optional)",
+  "sv.comment": "Anything to fix? (optional)",
   "sv.send": "Send",
   "sv.thanks": "Thank you. Your answer was sent.",
   "sv.fail": "Couldn't send. Please try again.",
@@ -143,14 +143,14 @@ I18N.add("en", {
   "ord.card.sub": "Pick it up at another store or get it delivered today",
   "ord.title": "How would you like to get it?",
   "ord.pickup": "Store pickup",
-  "ord.delivery": "Delivery to my stay",
+  "ord.delivery": "Deliver to my hotel",
   "ord.place": "Hotel name or address",
-  "ord.name": "Name as on your passport",
+  "ord.name": "Name on your passport",
   "ord.go": "Get my code",
   "ord.done.pickup": "Pick up at {store}",
   "ord.done.delivery": "Delivery today · {place}",
-  "ord.how.pickup": "Show this code and your passport at the counter. You pay when you pick it up.",
-  "ord.how.delivery": "Show this code at the counter in this store and pay there. It is delivered to your stay today.",
+  "ord.how.pickup": "Show this code and your passport at the register. You pay when you pick it up.",
+  "ord.how.delivery": "Show this code at the register in this store and pay there. It will be delivered to where you're staying today.",
   "ord.mine": "Your code {code}",
   "done": "Done",
   "picks.card": "Products from YouTube videos",
@@ -158,9 +158,9 @@ I18N.add("en", {
   "picks.paste": "Paste a YouTube link",
   "picks.h.creators": "Creator picks",
   "picks.h.mine": "Your videos",
-  "picks.count": "{n} products",
+  "picks.count": "Products: {n}",
   "picks.bad": "That YouTube link didn't open. Check the link and try again.",
-  "picks.none": "No products found from this video yet. Search and add the ones you saw.",
+  "picks.none": "No products found in this video yet. Search and add the ones you saw.",
   "clip.watch": "Watch on YouTube",
   "clip.saveall": "Save all",
   "title.list": "My list",
@@ -169,7 +169,7 @@ I18N.add("en", {
   "list.add": "Save to my list",
   "list.remove": "Remove from my list",
   "list.saved": "Saved to my list",
-  "pn.pad": "The box includes 70 pads and 10 extra pads.",
+  "pn.pad": "The box contains 70 pads and 10 extra pads.",
   // 상품 이름·용량·매장 이름. 브랜드와 상품의 고유 이름(Dokdo, DIVE-IN 등)은 포장에 적힌 대로 둔다
   "p.A000001005354.brand": "Round Lab",
   "p.A000001005354.name": "1025 Dokdo Toner",
