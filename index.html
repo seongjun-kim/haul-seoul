@@ -198,6 +198,20 @@
   details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
   .inci{font-size:14px;line-height:1.55;color:var(--sub);padding-bottom:16px;direction:ltr;text-align:left}
   /* 하단 버튼은 내용 길이와 상관없이 늘 화면 아래에 붙는다(알림은 그 위에 뜬다) */
+  /* 상품 화면: 둥근 카드 대신 화면 폭 전체의 흰 구간, 구간 사이는 8px 회색 띠. 글이 놓이는 폭이 넓어져 긴 이름·매장 줄이 덜 꺾인다(홈과 목록은 카드 그대로) */
+  :is(#s-prod,#s-code:has(>.card>.phead)){margin:-6px -16px 0}
+  :is(#s-prod,#s-code:has(>.card>.phead))>.card,:is(#s-prod,#s-code:has(>.card>.phead))>.blk{margin-top:8px;border-radius:0;background:var(--card)}
+  :is(#s-prod,#s-code:has(>.card>.phead))>:first-child{margin-top:0}
+  :is(#s-prod,#s-code:has(>.card>.phead))>.blk{padding:4px 0}
+  :is(#s-prod,#s-code:has(>.card>.phead))>:not(.card,.blk,.cta){margin-inline:20px}
+  :is(#s-prod,#s-code:has(>.card>.phead))>.blk>*{margin-top:0}
+  :is(#s-prod,#s-code:has(>.card>.phead))>.blk>.card{margin:0 20px;padding-inline:0;border-radius:0;background:none}
+  :is(#s-prod,#s-code:has(>.card>.phead))>.blk>.card+.card{border-top:1px solid var(--line)}
+  :is(#s-prod,#s-code:has(>.card>.phead))>.blk>.kr{margin:16px 20px 4px;border-radius:16px;background:var(--soft)}
+  :is(#s-prod,#s-code:has(>.card>.phead))>.blk>.hs{margin:12px 0 4px}
+  :is(#s-prod,#s-code:has(>.card>.phead)) .flags{padding-inline:20px}
+  :is(#s-prod,#s-code:has(>.card>.phead)) .flags span{background:var(--soft)}
+  :is(#s-prod,#s-code:has(>.card>.phead))>.blk>.ask{width:auto;margin:8px 20px 16px;border-radius:16px;background:var(--soft)}
   .screen:has(>.cta){padding-bottom:72px}
   .cta{position:fixed;left:0;right:0;bottom:0;z-index:2;max-width:480px;margin:0 auto;padding:14px 16px calc(var(--safe-b) + 14px);background:linear-gradient(to top,var(--bg) 74%,rgba(242,244,246,0));display:flex;gap:8px}
   .cta button,.cta a{flex:1;min-height:56px;padding:6px 12px;border-radius:16px;font-weight:700;display:grid;place-items:center;text-align:center;text-decoration:none;color:inherit;line-height:1.25}
