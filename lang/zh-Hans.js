@@ -109,7 +109,10 @@ I18N.add("zh-Hans", {
   "sv.fail": "提交失败，请重试。",
 
   // 스캔 · 등록되지 않은 상품 · 올리브영 링크 · 픽업과 배송
-  "scan.blocked": "无法使用摄像头。请在浏览器中允许使用摄像头，或输入条码号。",
+  "scan.blocked": "请在浏览器中允许使用摄像头，或输入条码号。",
+  "scan.off": "摄像头未开启",
+  "scan.look": "正在查询…",
+  "scan.slow": "扫不出来？请输入条码下方的数字。",
   "scan.allow": "开启摄像头",
   "scan.type": "条码号",
   "code.none": "暂无此商品的信息",
@@ -138,6 +141,7 @@ I18N.add("zh-Hans", {
   "ord.how.pickup": "请在收银台出示此预约码和护照。取货时付款。",
   "ord.how.delivery": "请在本门店收银台出示此预约码并付款。今天会送到您的住处。",
   "ord.mine": "我的预约码 {code}",
+  "ord.cancel": "取消预约",
   "done": "完成",
   "picks.card": "YouTube 视频里的好物",
   "title.picks": "视频好物",

@@ -109,7 +109,10 @@ I18N.add("pt", {
   "sv.fail": "Não foi possível enviar. Tente de novo.",
 
   // 스캔 · 등록되지 않은 상품 · 올리브영 링크 · 픽업과 배송
-  "scan.blocked": "A câmera não está disponível. Permita o acesso à câmera no navegador ou digite o número do código de barras.",
+  "scan.blocked": "Permita o acesso à câmera no navegador ou digite o número do código de barras.",
+  "scan.off": "A câmera está desligada",
+  "scan.look": "Procurando…",
+  "scan.slow": "Não leu? Digite o número abaixo do código de barras.",
   "scan.allow": "Ativar câmera",
   "scan.type": "Número do código de barras",
   "code.none": "Ainda não temos informações sobre este produto",
@@ -138,6 +141,7 @@ I18N.add("pt", {
   "ord.how.pickup": "Mostre este código e seu passaporte no caixa. Você paga na retirada.",
   "ord.how.delivery": "Mostre este código no caixa desta loja e pague ali mesmo. O pedido é entregue hoje na sua hospedagem.",
   "ord.mine": "Seu código {code}",
+  "ord.cancel": "Cancelar este pedido",
   "done": "Concluir",
   "picks.card": "Produtos de vídeos do YouTube",
   "title.picks": "Vistos em vídeos",

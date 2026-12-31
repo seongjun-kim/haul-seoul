@@ -109,7 +109,10 @@ I18N.add("vi", {
   "sv.fail": "Gửi không thành công. Vui lòng thử lại.",
 
   // 스캔 · 등록되지 않은 상품 · 올리브영 링크 · 픽업과 배송
-  "scan.blocked": "Không dùng được camera. Hãy cho phép trình duyệt dùng camera hoặc nhập số mã vạch.",
+  "scan.blocked": "Hãy cho phép trình duyệt dùng camera hoặc nhập số mã vạch.",
+  "scan.off": "Camera đang tắt",
+  "scan.look": "Đang tìm…",
+  "scan.slow": "Không quét được? Hãy nhập dãy số dưới mã vạch.",
   "scan.allow": "Bật camera",
   "scan.type": "Số mã vạch",
   "code.none": "Chưa có thông tin về sản phẩm này",
@@ -138,6 +141,7 @@ I18N.add("vi", {
   "ord.how.pickup": "Hãy xuất trình mã này và hộ chiếu tại quầy thanh toán. Bạn thanh toán khi nhận hàng.",
   "ord.how.delivery": "Hãy xuất trình mã này tại quầy thanh toán của cửa hàng này và thanh toán tại đó. Hàng sẽ được giao đến chỗ ở của bạn trong hôm nay.",
   "ord.mine": "Mã của bạn {code}",
+  "ord.cancel": "Hủy yêu cầu này",
   "done": "Xong",
   "picks.card": "Sản phẩm trong video YouTube",
   "title.picks": "Gợi ý từ video",

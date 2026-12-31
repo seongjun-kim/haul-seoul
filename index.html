@@ -31,7 +31,10 @@
   button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
   h2,h3,p{margin:0}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-  @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+  /* 움직임은 스프링 하나로 통일한다. --spring 은 넘치지 않고 자리 잡는 곡선(화면 전환·시트·커지는 그림), --pop 은 한 번 넘쳤다 돌아오는 곡선으로 바코드를 읽은 순간 한 곳에만 쓴다 */
+  :root{--spring:cubic-bezier(.2,.8,.2,1);--pop:cubic-bezier(.3,1.5,.5,1)}
+  @supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,0.046,0.15,0.273,0.397,0.511,0.611,0.695,0.764,0.82,0.864,0.9,0.927,0.948,0.965,0.978,0.987,0.994,1);--pop:linear(0,0.079,0.273,0.517,0.76,0.966,1.115,1.202,1.233,1.22,1.178,1.121,1.064,1.014,0.977,0.955,0.946,0.948,0.957,0.97,0.983,0.995,1)}}
   .app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
   /* 머리줄: 높이는 늘 56. 제목은 두 줄까지, 톱니는 홈에만, 내용이 밑으로 지나가면 아래에 실선이 생긴다 */
   header{position:sticky;top:0;z-index:5;background:var(--bg);padding:var(--safe-t) 16px 0;display:flex;align-items:center;gap:4px;height:calc(var(--safe-t) + 56px)}
@@ -127,7 +130,14 @@
   .cam .frame{position:absolute;inset:31% 10%;border:3px solid #fff;border-radius:20px;transition:border-color .15s,box-shadow .15s;
     -webkit-mask:linear-gradient(#000 0 0) 0 0/34px 34px no-repeat,linear-gradient(#000 0 0) 100% 0/34px 34px no-repeat,linear-gradient(#000 0 0) 0 100%/34px 34px no-repeat,linear-gradient(#000 0 0) 100% 100%/34px 34px no-repeat;
     mask:linear-gradient(#000 0 0) 0 0/34px 34px no-repeat,linear-gradient(#000 0 0) 100% 0/34px 34px no-repeat,linear-gradient(#000 0 0) 0 100%/34px 34px no-repeat,linear-gradient(#000 0 0) 100% 100%/34px 34px no-repeat}
-  #cam.live .msg{display:none}
+  #cam.live .msg,#cam.live .mt{display:none}
+  .cam .mt{position:relative;margin-bottom:-8px;color:#fff;font-size:18px;font-weight:700;line-height:1.3}
+  #cam.lock .frame{animation:pop .55s var(--pop) both}
+  @keyframes pop{from{transform:scale(1.14)}}
+  .search.nudge{box-shadow:inset 0 0 0 2px var(--fg)}
+  .search.busy .go svg{display:none}
+  .search.busy .go::after{content:"";width:20px;height:20px;border-radius:50%;border:2.5px solid var(--press);border-top-color:var(--brand);animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
   #cam:not(.live) .frame,#cam:not(.live) .hint{display:none}
   #cam.lock .frame{border-color:#1fd67a;-webkit-mask:none;mask:none;box-shadow:0 0 0 4px rgba(31,214,122,.28),0 0 0 100vmax rgba(0,0,0,.34)}
   /* 빈 상태: 남은 높이의 가운데에 둔다 */
@@ -264,7 +274,7 @@
   /* 하단 시트: 닫힐 때도 아래로 내려간 뒤에 사라진다. 손잡이를 잡고 끌어내려 닫을 수 있다 */
   .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
   .scrim.on{opacity:1;pointer-events:auto}
-  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:480px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;padding:12px 0 0;display:flex;flex-direction:column;overflow:hidden;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;bottom:var(--kb,0px);max-height:min(88dvh,calc(var(--vvh,100dvh) - 16px));visibility:hidden}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:480px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;padding:12px 0 0;display:flex;flex-direction:column;overflow:hidden;transform:translateY(105%);transition:transform .4s var(--spring),visibility 0s .4s;bottom:var(--kb,0px);max-height:min(88dvh,calc(var(--vvh,100dvh) - 16px));visibility:hidden}
   /* 내용(.sbody)만 스크롤하고 버튼 줄(.sfoot)은 늘 시트 아래에 온전히 보인다. 자판이 올라오면 시트가 그 위로 올라간다(--kb, --vvh) */
   .sbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 8px}
   .sbody:last-child{padding-bottom:calc(var(--safe-b) + 20px)}
@@ -280,7 +290,7 @@
   .opts button{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start;font-size:17px;font-weight:500}
   .opts button.on{color:var(--brand-ink);font-weight:700}
   .opts button.on::after{content:"";flex:none;width:22px;height:22px;background:center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c81e60' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
-  .sheet.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
+  .sheet.on{transform:none;visibility:visible;transition:transform .4s var(--spring),visibility 0s}
   .sheet::before{content:"";display:block;width:40px;height:5px;flex:none;margin:0 auto 20px;border-radius:3px;background:var(--handle)}
   .sheet h2{font-size:20px;font-weight:700;margin:0 0 12px;line-height:1.45;text-wrap:balance}
   .sheet .note{padding:0;font-size:15px;color:var(--sub);margin-top:0}
@@ -288,6 +298,15 @@
   .btn:disabled{opacity:.38}
   .lnk{display:block;width:100%;min-height:48px;margin-top:4px;color:var(--mute);font-size:15px}
   .q{margin:22px 0 10px;font-weight:700}
+  .svnav{position:relative;height:20px;margin-bottom:10px;display:flex;align-items:center;justify-content:center}
+  .svnav .back{position:absolute;inset-inline-start:8px;top:-12px;width:44px;height:44px;display:grid;place-items:center;color:var(--fg)}
+  [dir=rtl] .svnav .back svg{transform:scaleX(-1)}
+  .svdots{display:flex;gap:6px}
+  .svdots i{width:6px;height:6px;border-radius:50%;background:var(--press);transition:background .2s}
+  .svdots i.on{background:var(--fg)}
+  #shSv .sbody:has(+.sfoot[hidden]){padding-bottom:calc(var(--safe-b) + 28px)}
+  #shSv h2{margin-bottom:18px}
+  #shSv textarea{margin-top:14px}
   .seg{display:grid;gap:8px}
   .seg.c2{grid-template-columns:1fr 1fr}.seg.c3{grid-template-columns:1fr 1fr 1fr}
   .seg button{min-height:52px;padding:6px 8px;border-radius:14px;background:var(--soft);font-weight:600;line-height:1.25}
@@ -384,10 +403,13 @@
   /* 화면 전환: 사람이 눌러 넘어갈 때 새 화면이 진행 방향에서 24px 밀려 들어온다(뒤로는 반대, 오른쪽에서 왼쪽으로 쓰는 언어는 좌우 반대).
      옛 화면은 바로 치우고 투명도는 건드리지 않는다. 머리줄은 움직이지 않는다 */
   html[data-nav] main{view-transition-name:screen}
-  ::view-transition-group(*){animation:none}
+  ::view-transition-group(root),::view-transition-group(screen){animation:none}
+  /* 누른 그림(스캔 버튼, 상품 그림, 영상 그림)이 그대로 커져 다음 화면의 그림이 된다. 되돌아올 때는 거꾸로 줄어든다 */
+  ::view-transition-group(hero){animation-duration:.45s;animation-timing-function:var(--spring)}
+  ::view-transition-new(hero){height:100%;object-fit:cover}
   ::view-transition-old(*){display:none}
   ::view-transition-new(*){animation:none;mix-blend-mode:normal}
-  ::view-transition-new(screen){animation:vt-fwd .22s cubic-bezier(.2,.8,.2,1) both}
+  ::view-transition-new(screen){animation:vt-fwd .45s var(--spring) both}
   html[data-nav=back]::view-transition-new(screen),html[dir=rtl]::view-transition-new(screen){animation-name:vt-back}
   html[dir=rtl][data-nav=back]::view-transition-new(screen){animation-name:vt-fwd}
   @keyframes vt-fwd{from{transform:translateX(24px)}}
@@ -398,14 +420,14 @@
 <div class="app">
   <header>
     <button class="back" id="back" data-ta="a.back" hidden>
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
     <h1 id="title"></h1>
     <button class="langbtn" id="langBtn" data-ta="set.lang">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.500 3.9 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9s1.300-6.500 3.900-9z"/></svg><span id="langCode"></span>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.500 3.9 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9s1.300-6.500 3.900-9z"/></svg><span id="langCode"></span>
     </button>
     <button class="gear" id="gear" data-ta="a.settings">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
     </button>
   </header>
 
@@ -436,11 +458,11 @@
 
     <!-- SCAN -->
     <section class="screen" id="s-scan">
-      <div class="cam" id="cam"><video id="camV" playsinline muted></video><div class="msg" id="camMsg"></div><button class="btn" id="camAllow" data-t="scan.allow" hidden></button><div class="frame"></div><div class="hint" id="camHint"></div></div>
+      <div class="cam" id="cam"><video id="camV" playsinline muted></video><b class="mt" id="camT" data-t="scan.off" hidden></b><div class="msg" id="camMsg"></div><button class="btn" id="camAllow" data-t="scan.allow" hidden></button><div class="frame"></div><div class="hint" id="camHint"></div></div>
       <form class="search" id="eanForm">
         <svg aria-hidden="true" width="20" height="18" viewBox="0 0 24 20" fill="currentColor"><path d="M1 1h2v18H1zM5 1h1v18H5zM8 1h3v18H8zM13 1h1v18h-1zM16 1h2v18h-2zM20 1h1v18h-1zM22 1h1v18h-1z"/></svg>
         <input id="ean" inputmode="numeric" pattern="[0-9]*" maxlength="14" autocomplete="off" enterkeyhint="go" data-tp="scan.type">
-        <button class="go" id="eanGo" data-ta="cty.go" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="go" id="eanGo" data-ta="cty.go" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
     </section>
 
@@ -478,18 +500,19 @@
 </div>
 <!-- 구매 후 설문 -->
 <div class="sheet" id="shSv" role="dialog" aria-modal="true">
-  <div class="sbody"><h2 data-t="sv.title"></h2>
-  <div class="q" data-t="sv.bought"></div>
-  <div class="seg c2" id="svBought"><button data-v="yes" data-t="yes"></button><button data-v="no" data-t="no"></button></div>
-  <div class="q" data-t="sv.helped"></div>
-  <div class="seg c3" id="svHelped"><button data-v="lot" data-t="sv.h.lot"></button><button data-v="little" data-t="sv.h.little"></button><button data-v="no" data-t="sv.h.no"></button></div>
-  <div class="q" data-t="sv.what"></div>
+  <div class="svnav"><button class="back" id="svBack" data-ta="a.back" hidden><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><i class="svdots" id="svDots" aria-hidden="true"><i></i><i></i><i></i></i></div>
+  <div class="sbody">
+  <div id="sv1"><h2 data-t="sv.bought"></h2>
+  <div class="seg c2" id="svBought"><button data-v="yes" data-t="yes"></button><button data-v="no" data-t="no"></button></div></div>
+  <div id="sv2" hidden><h2 data-t="sv.helped"></h2>
+  <div class="seg c3" id="svHelped"><button data-v="lot" data-t="sv.h.lot"></button><button data-v="little" data-t="sv.h.little"></button><button data-v="no" data-t="sv.h.no"></button></div></div>
+  <div id="sv3" hidden><h2 id="svQ3" data-t="sv.what"></h2>
   <div class="chk" id="svWhat">
     <button data-v="promo" data-t="sv.w.promo"></button><button data-v="find" data-t="sv.w.find"></button><button data-v="stock" data-t="sv.w.stock"></button>
     <button data-v="staff" data-t="sv.w.staff"></button><button data-v="info" data-t="sv.w.info"></button>
   </div>
-  <textarea id="svText" data-tp="sv.comment" maxlength="500"></textarea></div>
-  <div class="sfoot"><button class="btn" id="svSend" data-t="sv.send" disabled></button></div>
+  <textarea id="svText" data-tp="sv.comment" maxlength="500"></textarea></div></div>
+  <div class="sfoot" id="svFoot" hidden><button class="btn" id="svSend" data-t="sv.send"></button></div>
 </div>
 <!-- 매장 픽업 · 숙소 배송 -->
 <div class="sheet" id="shOrd" role="dialog" aria-modal="true">
@@ -506,7 +529,7 @@
     <div class="codebox"><b id="ordCode"></b><small id="ordWho"></small></div>
     <p class="note" id="ordHowTo" style="margin-top:14px"></p>
     <div class="kocard" id="ordKo" lang="ko" dir="ltr"></div></div>
-    <div class="sfoot"><button class="btn" id="ordClose" data-t="done"></button></div>
+    <div class="sfoot"><button class="btn" id="ordClose" data-t="done"></button><button class="lnk" id="ordCancel" data-t="ord.cancel"></button></div>
   </div>
 </div>
 <!-- 올리브영 페이지를 브라우저 번역으로 보기: 번역을 스스로 권하지 않는 브라우저에서 처음 한 번만 -->
@@ -528,8 +551,8 @@
 <div class="toast" id="toast"></div>
 
 <script>window.I18N = { packs: {}, add(l, o) { this.packs[l] = o; } };</script>
-<script src="lang/en.js?v=6"></script>
-<script src="data.js?v=6"></script>
+<script src="lang/en.js?v=7"></script>
+<script src="data.js?v=7"></script>
 <script src="clips.js?v=3"></script>
 <script src="config.js"></script>
 <script src="track.js"></script>
@@ -627,7 +650,7 @@ const pHit = (p, v) => (p.brand+" "+p.name+" "+pB(p)+" "+pN(p)).toLowerCase().in
 function loadLang(l){
   return new Promise(res=>{
     if(I18N.packs[l]) return res();
-    const s = document.createElement("script"); s.src = "lang/"+l+".js?v=6"; s.onload = s.onerror = ()=>res(); document.head.appendChild(s);
+    const s = document.createElement("script"); s.src = "lang/"+l+".js?v=7"; s.onload = s.onerror = ()=>res(); document.head.appendChild(s);
   });
 }
 function applyStatic(){
@@ -675,8 +698,13 @@ const H = { cur:null, pop:false, skip:false,
 try{ history.replaceState(null, ""); }catch{}
 const topId = () => state.stack[state.stack.length-1];
 // 사람이 눌러서 넘어가는 전환만 움직인다(NAV.user). 누름·제출은 그 일이 끝날 때까지, 뒤로 가기와 스캔 성공은 그 자리에서 켠다
-const NAV = { user:false, back:false, seq:0 };
-for(const ev of ["click","submit"]) addEventListener(ev, e=>{ if(e.isTrusted){ NAV.user = true; setTimeout(()=>{ NAV.user = false; }, 0); } }, true);
+const NAV = { user:false, back:false, seq:0, cur:"home" };
+for(const ev of ["click","submit"]) addEventListener(ev, e=>{ if(e.isTrusted){ NAV.user = true; NAV.src = e.target.closest?.(".scanbtn,.pmain,.vcard,.vrow") || null; setTimeout(()=>{ NAV.user = false; NAV.src = null; }, 0); } }, true);
+// 커지는 그림: 누른 줄의 그림 → 다음 화면의 그림. 화면에 보이는 것끼리만 잇는다
+const HERO_TO = { scan:()=>$("#cam"), prod:()=>$("#s-prod .phead img"), clip:()=>$("#s-clip .vhead") };
+const heroPic = el => !el ? null : el.matches(".scanbtn") ? el : el.querySelector("img.thumb, .th");
+const inView = el => { if(!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 56 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+const SC = {};   // 화면마다 보던 자리. 뒤로 가면 그 자리로 돌아온다
 const go = (id, arg) => { NAV.user = true; route(id, arg); NAV.user = false; };
 function backScreen(){ state.stack.pop(); const prev = state.stack.pop() || "home"; NAV.back = true; route(prev); NAV.back = false; }
 addEventListener("popstate", e=>{
@@ -693,7 +721,8 @@ addEventListener("popstate", e=>{
 // 기록·쌓임은 그 자리에서 바꾸고, 보이는 것(화면 교체·제목·스크롤)만 apply 로 묶는다.
 // 사람이 눌러 넘어갈 때는 apply 를 View Transitions 로 감싸 새 화면이 진행 방향에서 밀려 들어오게 한다. 지원하지 않는 브라우저, 움직임 줄이기 설정, 코드로 부른 전환은 바로 바뀐다.
 function show(id, title, back=true){
-  const from = topId();
+  const from = topId(), leaving = NAV.cur, isBack = NAV.back || H.pop, src = NAV.src;
+  if(leaving!==id) SC[leaving] = scrollY;
   if(title.key){ state.titleKey = title.key; } else { state.titleKey = null; state.titleText = title.text; }
   if(id!=="scan") stopScan();
   if(from!==id){ state.stack.push(id); if(id==="home"){ if(!H.pop) H.unwind(); } else H.push("screen"); if(id==="prod") LS.set("hs_seen", String((+LS.get("hs_seen") || 0) + 1)); TRACK.event("screen", id, { pid: id==="prod" ? state.prod.p.id : id==="code" ? state.code.code : id==="staff" ? (state.staff.p?.id || state.staff.code) : id==="clip" ? state.clip.id : "" }); }
@@ -701,18 +730,27 @@ function show(id, title, back=true){
   const seq = ++NAV.seq, root = document.documentElement;
   const apply = ()=>{
     if(seq!==NAV.seq) return;   // 그 사이 다른 화면으로 넘어갔다
+    NAV.cur = id;
     document.querySelectorAll(".screen").forEach(el=>el.classList.toggle("on", el.id==="s-"+id));
     setTitle();
     $("#back").hidden = !back; $("#gear").hidden = id!=="home";
-    window.scrollTo(0,0); $("header").classList.remove("sc");
+    window.scrollTo(0, isBack ? (SC[id] || 0) : 0); $("header").classList.toggle("sc", scrollY > 4);
     document.querySelectorAll("#s-"+id+" .hs").forEach(b=>b._upd?.());
   };
-  const move = NAV.user && from!==id && document.startViewTransition && document.visibilityState==="visible" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(!move) return apply();
+  const move = NAV.user && leaving!==id && document.startViewTransition && document.visibilityState==="visible" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!move){ NAV.unname?.(); try{ NAV.vt?.skipTransition(); }catch{} delete root.dataset.nav; return apply(); }   // 움직이던 전환이 있으면 그 자리에서 끝낸다
   root.dataset.nav = NAV.back || H.pop || id==="home" ? "back" : "fwd";
-  let vt; try{ vt = document.startViewTransition(apply); }catch{ delete root.dataset.nav; return apply(); }
-  vt.ready.catch(()=>{});
-  vt.finished.catch(()=>{}).then(()=>{ if(seq===NAV.seq) delete root.dataset.nav; });
+  const named = [], name = el => { el.style.viewTransitionName = "hero"; named.push(el); }, unname = ()=>{ for(const el of named.splice(0)) el.style.viewTransitionName = ""; };
+  NAV.unname?.(); NAV.unname = unname;   // 앞선 전환이 아직 움직이는 중이면 그 이름표부터 뗀다
+  let hSrc = null, hDst = null;
+  if(isBack){
+    hSrc = HERO_TO[leaving]?.(); const key = leaving==="prod" ? state.prod?.p?.id : leaving==="clip" ? state.clip?.id : null;
+    hDst = ()=> leaving==="scan" ? (id==="home" ? $("#goScan") : null) : key ? heroPic([...document.querySelectorAll("#s-"+id+" [data-id]")].find(e=>e.dataset.id===key)) : null;
+  }else if(HERO_TO[id] && src?.isConnected){ hSrc = heroPic(src); hDst = HERO_TO[id]; }
+  if(inView(hSrc)) name(hSrc); else hSrc = null;
+  let vt; try{ vt = document.startViewTransition(()=>{ apply(); if(!hSrc) return; unname(); const d = seq===NAV.seq ? hDst() : null; if(inView(d)) name(d); }); }catch{ unname(); delete root.dataset.nav; return apply(); }
+  NAV.vt = vt; vt.ready.catch(()=>{});
+  vt.finished.catch(()=>{}).then(()=>{ unname(); if(NAV.vt===vt) NAV.vt = null; if(seq===NAV.seq) delete root.dataset.nav; });
 }
 addEventListener("scroll", ()=>$("header").classList.toggle("sc", scrollY > 4), { passive:true });
 // 직원에게 보여 주는 동안에는 화면이 꺼지지 않게 한다
@@ -809,7 +847,8 @@ function hintScroll(box){
   box._upd = upd;   // 화면이 보인 뒤에 다시 잰다(show)
   el.addEventListener("scroll", upd, { passive:true }); upd(); requestAnimationFrame(upd);
 }
-function openSheet(id){ if(!$("#scrim").classList.contains("on")) H.push("sheet"); $("#scrim").classList.add("on"); $(id).classList.add("on"); $(".app").inert = true; }
+let sheetAt = 0;
+function openSheet(id){ if(!$("#scrim").classList.contains("on")){ H.push("sheet"); sheetAt = performance.now(); } $("#scrim").classList.add("on"); $(id).classList.add("on"); $(".app").inert = true; }
 function closeSheet(){ $("#scrim").classList.remove("on"); document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("on")); $(".app").inert = false; }
 // 자판이 올라오면 보이는 영역이 줄어든다. 시트를 자판 위로 올리고 높이를 그 안에 맞춘다
 if(window.visualViewport){
@@ -818,7 +857,8 @@ if(window.visualViewport){
 }
 document.addEventListener("focusin", e=>{ if(e.target.closest?.(".sbody")) setTimeout(()=>e.target.scrollIntoView({ block:"nearest" }), 350); });
 addEventListener("keydown", e=>{ if(e.key==="Escape" && $("#scrim").classList.contains("on")) $("#scrim").click(); });
-$("#scrim").onclick = ()=>{ if($("#shCty").classList.contains("on")) LS.set("hs_cc_skip","1"); closeSheet(); };
+$("#scrim").onclick = e=>{ if(e && performance.now() - sheetAt < 350) return;   // 여는 버튼을 연달아 눌렀을 때 두 번째 누름이 바깥 누름이 되어 바로 닫히지 않게
+  if($("#shCty").classList.contains("on")) LS.set("hs_cc_skip","1"); closeSheet(); };
 // 시트는 아래로 끌어내려 닫을 수 있다. 내용이 맨 위에 있을 때만 끌리고, 80px 넘게 내리거나 빠르게 쓸어내리면 바깥을 누른 것과 같은 길로 닫힌다
 document.querySelectorAll(".sheet").forEach(sh=>{
   let y0 = 0, dy = 0, t0 = 0, on = false;
@@ -845,15 +885,30 @@ $("#ctyGo").onclick = ()=>{ setCountry($("#cty1").value); closeSheet(); };
 $("#ctySkip").onclick = ()=>{ LS.set("hs_cc_skip","1"); closeSheet(); };
 
 // ── 구매 후 설문 ──
-const sv = { bought:"", helped:"", what:new Set() };
+const sv = { bought:"", helped:"", what:new Set(), step:1, tm:0 };
 function refreshSurveyCard(){
   const due = TRACK.enabled && !LS.get("hs_sv_done") && ((LS.get("hs_first") && LS.get("hs_first") !== new Date().toDateString()) || (+LS.get("hs_seen") || 0) >= 2);
   $("#svCard").hidden = !due;
 }
-function openSurvey(){ openSheet("#shSv"); TRACK.event("act","survey_open"); }
+// 한 화면에 한 질문: 고르면 바로 다음 질문으로 넘어가고, 마지막 화면에서만 보내기 버튼이 나온다. 도움이 안 됐다고 답하면 "무엇이 도움이 됐나요" 대신 고칠 점만 묻는다
+function svStep(n){
+  sv.step = n; clearTimeout(sv.tm);
+  for(const i of [1,2,3]) $("#sv"+i).hidden = i!==n;
+  $("#svBack").hidden = n===1; $("#svFoot").hidden = n!==3;
+  [...$("#svDots").children].forEach((d,i)=>d.classList.toggle("on", i < n));
+  if(n===3){
+    const no = sv.helped==="no", q = $("#svQ3"), tx = $("#svText");
+    $("#svWhat").hidden = no; q.dataset.t = no ? "sv.comment" : "sv.what"; q.textContent = t(q.dataset.t);
+    if(no){ delete tx.dataset.tp; tx.placeholder = ""; sv.what.clear(); $("#svWhat").querySelectorAll(".on").forEach(b=>b.classList.remove("on")); } else { tx.dataset.tp = "sv.comment"; tx.placeholder = t("sv.comment"); }
+    $("#svSend").disabled = !(sv.bought && sv.helped);
+  }
+  $("#shSv .sbody").scrollTop = 0;
+}
+$("#svBack").onclick = ()=>svStep(Math.max(1, sv.step - 1));
+function openSurvey(){ svStep(sv.bought ? (sv.helped ? 3 : 2) : 1); openSheet("#shSv"); TRACK.event("act","survey_open"); }
 $("#svCard").onclick = openSurvey; $("#setSv").onclick = openSurvey;
-function seg(id, key){ $(id).onclick = e=>{ const b=e.target.closest("button"); if(!b) return; sv[key]=b.dataset.v; $(id).querySelectorAll("button").forEach(x=>x.classList.toggle("on", x===b)); $("#svSend").disabled = !(sv.bought && sv.helped); }; }
-seg("#svBought","bought"); seg("#svHelped","helped");
+function seg(id, key, next){ $(id).onclick = e=>{ const b=e.target.closest("button"); if(!b) return; sv[key]=b.dataset.v; $(id).querySelectorAll("button").forEach(x=>x.classList.toggle("on", x===b)); clearTimeout(sv.tm); sv.tm = setTimeout(()=>svStep(next), 240); }; }
+seg("#svBought","bought",2); seg("#svHelped","helped",3);
 $("#svWhat").onclick = e=>{ const b=e.target.closest("button"); if(!b) return; b.classList.toggle("on"); b.classList.contains("on") ? sv.what.add(b.dataset.v) : sv.what.delete(b.dataset.v); };
 $("#svSend").onclick = async ()=>{
   $("#svSend").disabled = true;
@@ -867,11 +922,11 @@ const byId = id => D.products.find(x=>x.id===id);
 const byCode = c => D.products.find(p=>p.barcode===c || p.codes?.includes(c));
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const wait = ms => new Promise(r=>setTimeout(r, ms));
-const scan = { on:false, stream:null, det:null, zx:null, cv:null, rot:false };
+const scan = { on:false, stream:null, det:null, zx:null, cv:null, rot:false, job:0, slow:0, ac:null };
 async function startScan(){
   const cam = $("#cam"), v = $("#camV");
   cam.classList.remove("lock"); $("#camHint").textContent = t("scan.hint");
-  $("#ean").value = ""; $("#eanGo").hidden = true;
+  $("#ean").value = ""; $("#eanGo").hidden = true; $("#eanForm").classList.remove("nudge","busy");
   if(scan.on) return;
   scan.on = true;
   try{
@@ -879,12 +934,14 @@ async function startScan(){
     scan.stream = await navigator.mediaDevices.getUserMedia({ audio:false, video:{ facingMode:{ ideal:"environment" }, width:{ ideal:1280 }, height:{ ideal:720 } } });
   }catch{
     scan.on = false; cam.classList.remove("live");
-    $("#camMsg").textContent = t("scan.blocked"); $("#camAllow").hidden = false;
+    $("#camMsg").textContent = t("scan.blocked"); $("#camAllow").hidden = $("#camT").hidden = false;
     TRACK.event("act","scan_nocam");
     return;
   }
   if(!scan.on){ stopScan(); return; }   // 권한을 묻는 동안 화면을 떠났다
-  $("#camAllow").hidden = true; cam.classList.add("live");
+  $("#camAllow").hidden = $("#camT").hidden = true; cam.classList.add("live");
+  // 9초가 지나도 못 읽으면 숫자로 넣는 길을 알려 준다
+  clearTimeout(scan.slow); scan.slow = setTimeout(()=>{ if(scan.on && topId()==="scan"){ $("#camHint").textContent = t("scan.slow"); $("#eanForm").classList.add("nudge"); } }, 9000);
   v.srcObject = scan.stream; try{ await v.play(); }catch{}
   if(!scan.det && !scan.zx){
     // 브라우저 내장 인식기를 먼저 쓰고, 없으면(아이폰 사파리 등) 해독 라이브러리를 불러온다
@@ -901,7 +958,7 @@ async function startScan(){
   tick();
 }
 function stopScan(){
-  scan.on = false;
+  scan.on = false; scan.job++; clearTimeout(scan.slow); try{ scan.ac?.abort(); }catch{} scan.ac = null;
   if(scan.stream){ scan.stream.getTracks().forEach(x=>x.stop()); scan.stream = null; }
   const v = $("#camV"); if(v.srcObject) v.srcObject = null;
   $("#cam").classList.remove("live");
@@ -946,30 +1003,36 @@ async function tick(){
 }
 const OPEN_DB = "https://world.openbeautyfacts.org/api/v2/product/";
 async function onCode(code, fromCam){
-  scan.on = false;
+  // 결과를 기다리는 사이 화면을 떠났거나(뒤로 가기) 다른 번호를 다시 넣었으면 늦게 온 결과는 버린다
+  const job = ++scan.job, gone = ()=>job!==scan.job || topId()!=="scan";
+  scan.on = false; clearTimeout(scan.slow); $("#eanForm").classList.remove("nudge");
   if(fromCam){ $("#camV").pause(); $("#cam").classList.add("lock"); $("#camHint").textContent = t("scan.found"); try{ navigator.vibrate?.(40); }catch{} }
   const p = byCode(code);
   if(p){
     TRACK.event("act","scan_hit",{ pid:p.id });
     if(fromCam) await wait(650);
+    if(gone()) return;
     // 이 매장 재고가 0이면 빈 매대의 가격표를 찍은 것으로 보고 위치·옆 매장 재고를 먼저 보여 준다
     return go("prod", { p, ctx:(p.stock[here]??0)===0 ? "find" : "hand" });
   }
   // 등록되지 않은 상품: 공개 화장품 데이터베이스(Open Beauty Facts)에서 기본 정보를 찾는다
   let o = null;
+  $("#camHint").textContent = t("scan.look"); $("#eanForm").classList.add("busy");
   try{
-    const ac = new AbortController(); const tm = setTimeout(()=>ac.abort(), 6000);
+    const ac = scan.ac = new AbortController(); const tm = setTimeout(()=>ac.abort(), 6000);
     const r = await fetch(OPEN_DB + code + ".json?fields=code,product_name,product_name_en,brands,quantity,image_front_small_url,ingredients_text,ingredients_text_en", { signal: ac.signal });
     clearTimeout(tm);
     const j = await r.json();
     if(j.status===1 && j.product && (j.product.product_name_en || j.product.product_name)) o = j.product;
   }catch{}
+  if(gone()) return;
+  $("#eanForm").classList.remove("busy");
   TRACK.event("act", o ? "scan_open" : "scan_miss", { pid:code });
   go("code", { code, o });
 }
 $("#camAllow").onclick = ()=>startScan();
 $("#ean").oninput = e=>{ e.target.value = e.target.value.replace(/\D/g,""); $("#eanGo").hidden = e.target.value.length < 8; };
-$("#eanForm").onsubmit = e=>{ e.preventDefault(); const v = $("#ean").value; if(v.length >= 8){ $("#ean").blur(); onCode(v, false); } };
+$("#eanForm").onsubmit = e=>{ e.preventDefault(); const v = $("#ean").value; if(v.length >= 8 && !$("#eanForm").classList.contains("busy")){ $("#ean").blur(); onCode(v, false); } };
 
 // 등록되지 않은 바코드
 function renderCode(arg){
@@ -1208,6 +1271,7 @@ $("#ordGo").onclick = ()=>{
   showOrderDone(); refreshOrdCard();
 };
 $("#ordClose").onclick = closeSheet;
+$("#ordCancel").onclick = ()=>{ if(!ord.done) return; TRACK.event("act","order_cancel",{ pid:ord.done.p.id }); ord.done = null; refreshOrdCard(); closeSheet(); };
 $("#ordCard").onclick = ()=>openOrder(ord.done.p);
 
 // ── 영상 속 추천템 · 내 목록 ──
@@ -1330,7 +1394,7 @@ function renderPicks(){
   $("#s-picks").innerHTML = `
     <form class="search" id="ytForm"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>
       <input id="yt" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="${t("picks.paste")}">
-      <button class="go" id="ytGo" aria-label="${t("cty.go")}" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+      <button class="go" id="ytGo" aria-label="${t("cty.go")}" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
     ${n ? `<button class="ask" id="toList"><span>${t("list.open",{n})}</span></button>` : ""}
     ${mine.length ? `<h3 class="hsec">${t("picks.h.mine")}</h3><div class="card rows">${mine.map(row).join("")}</div>` : ""}
     <h3 class="hsec">${t("picks.h.creators")}</h3><div class="card rows" id="feedBox" aria-busy="true">${`<div class="vrow sk"><i></i><span><i></i><i></i></span></div>`.repeat(4)}</div>`;
@@ -1354,7 +1418,7 @@ function renderClip(c){
     <a class="vhead" id="clipYt" href="https://youtu.be/${c.id}" target="_blank" rel="noopener" aria-label="${t("clip.watch")}"><img src="https://i.ytimg.com/vi/${c.id}/hqdefault.jpg" alt="" referrerpolicy="no-referrer"><i></i></a>
     <h2 class="vtitle" dir="auto">${clean(c.title)}</h2><div class="brand" dir="auto">${clean(c.ch)}</div>
     ${rows ? `<div class="card rows">${rows}</div>` : ""}
-    ${c.mine || !items.length ? `${items.length ? "" : `<p class="note">${t("picks.none")}</p>`}<label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="clipQ" autocomplete="off" enterkeyhint="search" placeholder="${t("home.search")}"></label><div id="clipQres"></div>` : ""}
+    ${c.mine || !items.length ? `${items.length ? "" : `<p class="note">${t("picks.none")}</p>`}<label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="clipQ" autocomplete="off" enterkeyhint="search" placeholder="${t("home.search")}"></label><div id="clipQres"></div>` : ""}
     ${items.length ? `<div class="cta"></div>` : ""}`;
   // 책갈피를 눌러도 화면을 다시 그리지 않는다: 그 버튼과 하단 버튼만 바꿔 보던 자리가 그대로다
   const cta = ()=>{

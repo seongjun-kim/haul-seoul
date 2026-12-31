@@ -109,7 +109,10 @@ I18N.add("ms", {
   "sv.fail": "Tidak dapat dihantar. Sila cuba lagi.",
 
   // 스캔 · 등록되지 않은 상품 · 올리브영 링크 · 픽업과 배송
-  "scan.blocked": "Kamera tidak dapat digunakan. Benarkan akses kamera dalam pelayar anda, atau taip nombor kod bar.",
+  "scan.blocked": "Benarkan akses kamera dalam pelayar anda, atau taip nombor kod bar.",
+  "scan.off": "Kamera dimatikan",
+  "scan.look": "Sedang mencari…",
+  "scan.slow": "Tidak dapat diimbas? Taip nombor di bawah kod bar.",
   "scan.allow": "Hidupkan kamera",
   "scan.type": "Nombor kod bar",
   "code.none": "Kami belum ada maklumat produk ini",
@@ -138,6 +141,7 @@ I18N.add("ms", {
   "ord.how.pickup": "Tunjukkan kod ini dan pasport anda di kaunter bayaran. Bayaran dibuat semasa anda mengambil barang.",
   "ord.how.delivery": "Tunjukkan kod ini di kaunter bayaran kedai ini dan bayar di sana. Barang akan dihantar ke penginapan anda hari ini.",
   "ord.mine": "Kod anda {code}",
+  "ord.cancel": "Batalkan permintaan ini",
   "done": "Selesai",
   "picks.card": "Produk daripada video YouTube",
   "title.picks": "Pilihan video",

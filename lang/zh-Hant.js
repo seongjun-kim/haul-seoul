@@ -109,7 +109,10 @@ I18N.add("zh-Hant", {
   "sv.fail": "送出失敗，請再試一次。",
 
   // 스캔 · 등록되지 않은 상품 · 올리브영 링크 · 픽업과 배송
-  "scan.blocked": "無法使用相機。請在瀏覽器中允許使用相機，或輸入條碼號碼。",
+  "scan.blocked": "請在瀏覽器中允許使用相機，或輸入條碼號碼。",
+  "scan.off": "相機未開啟",
+  "scan.look": "查詢中…",
+  "scan.slow": "掃不出來？請輸入條碼下方的數字。",
   "scan.allow": "開啟相機",
   "scan.type": "條碼號碼",
   "code.none": "目前還沒有這項商品的資訊",
@@ -138,6 +141,7 @@ I18N.add("zh-Hant", {
   "ord.how.pickup": "請在結帳櫃檯出示此預約碼和護照。取貨時付款。",
   "ord.how.delivery": "請在本門市的結帳櫃檯出示此預約碼並付款。今天就會送到您的住宿地點。",
   "ord.mine": "我的預約碼 {code}",
+  "ord.cancel": "取消預約",
   "done": "完成",
   "picks.card": "YouTube 影片裡的好物",
   "title.picks": "影片好物",
