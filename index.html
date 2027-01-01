@@ -82,6 +82,12 @@
   .kv{padding:14px 0}
   .kv .k{display:block;color:var(--mute);font-size:13px}
   .kv .v{display:block;margin-top:2px;font-size:15px;font-weight:500;line-height:1.45}
+  /* 점토 그림(시험): 홈의 줄 앞에 한 개씩. 그림 칸은 48, 그림 안 여백이 있어 보이는 크기는 약 38 */
+  .cl{flex:none;width:48px;height:48px;margin-inline-start:-4px;object-fit:contain}
+  .clay .kv{display:flex;align-items:center;gap:14px}
+  .clay .kv>span{flex:1;min-width:0}
+  .clay .ask{gap:14px}
+  @media (max-width:340px){.clay #listCard .stack{display:none}}   /* 좁은 화면에서는 그림과 개수만 남겨 이름이 낱말 중간에서 끊기지 않게 */
   .note{margin-top:14px;padding:0 4px;font-size:13px;line-height:1.5;color:var(--mute)}
   .thumb{width:48px;height:48px;flex:none;border-radius:12px;object-fit:cover;background:var(--soft)}
   .st{font-weight:600;font-variant-numeric:tabular-nums}
@@ -317,8 +323,8 @@
   .codebox{padding:24px 16px;border-radius:20px;background:var(--soft);text-align:center}
   .codebox b{display:block;font:800 44px/1.1 ui-monospace,Menlo,monospace;letter-spacing:.06em;direction:ltr}
   .codebox small{display:block;margin-top:8px;color:var(--mute);font-size:14px}
-  .kocard{margin-top:12px;padding:16px;border-radius:16px;background:var(--soft);font-size:15px;line-height:1.55;word-break:keep-all;color:var(--sub)}
-  .kocard b{color:var(--fg)}
+  .ordp{margin-top:12px;padding:12px 16px;border-radius:16px;background:var(--soft);display:flex;align-items:center;gap:12px;text-align:start;line-height:1.3}
+  .ordp>span{flex:1;min-width:0}
 
   /* 영상 속 추천템 · 내 목록 */
   .hsec{font-size:18px;font-weight:700;margin:26px 4px 0}
@@ -528,7 +534,7 @@
     <div class="sbody"><h2 id="ordHead"></h2>
     <div class="codebox"><b id="ordCode"></b><small id="ordWho"></small></div>
     <p class="note" id="ordHowTo" style="margin-top:14px"></p>
-    <div class="kocard" id="ordKo" lang="ko" dir="ltr"></div></div>
+    <div class="ordp" id="ordItem"></div></div>
     <div class="sfoot"><button class="btn" id="ordClose" data-t="done"></button><button class="lnk" id="ordCancel" data-t="ord.cancel"></button></div>
   </div>
 </div>
@@ -1227,6 +1233,14 @@ function renderStores(){
 // ── 매장 픽업 · 숙소 배송 ──
 // 주문·결제는 하지 않는다. 손님이 적은 이름·숙소는 이 화면 안에만 있고 어디로도 보내지 않는다.
 // 실제 주문이 붙기 전까지는 ?order=1 로 연 화면에서만 보인다.
+// 점토 그림 시험: ?clay=1 로 연 화면에서만 홈의 줄 앞에 그림을 넣는다
+const CLAY = (()=>{ try{ if(new URLSearchParams(location.search).has("clay")) sessionStorage.setItem("hs_clay","1"); return sessionStorage.getItem("hs_clay")==="1"; }catch{ return false; } })();
+if(CLAY){
+  document.documentElement.classList.add("clay");
+  const pic = n => { const i = new Image(48, 48); i.className = "cl"; i.alt = ""; i.decoding = "async"; i.src = "img/clay/" + n + ".webp"; return i; };
+  const kv = $("#s-home .kv"), w = document.createElement("span"); w.append(...kv.childNodes); kv.append(w);
+  [["#listCard","bag"],["#goStores","store"],["#s-home .kv","card"],["#taxref","receipt"],["#svCard","bubble"]].forEach(([q,n])=>$(q).prepend(pic(n)));
+}
 const ORD = (()=>{ try{ if(new URLSearchParams(location.search).has("order")) sessionStorage.setItem("hs_ord","1"); return sessionStorage.getItem("hs_ord")==="1"; }catch{ return false; } })();
 const ord = { how:"pickup", p:null, done:null };
 function ordCheck(){ $("#ordGo").disabled = !($("#ordName").value.trim().length >= 2 && (ord.how==="pickup" || $("#ordPlace").value.trim().length >= 3)); }
@@ -1256,7 +1270,7 @@ function showOrderDone(){
   $("#ordHead").textContent = d.how==="pickup" ? t("ord.done.pickup",{store:sN(st)}) : t("ord.done.delivery",{place:d.place});
   $("#ordCode").textContent = d.code; $("#ordWho").textContent = d.name;
   $("#ordHowTo").textContent = t(d.how==="pickup" ? "ord.how.pickup" : "ord.how.delivery");
-  $("#ordKo").innerHTML = `<b>외국인 통합 계정 주문 · ${d.how==="pickup" ? "매장 픽업" : "오늘드림"}</b><br>${esc(p.nameKo)}${shade && !p.nameKo.endsWith(shade) ? " · " + shade + "호" : ""}<br>${d.how==="pickup" ? "픽업 매장 " + st.nameKo : "배송지 " + esc(d.place)}<br>구매자 ${esc(d.name)} · 코드 ${d.code}`;
+  $("#ordItem").innerHTML = `<img class="thumb" src="${p.img}" alt=""><span><span class="pb"><bdi>${pB(p)}</bdi></span><b class="pn"><bdi>${pN(p)}</bdi></b></span>`;   // 코드·이름·매장은 위에 있으니 여기에는 무엇을 받는지만, 손님 언어로
   $("#ordForm").hidden = true; $("#ordDone").hidden = false;
 }
 function refreshOrdCard(){
